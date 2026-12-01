@@ -206,7 +206,7 @@ test("loss, malformed/invalid, budget and provider outage remain different outco
     { id: "timeout", decide: () => new Promise(() => {}) },
     { timeoutMs: 5 },
   );
-  assert.equal(timeout.outcome, "provider_outage");
+  assert.equal(timeout.outcome, "provider_timeout");
   const budget = await runTrial("a", heuristicAdapter, { maxActions: 1 });
   assert.equal(budget.outcome, "budget_exhausted");
   assert.equal(verifyReplay(budget, "a", budget.config).state.status, "town");

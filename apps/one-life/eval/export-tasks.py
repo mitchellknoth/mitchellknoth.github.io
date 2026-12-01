@@ -9,11 +9,12 @@ for seed in manifest['publicSeeds']:
     task = out/seed
     for folder in ['environment/engine/src', 'environment/engine/eval', 'tests']:
         (task/folder).mkdir(parents=True, exist_ok=True)
-    for name in ['engine.ts','runner.ts']:
+    for name in ['engine.ts','runner.ts','fake-provider.ts']:
         shutil.copyfile(root/'src'/name,task/'environment/engine/src'/name)
+    shutil.copytree(root/'src/legacy',task/'environment/engine/src/legacy',dirs_exist_ok=True)
     for name in ['cli.ts','manifest.json','compare.ts','trace-grade.ts']:
         shutil.copyfile(root/'eval'/name,task/'environment/engine/eval'/name)
-    (task/'environment/scenario.json').write_text(json.dumps({'seed':seed,'seedSetId':manifest['seedSetId']}))
+    (task/'environment/scenario.json').write_text(json.dumps({'seed':seed,'seedSetId':manifest['seedSetId'],'config':manifest['budgets']}))
     (task/'environment/Dockerfile').write_text('''FROM node:24.22.3-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
 WORKDIR /app
 COPY engine /opt/one-life

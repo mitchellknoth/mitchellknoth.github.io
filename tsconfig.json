@@ -10,7 +10,8 @@
     "worker",
     "apps/one-life/worker",
     "apps/one-life/dist",
-    "apps/one-life/generated"
+    "apps/one-life/generated",
+    "apps/one-life/eval/harbor_tasks"
   ],
   "compilerOptions": {
     "baseUrl": ".",

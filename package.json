@@ -33,7 +33,8 @@
     "dungeon:test:browser": "playwright test --config apps/one-life/playwright.config.ts",
     "dungeon:calibrate": "node --experimental-strip-types apps/one-life/eval/cli.ts calibrate",
     "dungeon:rank-gate": "node --experimental-strip-types apps/one-life/eval/rank-gate.ts",
-    "dungeon:quality": "npm run check && npm run dungeon:test && npm run dungeon:build && npm run dungeon:check-worker && npm run dungeon:test:browser && git diff --check"
+    "dungeon:quality": "npm run check && npm run dungeon:test && npm run dungeon:build && npm run dungeon:check-worker && npm run dungeon:test:browser && git diff --check",
+    "dungeon:portable": "npm run dungeon:build && python3 apps/one-life/eval/portable-preview.py"
   },
   "dependencies": {
     "@astrojs/check": "0.9.8",

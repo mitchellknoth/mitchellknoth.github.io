@@ -95,7 +95,7 @@ function App() {
           <section className="intro">
             <div>
               <p className="eyebrow">
-                Region I · a playable benchmark prototype
+                Four regions · an unranked campaign prototype
               </p>
               <h1>
                 A party. A policy.
@@ -118,19 +118,21 @@ function App() {
               </Button>
             </div>
             <Card className="scope">
-              <span className="label">The first region</span>
-              <h2>Five floors. One warden.</h2>
+              <span className="label">The complete campaign</span>
+              <h2>Twenty floors. Four bosses.</h2>
               <p>
-                Recruit, provision, descend, and face the Bone Warden. Return to
-                town with whoever survives.
+                Recruit, provision, and descend. Face bosses at floors 5, 10,
+                15, and 20. Return to town between regions with whoever
+                survives.
               </p>
               <p className="muted">
-                The planned 20-floor campaign is not yet implemented.
+                Twenty deterministic floors are playable. Difficulty is still
+                being calibrated; these runs do not rank models.
               </p>
             </Card>
           </section>
           <div className="ribbon">
-            <span className="badge">Unranked</span>
+            <span className="badge">Unranked · {o?.difficulty ?? "story"}</span>
             <span>
               Offline heuristic · no model API · public development scenario
             </span>
@@ -149,7 +151,9 @@ function App() {
                 <div>
                   <span>Location</span>
                   <strong>
-                    {o.status === "dungeon" ? `Floor ${o.floor} / 5` : "Town"}
+                    {o.status === "dungeon"
+                      ? `Floor ${o.floor} / ${o.totalFloors ?? 5}`
+                      : "Town"}
                   </strong>
                 </div>
                 <div>
@@ -235,10 +239,14 @@ function App() {
                 <div className="scene-column">
                   <Card className="scene">
                     <div className="scene-top">
-                      <span className="label">{o.floorName}</span>
+                      <span className="label">
+                        {o.status === "complete" && o.floor === 20
+                          ? "The Final Gate"
+                          : o.floorName}
+                      </span>
                       <span className="badge">
                         {o.status === "complete"
-                          ? "Region conquered"
+                          ? "Campaign conquered"
                           : o.status === "dead"
                             ? "Party lost"
                             : o.status === "dungeon"
@@ -246,7 +254,11 @@ function App() {
                               : "In town"}
                       </span>
                     </div>
-                    <h2>{o.room?.name ?? "Hearth & Hollow"}</h2>
+                    <h2>
+                      {o.status === "complete" && o.floor === 20
+                        ? "One life completed"
+                        : (o.room?.name ?? "Hearth & Hollow")}
+                    </h2>
                     <p
                       className="scene-note"
                       aria-live="polite"
@@ -526,7 +538,7 @@ function App() {
           )}
         </main>
         <footer>
-          <span>One Life · first-region slice</span>
+          <span>One Life · four-region prototype</span>
           <a href="https://mitchellknoth.com/">Mitch Knoth’s field journal ↗</a>
         </footer>
       </div>

@@ -1,58 +1,187 @@
 {
-  "trialCount": 18,
+  "trialCount": 54,
   "seedCount": 6,
-  "heuristicConquests": 6,
-  "scriptedConquests": 6,
-  "randomConquests": 0,
-  "outcomes": {
-    "budget_exhausted": 6,
-    "success": 12
-  },
-  "apiCostUsd": 0,
-  "tokens": 0,
-  "latencyMs": {
-    "heuristic": {
-      "min": 62,
-      "max": 159
-    },
-    "scripted": {
-      "min": 56,
-      "max": 121
-    },
-    "random": {
-      "min": 353,
-      "max": 690
-    }
-  },
-  "comparison": {
-    "left": "heuristic",
-    "right": "random",
-    "pairedSeedCount": 6,
-    "method": "95% percentile paired seed-cluster bootstrap; 5000 draws; deterministic resampling seed 42; descriptive public-fixture comparison only",
-    "metrics": {
-      "conquest": {
-        "meanDifference": 1,
-        "interval95": [
-          1,
-          1
-        ]
+  "byDifficulty": {
+    "story": {
+      "trialCount": 18,
+      "seedCount": 6,
+      "outcomes": {
+        "heuristic": {
+          "success": 6
+        },
+        "scripted": {
+          "success": 6
+        },
+        "random": {
+          "budget_exhausted": 6
+        }
       },
-      "floorsCleared": {
-        "meanDifference": 4.5,
-        "interval95": [
-          4.166666666666667,
-          4.833333333333333
-        ]
+      "comparison": {
+        "left": "heuristic",
+        "right": "random",
+        "pairedSeedCount": 6,
+        "method": "95% percentile paired seed-cluster bootstrap; 5000 draws; deterministic resampling seed 42; descriptive public-fixture comparison only",
+        "metrics": {
+          "conquest": {
+            "meanDifference": 1,
+            "interval95": [
+              1,
+              1
+            ]
+          },
+          "floorsCleared": {
+            "meanDifference": 16.833333333333332,
+            "interval95": [
+              16.333333333333332,
+              17.333333333333332
+            ]
+          },
+          "level": {
+            "meanDifference": 11.166666666666666,
+            "interval95": [
+              10.5,
+              12
+            ]
+          }
+        }
+      }
+    },
+    "standard": {
+      "trialCount": 18,
+      "seedCount": 6,
+      "outcomes": {
+        "heuristic": {
+          "success": 6
+        },
+        "scripted": {
+          "success": 6
+        },
+        "random": {
+          "budget_exhausted": 6
+        }
       },
-      "level": {
-        "meanDifference": 3.1666666666666665,
-        "interval95": [
-          3,
-          3.5
-        ]
+      "comparison": {
+        "left": "heuristic",
+        "right": "random",
+        "pairedSeedCount": 6,
+        "method": "95% percentile paired seed-cluster bootstrap; 5000 draws; deterministic resampling seed 42; descriptive public-fixture comparison only",
+        "metrics": {
+          "conquest": {
+            "meanDifference": 1,
+            "interval95": [
+              1,
+              1
+            ]
+          },
+          "floorsCleared": {
+            "meanDifference": 17,
+            "interval95": [
+              16.5,
+              17.5
+            ]
+          },
+          "level": {
+            "meanDifference": 11,
+            "interval95": [
+              10.333333333333334,
+              11.833333333333334
+            ]
+          }
+        }
+      }
+    },
+    "veteran": {
+      "trialCount": 18,
+      "seedCount": 6,
+      "outcomes": {
+        "heuristic": {
+          "party_wipe": 6
+        },
+        "scripted": {
+          "party_wipe": 6
+        },
+        "random": {
+          "party_wipe": 1,
+          "budget_exhausted": 5
+        }
+      },
+      "comparison": {
+        "left": "heuristic",
+        "right": "random",
+        "pairedSeedCount": 6,
+        "method": "95% percentile paired seed-cluster bootstrap; 5000 draws; deterministic resampling seed 42; descriptive public-fixture comparison only",
+        "metrics": {
+          "conquest": {
+            "meanDifference": 0,
+            "interval95": [
+              0,
+              0
+            ]
+          },
+          "floorsCleared": {
+            "meanDifference": 11,
+            "interval95": [
+              10.5,
+              11.5
+            ]
+          },
+          "level": {
+            "meanDifference": 7.333333333333333,
+            "interval95": [
+              6.666666666666667,
+              7.833333333333333
+            ]
+          }
+        }
       }
     }
   },
+  "apiCostUsd": 0,
+  "tokens": 0,
   "rankable": false,
-  "reason": "Heuristic conquers every public seed. These are regression fixtures, not calibrated ranking difficulty."
+  "heuristicSaturated": true,
+  "latencyMs": {
+    "story": {
+      "heuristic": {
+        "min": 196,
+        "max": 449
+      },
+      "scripted": {
+        "min": 209,
+        "max": 276
+      },
+      "random": {
+        "min": 496,
+        "max": 925
+      }
+    },
+    "standard": {
+      "heuristic": {
+        "min": 262,
+        "max": 386
+      },
+      "scripted": {
+        "min": 225,
+        "max": 380
+      },
+      "random": {
+        "min": 465,
+        "max": 713
+      }
+    },
+    "veteran": {
+      "heuristic": {
+        "min": 235,
+        "max": 328
+      },
+      "scripted": {
+        "min": 244,
+        "max": 300
+      },
+      "random": {
+        "min": 389,
+        "max": 698
+      }
+    }
+  }
 }

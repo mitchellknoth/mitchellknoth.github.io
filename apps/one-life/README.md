@@ -1,6 +1,6 @@
-# One Life — Region I
+# One Life — four-region campaign v2
 
-An independently runnable dungeon benchmark slice inside the personal website repository. One automated controller manages the entire party; the browser is a spectator. This is **five floors, not the planned twenty**, and every included run is **unranked**. No model provider, API credential or paid inference is required.
+An independently runnable dungeon benchmark slice inside the personal website repository. One automated controller manages the entire party; the browser is a spectator. The deterministic campaign now spans **20 floors and four bosses**. Every included run is **unranked**; difficulty and model ranking are not validated. No model provider, API credential or paid inference is required.
 
 ## Run locally
 
@@ -19,19 +19,23 @@ npm run dungeon:build
 npm run dungeon:check-worker
 npm run dungeon:test:browser
 npm run dungeon:calibrate
+node --experimental-strip-types apps/one-life/eval/cli.ts fake-exercise
+npm run dungeon:portable  # generated/portable-preview.html opens offline
 npm run dungeon:rank-gate  # expected nonzero: ranking is deliberately blocked
 ```
 
 `npm run dungeon:quality` runs the main type check, engine/release tests, isolated build, Worker types and browser tests. Install Playwright Chromium when absent (`npx playwright install chromium`). In a headed environment use `npm run dungeon:test:browser -- --headed`. The portfolio's existing `npm run quality` remains separate and its production configuration is untouched.
+
+The demonstration uses story difficulty on one public development seed, not a live model. Standard and veteran differ in enemy health/attack, trap severity and one-use fountain recovery. Region shops unlock paid weapon/armor tiers; equipping replaces the old slot bonus, rather than stacking weapons. Stock arrives once per cleared region. Rest costs increase by region; old floors cannot be revisited for farming.
 
 The built `apps/one-life/dist/` is a complete static spectator artifact. Serve it with any static HTTP server, for example `python3 -m http.server 3000 --directory apps/one-life/dist`. Generated fixtures are rebuilt from the engine, never hand-authored outcome panels.
 
 ## What works
 
 - Six differently statted recruits, four active seats, a fixed 110-gold purse, finite merchant stock, paid hiring/shopping/equipment/rest, and meaningful formation ordering.
-- Independently derived floor and loot seed streams. The five floors have different enemies, scaled statistics, branching exploration, traps, one-time caches and fountains. Unseen room contents and the seed are absent from observations.
+- Independently derived floor and loot seed streams. The twenty floors have different enemies, scaled statistics, branching exploration, traps, one-time caches and fountains. Unseen room contents and the seed are absent from observations.
 - Turn-based attack, guard, healing, magic and consumables; round-based enemy retaliation, mana and armor, XP/level gains, permanent member deaths and an irreversible full wipe.
-- Floor-five Bone Warden with a visible alternating heavy-attack telegraph. After victory, return to town, pay to rest survivors, hire available replacements if seats are empty, and either sell the heartbone or pay to craft a ward. No dead character can be re-hired.
+- Bosses at 5/10/15/20: Bone Warden (front two), Glass Seer (rear two), Ash Regent (party-wide), and Last Gate (front two plus mana drain). Each telegraphs its special attack and alternates with recovery. After nonfinal bosses, return to town for paid rest, remaining recruits and a material sell/craft choice; continue into the next region. Floor 20 ends the life. No dead character can be re-hired.
 - A pure engine, provider-neutral structured-decision interface, observation-only offline heuristic/random policies, frozen scripts, canonical pre/action/post audit and trusted action replay grading.
 - A separate Worker with authenticated unranked run start, daily start quota and durable chunked audit storage. Public replay is an observation-only projection; private audit requires authentication. There is no tactical action endpoint.
 
@@ -72,3 +76,13 @@ python3 apps/one-life/eval/compare-runners.py /tmp/one-life-smoke-jobs/harbor-re
 ```
 
 Choose fresh job names on later runs; retain failed infrastructure attempts. `run-smoke.sh` returns the actual CLI exit status. The two final verified runs used explicit separate verifier containers with read-only trusted canonical receipts. The custom provider checks `network=none`; no model receives Docker or shell access. This is an offline external-driver smoke, not evidence that a stock shell agent is safe for ranked play. See the checked-in [equivalence receipt](eval/evidence/runner-equivalence.json) and [protocol](eval/PROTOCOL.md).
+
+## Protocol versions and old replays
+
+Current engine `one-life/0.2.0`, content `four-regions/2`, replay/public schemas `/2`, observation `/2`, prompt `/2`, and adapter IDs `/2` explicitly supersede the v1 slice. A trial configuration pins 5/10/15/20 floors and story/standard/veteran. Low-level defaults remain five-floor standard for existing mechanics tests; the app, Worker, canonical smoke and frozen experiment use 20-floor story with a 900-action budget.
+
+`src/legacy/` preserves the exact v1 engine/runner from `77e3d4a`. The legacy verifier reproduces its 124-action final hash; v2 grading rejects v1/mixed manifests. `node --experimental-strip-types apps/one-life/eval/cli.ts legacy-verify old-replay.json trusted-scenario.json result.json` uses the archived verifier. Existing stored Worker audits retain their original engine and project through the matching public verifier. [Original verification](VERIFICATION-v1.md) and the original v1 ZIPs are retained separately.
+
+`eval/cli.ts freeze-public-scripts` is an explicit developer operation that regenerates public correctness traces for all three difficulties. Do not run it as an experiment retry or silently change a frozen ranked configuration. Calibration consumes the frozen file and reports each difficulty separately; these scripts mirror a heuristic and are not independent capability evidence.
+
+The portable builder embeds public replay fixtures, fonts, CSS and JavaScript into one HTML file and applies `connect-src none`. It works from `file://` and includes the conquest and defeat demonstrations. It contains no canonical audits, hidden seeds or backend. The original v1 portable HTML is delivered separately; its engine/protocol is not relabeled.

@@ -1,3 +1,4 @@
+import { publicReplay as publicReplayV1 } from "../src/legacy/runner";
 import { DurableObject } from "cloudflare:workers";
 import { runTrial, publicReplay, type Replay, type Event } from "../src/runner";
 export interface DungeonEnv {
@@ -53,7 +54,11 @@ export class RunStore extends DurableObject<DungeonEnv> {
     if (!seeds.includes(seed)) throw new Error("Unknown public scenario");
     if (await this.ctx.storage.get("header"))
       throw new Error("Run already initialized");
-    const r = await runTrial(seed);
+    const r = await runTrial(seed, undefined, {
+      totalFloors: 20,
+      difficulty: "story",
+      maxActions: 900,
+    });
     const { events, ...header } = r;
     await this.ctx.storage.transaction(async (tx) => {
       await tx.put("header", header);
@@ -69,7 +74,11 @@ export class RunStore extends DurableObject<DungeonEnv> {
       ...(await this.ctx.storage.list<Event>({ prefix: "event:" })).values(),
     ];
     const r = { ...header, events };
-    return audit ? r : publicReplay(r);
+    return audit
+      ? r
+      : r.engine === "one-life/0.1.0"
+        ? publicReplayV1(r as never)
+        : publicReplay(r);
   }
 }
 export default {

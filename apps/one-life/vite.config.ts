@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
   publicDir: "generated/public",
+  cacheDir: "generated/vite-cache",
   build: { outDir: "dist", emptyOutDir: true },
   server: {
     host: "0.0.0.0",

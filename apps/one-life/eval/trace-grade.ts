@@ -11,7 +11,7 @@ export function gradeCanonicalReplay(
 ) {
   const verified = verifyReplay(replay, expectedSeed, config);
   const observations = [
-    observe(createState(expectedSeed)),
+    observe(createState(expectedSeed, config)),
     ...replay.events.map((e) => observe(e.post)),
   ];
   return {

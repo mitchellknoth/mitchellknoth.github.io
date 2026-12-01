@@ -1,15 +1,18 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 const manifest = JSON.parse(
   readFileSync(new URL("./manifest.json", import.meta.url), "utf8"),
 );
-const calibration = JSON.parse(
-  readFileSync(
-    new URL("../generated/calibration.json", import.meta.url),
-    "utf8",
-  ),
+const calibrationPath = new URL(
+  "../generated/calibration.json",
+  import.meta.url,
 );
+const calibration = existsSync(calibrationPath)
+  ? JSON.parse(readFileSync(calibrationPath, "utf8"))
+  : null;
 const blockers = [];
-if (calibration.heuristicSaturated)
+if (!calibration)
+  blockers.push("Public difficulty calibration has not been run");
+if (calibration?.heuristicSaturated)
   blockers.push("Heuristic saturates public development seeds");
 if (!manifest.heldOutRegistryAttested)
   blockers.push("Held-out seed custody not attested");

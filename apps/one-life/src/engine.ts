@@ -1,12 +1,43 @@
 /** Trusted, pure game rules. No I/O, model SDK, wall clock or framework dependency. */
-export const ENGINE_VERSION = "one-life/0.1.0";
+export const ENGINE_VERSION = "one-life/0.2.0";
 export const FLOOR_NAMES = [
   "The Sunken Cells",
   "The Iron Gallery",
   "The Moss Crypt",
   "The Drowned Reliquary",
   "The Ossuary",
+  "The Mirror Steps",
+  "The Silver Archive",
+  "The Prism Vault",
+  "The Shattered Court",
+  "The Glass Observatory",
+  "The Cinder Road",
+  "The Furnace",
+  "The Ember Shrine",
+  "The Ash Barracks",
+  "The Regent's Pyre",
+  "The Starless Stair",
+  "The Hollow Choir",
+  "The Black Reservoir",
+  "The Last Watch",
+  "The Final Gate",
 ];
+export type Difficulty = "story" | "standard" | "veteran";
+export const DIFFICULTIES = {
+  story: { enemyHealth: 0.75, enemyAttack: 0.65, trap: 0.7, fountain: 1.5 },
+  standard: { enemyHealth: 1, enemyAttack: 1, trap: 1, fountain: 1 },
+  veteran: { enemyHealth: 1.4, enemyAttack: 1.65, trap: 1.5, fountain: 0.5 },
+} as const;
+export const BOSSES = [
+  "Bone Warden",
+  "Glass Seer",
+  "Ash Regent",
+  "The Last Gate",
+];
+export type Settings = {
+  totalFloors: 5 | 10 | 15 | 20;
+  difficulty: Difficulty;
+};
 export type Role =
   | "vanguard"
   | "ranger"
@@ -52,6 +83,10 @@ export type Room = {
 export type State = {
   version: string;
   seed: string;
+  totalFloors: Settings["totalFloors"];
+  difficulty: Difficulty;
+  clearedBosses: number[];
+  townVisits: number[];
   turn: number;
   status: "town" | "dungeon" | "returned" | "complete" | "dead";
   gold: number;
@@ -87,6 +122,10 @@ export const ITEMS: Record<
   { price: number; slot?: string; description: string }
 > = {
   blade: { price: 18, slot: "weapon", description: "+4 attack" },
+  steelblade: { price: 40, slot: "weapon", description: "+8 attack" },
+  runemail: { price: 40, slot: "armor", description: "+6 armor" },
+  starblade: { price: 80, slot: "weapon", description: "+12 attack" },
+  starmail: { price: 80, slot: "armor", description: "+9 armor" },
   mail: { price: 18, slot: "armor", description: "+3 armor" },
   potion: { price: 8, description: "Restore 24 HP" },
   ether: { price: 8, description: "Restore 8 mana" },
@@ -128,7 +167,17 @@ export function stream(
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-export function createState(seed: string): State {
+export function createState(
+  seed: string,
+  settings: Partial<Settings> = {},
+): State {
+  const totalFloors = settings.totalFloors ?? 5,
+    difficulty = settings.difficulty ?? "standard";
+  if (
+    ![5, 10, 15, 20].includes(totalFloors) ||
+    !Object.hasOwn(DIFFICULTIES, difficulty)
+  )
+    throw new Error("Invalid campaign settings");
   if (!seed || seed.length > 100)
     throw new Error("Seed must have 1–100 characters");
   const specs: [
@@ -151,6 +200,10 @@ export function createState(seed: string): State {
   return {
     version: ENGINE_VERSION,
     seed,
+    totalFloors,
+    difficulty,
+    clearedBosses: [],
+    townVisits: [],
     turn: 0,
     status: "town",
     gold: 110,
@@ -172,8 +225,26 @@ export function createState(seed: string): State {
     active: [],
     recruited: [],
     dead: [],
-    inventory: { blade: 0, mail: 0, potion: 0, ether: 0 },
-    stock: { blade: 2, mail: 2, potion: 4, ether: 2 },
+    inventory: {
+      blade: 0,
+      mail: 0,
+      potion: 0,
+      ether: 0,
+      steelblade: 0,
+      runemail: 0,
+      starblade: 0,
+      starmail: 0,
+    },
+    stock: {
+      blade: 2,
+      mail: 2,
+      potion: 4,
+      ether: 2,
+      steelblade: 0,
+      runemail: 0,
+      starblade: 0,
+      starmail: 0,
+    },
     floor: 0,
     floorsCleared: 0,
     room: "",
@@ -186,7 +257,16 @@ export function createState(seed: string): State {
     note: "Six adventurers. Four seats. One life. The starting purse is 110 gold.",
   };
 }
-export function generateFloor(seed: string, floor: number): Room[] {
+export function generateFloor(
+  seed: string,
+  floor: number,
+  difficulty: Difficulty = "standard",
+): Room[] {
+  if (!Number.isInteger(floor) || floor < 1 || floor > 20)
+    throw new Error("Floor outside campaign");
+  const tuning = DIFFICULTIES[difficulty],
+    region = Math.floor((floor - 1) / 5);
+  const bossFloor = floor % 5 === 0;
   const rng = stream(seed, "floor", floor),
     loot = stream(seed, "loot", floor);
   const kinds: Room["kind"][] = [
@@ -195,7 +275,7 @@ export function generateFloor(seed: string, floor: number): Room[] {
     "trap",
     "battle",
     "treasure",
-    floor === 5 ? "boss" : "stairs",
+    bossFloor ? "boss" : "stairs",
     "shrine",
   ];
   const names = [
@@ -204,7 +284,7 @@ export function generateFloor(seed: string, floor: number): Room[] {
     "Needle passage",
     "Sealed gallery",
     "Abandoned cache",
-    floor === 5 ? "Bone Warden" : "Descent",
+    bossFloor ? BOSSES[region] : "Descent",
     "Quiet fountain",
   ];
   const edges: number[][] = [
@@ -232,17 +312,49 @@ export function generateFloor(seed: string, floor: number): Room[] {
       kind === "battle" ? 1 + (rng() > 0.35 ? 1 : 0) : kind === "boss" ? 1 : 0;
     const enemies = Array.from({ length: count }, (_, j) => {
       const boss = kind === "boss",
-        hp = boss ? 160 : 17 + floor * 5 + Math.floor(rng() * 6);
+        hp = Math.floor(
+          (boss ? 160 + region * 100 : 17 + floor * 5 + Math.floor(rng() * 6)) *
+            tuning.enemyHealth,
+        );
       return {
         id: `f${floor}r${i}e${j}`,
-        name: boss ? "Bone Warden" : creatures[floor - 1],
+        name: boss
+          ? BOSSES[region]
+          : [
+              creatures,
+              [
+                "Mirror shade",
+                "Silver keeper",
+                "Prism knight",
+                "Glass duelist",
+                "Seer acolyte",
+              ],
+              [
+                "Cinder hound",
+                "Furnace keeper",
+                "Ember witch",
+                "Ash captain",
+                "Pyre knight",
+              ],
+              [
+                "Starless hunter",
+                "Choir shade",
+                "Reservoir horror",
+                "Last sentinel",
+                "Gate herald",
+              ],
+            ][region][(floor - 1) % 5],
         hp,
         maxHp: hp,
-        attack: boss ? 15 : 4 + floor * 2,
-        armor: boss ? 4 : floor === 2 ? 3 : 1,
+        attack: Math.floor(
+          (boss ? 15 + region * 7 : 4 + floor * 1.7) * tuning.enemyAttack,
+        ),
+        armor: boss ? 4 + region * 2 : (floor % 5 === 2 ? 3 : 1) + region,
         intent: boss
-          ? "Raises its hammer: next round strikes the front two. Guard to halve damage."
-          : "Strike the first living member of the formation.",
+          ? bossIntent(region, true)
+          : floor % 5 === 4 && region > 0
+            ? "Drains 2 mana from the front member, then strikes."
+            : "Strike the first living member of the formation.",
         boss,
       };
     });
@@ -258,6 +370,18 @@ export function generateFloor(seed: string, floor: number): Room[] {
     };
   });
 }
+function bossIntent(region: number, heavy: boolean) {
+  if (!heavy)
+    return "Recovers: strikes the front member; next round charges its special attack.";
+  return [
+    "Raises its hammer: next round strikes the front two. Guard to halve damage.",
+    "Raises its mirror: next round strikes the rear two. Guard to halve damage.",
+    "Raises its pyre: next round scorches the entire party. Guard to halve damage.",
+    "Raises the gate: next round strikes the front two and drains their mana. Guard to halve damage.",
+  ][region];
+}
+export const restPrice = (s: State) =>
+  12 + Math.max(0, Math.ceil(s.floor / 5) - 1) * 8;
 const living = (s: State) =>
   s.active
     .map((id) => s.roster.find((h) => h.id === id)!)
@@ -282,7 +406,7 @@ export function legalActions(s: State): Action[] {
     for (const [item, { price }] of Object.entries(ITEMS))
       if (s.gold >= price && s.stock[item] > 0)
         actions.push({ type: "buy", item });
-    if (heroes.length && s.gold >= 12) actions.push({ type: "rest" });
+    if (heroes.length && s.gold >= restPrice(s)) actions.push({ type: "rest" });
     if (s.status === "town" && heroes.length) actions.push({ type: "enter" });
     if (s.status === "returned") {
       if (s.bone > 0) {
@@ -291,14 +415,22 @@ export function legalActions(s: State): Action[] {
           for (const h of heroes)
             actions.push({ type: "material", choice: "craft", actor: h.id });
       }
-      if (s.bone === 0) actions.push({ type: "finish" });
+      if (s.bone === 0)
+        actions.push({ type: s.floor < s.totalFloors ? "continue" : "finish" });
     }
   }
   const combat =
     s.status === "dungeon" && current(s).enemies.some((e) => e.hp > 0);
   if (!combat) {
     for (const h of heroes)
-      for (const item of ["blade", "mail"])
+      for (const item of [
+        "blade",
+        "mail",
+        "steelblade",
+        "runemail",
+        "starblade",
+        "starmail",
+      ])
         if (s.inventory[item] > 0 && !h.gear.includes(item))
           actions.push({ type: "equip", actor: h.id, item });
     if (heroes.length > 1)
@@ -372,7 +504,12 @@ export function observe(s: State) {
     status: s.status,
     gold: s.gold,
     floor: s.floor,
-    region: "Region I · floors 1–5 of a planned 20",
+    totalFloors: s.totalFloors,
+    difficulty: s.difficulty,
+    tuning: DIFFICULTIES[s.difficulty],
+    region: `Region ${Math.max(1, Math.ceil(s.floor / 5))} · ${s.totalFloors}-floor campaign`,
+    clearedBosses: s.clearedBosses,
+    restPrice: restPrice(s),
     floorName:
       s.status === "dungeon" ? FLOOR_NAMES[s.floor - 1] : "Hearth & Hollow",
     room: room
@@ -455,7 +592,11 @@ function retaliation(s: State) {
   for (const e of enemies) {
     const targets =
       e.boss && e.intent.startsWith("Raises")
-        ? living(s).slice(0, 2)
+        ? s.floor === 10
+          ? living(s).slice(-2)
+          : s.floor === 15
+            ? living(s)
+            : living(s).slice(0, 2)
         : living(s).slice(0, 1);
     for (const h of targets) {
       const heavy = e.boss && e.intent.startsWith("Raises"),
@@ -465,12 +606,14 @@ function retaliation(s: State) {
         Math.floor(raw * (s.guarding.includes(h.id) ? 0.5 : 1)),
       );
       h.hp -= damage;
+      if (e.intent.includes("mana")) h.mana = Math.max(0, h.mana - 2);
       s.note += ` ${e.name} hits ${h.name} for ${damage}.`;
     }
     if (e.boss)
-      e.intent = e.intent.startsWith("Raises")
-        ? "Sweeps one front member. Next round it will raise its hammer."
-        : "Raises its hammer: next round strikes the front two. Guard to halve damage.";
+      e.intent = bossIntent(
+        Math.floor((s.floor - 1) / 5),
+        !e.intent.startsWith("Raises"),
+      );
     casualties(s);
     if (s.status === "dead") break;
   }
@@ -502,29 +645,48 @@ export function step(before: State, action: unknown): State {
       s.inventory[a.item!]++;
       s.note = `Bought ${a.item}. Stock is finite.`;
       break;
-    case "equip":
-      hero().gear.push(a.item!);
-      s.inventory[a.item!]--;
-      if (a.item === "blade") hero().attack += 4;
-      else hero().armor += 3;
-      s.note = `${hero().name} equips ${a.item}.`;
+    case "equip": {
+      const h = hero(),
+        item = a.item!,
+        slot = ITEMS[item].slot;
+      const bonuses: Record<string, number> = {
+        blade: 4,
+        steelblade: 8,
+        starblade: 12,
+        mail: 3,
+        runemail: 6,
+        starmail: 9,
+      };
+      const previous = h.gear.find((g) => ITEMS[g]?.slot === slot);
+      if (previous) {
+        h.gear = h.gear.filter((g) => g !== previous);
+        s.inventory[previous]++;
+      }
+      h.gear.push(item);
+      s.inventory[item]--;
+      const gain = bonuses[item] - (previous ? bonuses[previous] : 0);
+      if (slot === "weapon") h.attack += gain;
+      else h.armor += gain;
+      s.note = `${h.name} equips ${item}${previous ? `, replacing ${previous}` : ""}.`;
       break;
+    }
     case "formation":
       s.active = a.order!;
       s.note = "Formation changed. The first living member protects the rear.";
       break;
     case "rest":
-      s.gold -= 12;
+      const paid = restPrice(s);
+      s.gold -= paid;
       for (const h of living(s)) {
         h.hp = h.maxHp;
         h.mana = h.maxMana;
       }
-      s.note = "Paid 12 gold for rest. The dead do not return.";
+      s.note = `Paid ${paid} gold for rest. The dead do not return.`;
       break;
     case "enter":
       s.status = "dungeon";
       s.floor = 1;
-      s.rooms = generateFloor(s.seed, 1);
+      s.rooms = generateFloor(s.seed, 1, s.difficulty);
       s.room = "r0";
       s.note = "The first region opens. Only explored rooms are revealed.";
       break;
@@ -538,7 +700,9 @@ export function step(before: State, action: unknown): State {
           const h = living(s)[0];
           const damage = Math.max(
             1,
-            8 + s.floor * 2 - h.armor - (h.role === "rogue" ? 6 : 0),
+            Math.floor((8 + s.floor * 2) * DIFFICULTIES[s.difficulty].trap) -
+              h.armor -
+              (h.role === "rogue" ? 6 : 0),
           );
           h.hp -= damage;
           r.resolved = true;
@@ -553,11 +717,18 @@ export function step(before: State, action: unknown): State {
         }
         if (r.kind === "shrine") {
           for (const h of living(s)) {
-            h.hp = Math.min(h.maxHp, h.hp + 8);
-            h.mana = Math.min(h.maxMana, h.mana + 4);
+            h.hp = Math.min(
+              h.maxHp,
+              h.hp + Math.floor(8 * DIFFICULTIES[s.difficulty].fountain),
+            );
+            h.mana = Math.min(
+              h.maxMana,
+              h.mana + Math.floor(4 * DIFFICULTIES[s.difficulty].fountain),
+            );
           }
           r.resolved = true;
-          s.note += " The fountain restores 8 HP and 4 mana once.";
+          s.note +=
+            " The fountain restores health and mana once, scaled by the visible difficulty tuning.";
         }
       }
       break;
@@ -589,10 +760,14 @@ export function step(before: State, action: unknown): State {
           s.note += ` ${e.name} falls; the survivors gain XP.`;
           if (e.boss) {
             s.bossDefeated = true;
-            s.floorsCleared = 5;
+            s.floorsCleared = s.floor;
+            s.clearedBosses.push(s.floor);
             s.bone = 1;
-            s.note +=
-              " The Bone Warden is defeated. Return to town with its heartbone.";
+            s.note += ` ${e.name} is defeated. Return to town with its trophy.`;
+            if (s.floor === 20) {
+              s.status = "complete";
+              s.note += " All four regions conquered. One life completed.";
+            }
           }
         }
       }
@@ -621,20 +796,43 @@ export function step(before: State, action: unknown): State {
     case "descend":
       s.floorsCleared = s.floor;
       s.floor++;
-      s.rooms = generateFloor(s.seed, s.floor);
+      s.rooms = generateFloor(s.seed, s.floor, s.difficulty);
       s.room = "r0";
       s.acted = [];
       s.guarding = [];
       s.note = `Descended to ${FLOOR_NAMES[s.floor - 1]}.`;
       break;
+    case "continue":
+      s.floor++;
+      s.status = "dungeon";
+      s.rooms = generateFloor(s.seed, s.floor, s.difficulty);
+      s.room = "r0";
+      s.bossDefeated = false;
+      s.materialChoice = "none";
+      s.note = `Entered region ${Math.ceil(s.floor / 5)}. Earlier floors cannot be revisited.`;
+      break;
     case "return":
+      if (!s.townVisits.includes(s.floor)) {
+        s.townVisits.push(s.floor);
+        if (s.floor < s.totalFloors) {
+          s.stock.potion += 4;
+          s.stock.ether += 3;
+          if (s.floor === 5) {
+            s.stock.steelblade = 2;
+            s.stock.runemail = 2;
+          }
+          if (s.floor === 10) {
+            s.stock.starblade = 2;
+            s.stock.starmail = 2;
+          }
+        }
+      }
       s.status = "returned";
       s.room = "";
       s.rooms = [];
       s.acted = [];
       s.guarding = [];
-      s.note =
-        "Returned to Hearth & Hollow. Rest costs 12; fallen seats may be replaced from the remaining recruits.";
+      s.note = `Returned to Hearth & Hollow. Rest costs ${restPrice(s)}; fallen seats may be replaced from remaining recruits. Supplies arrive only once per cleared region.`;
       break;
     case "material":
       s.bone--;
@@ -652,8 +850,7 @@ export function step(before: State, action: unknown): State {
       break;
     case "finish":
       s.status = "complete";
-      s.note =
-        "Region I complete. The other fifteen floors are not implemented.";
+      s.note = `Expedition complete: ${s.totalFloors} floors. This trial is unranked.`;
       break;
   }
   casualties(s);

@@ -30,7 +30,7 @@ for (const theme of ["dark", "light"])
     await page.getByRole("slider", { name: "Replay event" }).focus();
     await page.getByRole("slider").press("End");
     await expect(
-      page.getByText("Region conquered", { exact: true }),
+      page.getByText("Campaign conquered", { exact: true }),
     ).toBeVisible();
     await expect(
       page.getByText("Outcome: success", { exact: false }),

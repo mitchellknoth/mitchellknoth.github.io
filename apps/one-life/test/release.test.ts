@@ -24,6 +24,9 @@ test("ranked starts stay disabled; public fixtures do not claim a real model or 
   assert.equal(manifest.model.provider, "none");
   assert.equal(manifest.seedSetId, "public-dev-v1");
   assert.equal(manifest.publicSeeds.length, 6);
+  assert.equal(manifest.budgets.totalFloors, 20);
+  assert.equal(manifest.smoke.adapter, "scripted/2-unranked");
+  assert.equal(manifest.verifier.environmentMode, "separate");
   assert.equal("heldOutSeeds" in manifest, false);
 });
 test("paired comparison uses matched seed clusters and agrees for equal outcomes", () => {

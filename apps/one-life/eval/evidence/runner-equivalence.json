@@ -1,49 +1,43 @@
 {
   "equivalent": true,
-  "actionCount": 124,
-  "actionsSha256": "fa74ae2c0bd473022951147099393e0e907a89d014074a65267c7ad08874a2ab",
+  "actionCount": 441,
+  "actionsSha256": "703137319bd66241ba825bb96c86895cc4d181ae7f869df409b692adfa68c514",
   "harbor": "0.27.0",
   "pier": "0.3.1",
   "scope": "One public development seed; offline external driver; whole-trial equivalence, not model ranking",
   "grade": {
-    "engine": "one-life/0.1.0",
-    "content": "region-one/1",
+    "engine": "one-life/0.2.0",
+    "content": "four-regions/2",
     "outcome": "success",
-    "depth": 5,
-    "floorsCleared": 5,
-    "level": 5,
+    "depth": 20,
+    "floorsCleared": 20,
+    "level": 15,
     "survivors": 4,
-    "turns": 124,
+    "turns": 441,
     "conquest": true,
     "reward": 1,
     "terminalReason": "success",
-    "actionsSha256": "4fd8ccb3dd40ab6906714e0833c121d80d7ba4615f658c154de8d873fecc0f48",
-    "observationsSha256": "79ce0b0e10b380c3d17c9e727c0c0876498769aecaaee33f8954c49df81b1066",
-    "finalStateSha256": "301be45db617e526bec1046e4de2bfe6a84703d0d3a2003b1f247408421167d5"
+    "actionsSha256": "2a4d69f22c1795936e56b5c6e4e2cbd8c0c8686323125e59bc8e37fcf284b3b9",
+    "observationsSha256": "da219082321a4df88072c295d27b0719f8feefbfd87125d983995269116f39a6",
+    "finalStateSha256": "8fc0c5715144461b9966dfb70fc03bcdf4f7d1f7b8758bbbe9134eb47e76f536"
   },
-  "observationCount": 125,
-  "adapter": "scripted/1-unranked",
-  "checks": {
-    "normalizedObservationHashes": true,
-    "acceptedActions": true,
-    "terminalReason": true,
-    "scoreVector": true,
-    "finalStateHash": true
-  },
+  "observationCount": 442,
+  "adapter": "scripted/2-unranked",
   "verifierMode": "separate",
   "runners": {
     "harbor": {
       "package": "harbor==0.27.0",
       "exitStatus": 0,
-      "job": "region-one-scripted-release",
+      "exceptions": 0,
+      "job": "campaign-v2-final-protocol",
       "boundary": [
         {
-          "container": "one-life-offline-7b1263c3bad846da8240e4b269f66069",
+          "container": "one-life-offline-92420b834ea94476b371b2586504826d",
           "networkMode": "none",
           "trustedReceiptMountedReadOnly": false
         },
         {
-          "container": "one-life-offline-7ec7a262c43e4d598348bb30ef1a0f68",
+          "container": "one-life-offline-98bd877f6800408387cdbcddd474849b",
           "networkMode": "none",
           "trustedReceiptMountedReadOnly": true
         }
@@ -52,19 +46,27 @@
     "pier": {
       "package": "datacurve-pier==0.3.1",
       "exitStatus": 0,
-      "job": "region-one-scripted-release",
+      "exceptions": 0,
+      "job": "campaign-v2-final-protocol",
       "boundary": [
         {
-          "container": "one-life-offline-21581746d4914f1b85b3983608c2aa82",
-          "networkMode": "none",
-          "trustedReceiptMountedReadOnly": true
-        },
-        {
-          "container": "one-life-offline-1fe567ef303c43e38439df926ca7ccde",
+          "container": "one-life-offline-56e99fbab069417f9921b2b98031691f",
           "networkMode": "none",
           "trustedReceiptMountedReadOnly": false
+        },
+        {
+          "container": "one-life-offline-390323c20a2f45b8b268137aea115029",
+          "networkMode": "none",
+          "trustedReceiptMountedReadOnly": true
         }
       ]
     }
+  },
+  "checks": {
+    "normalizedObservationHashes": true,
+    "acceptedActions": true,
+    "terminalReason": true,
+    "scoreVector": true,
+    "finalStateHash": true
   }
 }

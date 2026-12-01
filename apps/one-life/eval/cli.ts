@@ -1,8 +1,14 @@
+import { fakeProvider } from "../src/fake-provider.ts";
 import { gradeCanonicalReplay } from "./trace-grade.ts";
 import { pairedComparison } from "./compare.ts";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve, dirname } from "node:path";
-import { createState, step, ENGINE_VERSION } from "../src/engine.ts";
+import {
+  createState,
+  step,
+  ENGINE_VERSION,
+  type Difficulty,
+} from "../src/engine.ts";
 import {
   runTrial,
   heuristicAdapter,
@@ -25,7 +31,11 @@ const manifest = JSON.parse(
   readFileSync(resolve(import.meta.dirname, "manifest.json"), "utf8"),
 );
 if (command === "fixtures") {
-  const r = await runTrial(manifest.publicSeeds[0]);
+  const r = await runTrial(
+    manifest.publicSeeds[0],
+    undefined,
+    manifest.budgets,
+  );
   write(resolve(root, "generated/known-good.json"), r);
   write(resolve(root, "generated/public/demo.json"), publicReplay(r));
   const defeat = await runTrial(manifest.publicSeeds[0], {
@@ -57,16 +67,21 @@ if (command === "fixtures") {
               resolve(import.meta.dirname, "scripted-public.json"),
               "utf8",
             ),
-          )[seed],
+          )[manifest.budgets.difficulty][seed],
         )
       : heuristicAdapter;
-  const r = await runTrial(seed, adapter);
+  const r = await runTrial(seed, adapter, manifest.budgets);
   write(path, r);
-  console.log(JSON.stringify(verifyReplay(r, seed).summary));
-} else if (command === "verify") {
+  console.log(JSON.stringify(verifyReplay(r, seed, r.config).summary));
+} else if (command === "verify" || command === "legacy-verify") {
   const r = JSON.parse(readFileSync(args[0], "utf8")) as Replay,
     expectedSeed = JSON.parse(readFileSync(args[1], "utf8")).seed;
-  const result = verifyReplay(r, expectedSeed, manifest.budgets);
+  const { verifyReplay: verifyLegacy } =
+    await import("../src/legacy/runner.ts");
+  const result =
+    command === "legacy-verify"
+      ? verifyLegacy(r as never, expectedSeed)
+      : verifyReplay(r, expectedSeed, manifest.budgets);
   write(args[2], result.summary);
 } else if (command === "grade-trace") {
   const replay = JSON.parse(readFileSync(args[0], "utf8")) as Replay;
@@ -96,7 +111,7 @@ if (command === "fixtures") {
       submitted.actions.length > manifest.budgets.maxActions
     )
       throw new Error("Malformed submission or forged score fields");
-    let s = createState(trusted.seed);
+    let s = createState(trusted.seed, trusted.config ?? manifest.budgets);
     for (const a of submitted.actions) s = step(s, a);
     const outcome =
       s.status === "complete"
@@ -132,49 +147,140 @@ if (command === "fixtures") {
     ...result,
   });
   console.log(JSON.stringify(result));
-} else if (command === "calibrate") {
-  const scripts = JSON.parse(
-    readFileSync(resolve(import.meta.dirname, "scripted-public.json"), "utf8"),
-  );
-  const rows = [];
-  for (const seed of manifest.publicSeeds) {
-    for (const [name, adapter] of [
-      ["heuristic", heuristicAdapter],
-      ["scripted", scriptedAdapter(scripts[seed])],
-      ["random", randomAdapter(42)],
-    ] as const) {
-      const start = performance.now(),
-        r = await runTrial(seed, adapter),
-        v = verifyReplay(r, seed);
-      rows.push({
-        seed,
-        baseline: name,
-        ...v.summary,
-        latencyMs: Math.round(performance.now() - start),
-        tokens: r.tokens,
-        costUsd: 0,
+} else if (command === "freeze-public-scripts") {
+  const scripts: Record<string, Record<string, unknown>> = {};
+  for (const difficulty of manifest.calibrationDifficulties) {
+    scripts[difficulty] = {};
+    for (const seed of manifest.publicSeeds) {
+      const r = await runTrial(seed, heuristicAdapter, {
+        ...manifest.budgets,
+        difficulty,
       });
+      scripts[difficulty][seed] = r.events.map((e) => e.action);
     }
   }
+  write(resolve(root, "eval/scripted-public.json"), scripts);
+  console.log(
+    "Froze public correctness scripts for three difficulties; regenerate only for a versioned experiment.",
+  );
+} else if (command === "fake-exercise") {
+  const fake = fakeProvider();
+  const r = await runTrial(
+    manifest.publicSeeds[0],
+    fake.adapter,
+    manifest.budgets,
+  );
+  const faults = [];
+  for (const mode of ["malformed", "batch", "outage", "timeout"] as const) {
+    const bad = await runTrial(
+      manifest.publicSeeds[0],
+      fakeProvider(mode).adapter,
+      {
+        ...manifest.budgets,
+        timeoutMs: mode === "timeout" ? 5 : manifest.budgets.timeoutMs,
+      },
+    );
+    faults.push({
+      mode,
+      outcome: bad.outcome,
+      acceptedActions: bad.events.length,
+    });
+  }
+  const receipt = {
+    adapter: r.adapter,
+    summary: verifyReplay(r, r.seed, r.config).summary,
+    requests: fake.requests.length,
+    requestKeys: [...new Set(fake.requests.map((q) => q.keys.join(",")))],
+    tools: [],
+    networkCalls: 0,
+    providerCostUsd: 0,
+    tokens: 0,
+    faults,
+  };
+  write(resolve(root, "generated/fake-provider.json"), receipt);
+  console.log(JSON.stringify(receipt));
+} else if (command === "calibrate") {
+  const scripts = JSON.parse(
+    readFileSync(resolve(root, "eval/scripted-public.json"), "utf8"),
+  );
+  const rows: (ReturnType<typeof summary> & {
+    seed: string;
+    difficulty: Difficulty;
+    baseline: string;
+    latencyMs: number;
+    tokens: number;
+    costUsd: number;
+  })[] = [];
+  for (const difficulty of manifest.calibrationDifficulties)
+    for (const seed of manifest.publicSeeds) {
+      for (const [name, adapter] of [
+        ["heuristic", heuristicAdapter],
+        ["scripted", scriptedAdapter(scripts[difficulty][seed])],
+        ["random", randomAdapter(42)],
+      ] as const) {
+        const start = performance.now(),
+          r = await runTrial(seed, adapter, {
+            ...manifest.budgets,
+            difficulty,
+          }),
+          v = verifyReplay(r, seed, r.config);
+        rows.push({
+          seed,
+          difficulty,
+          baseline: name,
+          ...v.summary,
+          latencyMs: Math.round(performance.now() - start),
+          tokens: r.tokens,
+          costUsd: 0,
+        });
+      }
+    }
+  const byDifficulty = Object.fromEntries(
+    manifest.calibrationDifficulties.map((difficulty: string) => {
+      const group = rows.filter((r) => r.difficulty === difficulty);
+      return [
+        difficulty,
+        {
+          trialCount: group.length,
+          seedCount: manifest.publicSeeds.length,
+          outcomes: Object.fromEntries(
+            ["heuristic", "scripted", "random"].map((baseline) => [
+              baseline,
+              group
+                .filter((r) => r.baseline === baseline)
+                .reduce((acc: Record<string, number>, r) => {
+                  acc[r.outcome] = (acc[r.outcome] ?? 0) + 1;
+                  return acc;
+                }, {}),
+            ]),
+          ),
+          comparison: pairedComparison(group, "heuristic", "random"),
+        },
+      ];
+    }),
+  );
   const saturated = rows
-    .filter((r) => r.baseline === "heuristic")
+    .filter(
+      (r) =>
+        r.baseline === "heuristic" &&
+        r.difficulty === manifest.budgets.difficulty,
+    )
     .every((r) => r.conquest);
   write(resolve(root, "generated/calibration.json"), {
     manifest,
     trialCount: rows.length,
     rows,
-    comparison: pairedComparison(rows, "heuristic", "random"),
+    byDifficulty,
     heuristicSaturated: saturated,
     rankable: false,
-    reason: saturated
-      ? "Heuristic conquers every public seed. These are regression fixtures, not calibrated ranking difficulty."
-      : "Small public sample; no held-out or real model trials.",
+    reason:
+      "Public difficulty calibration only; no held-out or real model trials. Story is an unranked demonstration.",
   });
   console.log(
     JSON.stringify({
       trials: rows.length,
       heuristicSaturated: saturated,
-      outcomes: rows.map((r) => `${r.baseline}:${r.outcome}`),
+      byDifficulty,
     }),
   );
 } else {

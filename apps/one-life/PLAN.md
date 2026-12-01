@@ -7,3 +7,10 @@
 5. Run engine, replay, economics, hidden-info and mobile/browser checks plus the portfolio checks. Commit locally and provide a reproducible source artifact. No production changes or publication.
 
 Scope: five floors and one boss. The 20-floor campaign and bosses at 10/15/20 remain future work. Fictional sandbox only; no model shell or network tools.
+
+## Campaign v2 continuation
+
+1. Deliver the frozen v1 spectator/source/evidence and screenshot to owner storage if authenticated; preserve the originals and report transfer/preview blockers precisely.
+2. Version rules/replay/prompt/observation to v2, retain v1 engine/verifier, and pass incremental 5/10/15/20-floor gates. Four distinct bosses, once-only region towns/supplies, paid upgrades/rest and no revival/farming.
+3. Exercise the restricted structured adapter with a no-network fake provider; calibrate three visible difficulty settings using matched public seeds and retain all outcomes.
+4. Re-run actual separate-verifier Harbor/Pier parity on a frozen whole-campaign fixture. Test the real local Worker/phone entry, repeat the three portfolio test names without unrelated edits, and keep ranking locked.
