@@ -153,7 +153,9 @@ export function ingest(
       conquest: verified.summary.conquest,
       deepestFloorCleared: verified.summary.floorsCleared,
       depthReached: verified.summary.depth,
-      highestAdventurerLevel: verified.summary.level,
+      highestAdventurerLevel: verified.state.recruited.length
+        ? verified.summary.level
+        : 0,
       survivors: verified.summary.survivors,
       actions: r.events.length,
       wallMs: elapsed,

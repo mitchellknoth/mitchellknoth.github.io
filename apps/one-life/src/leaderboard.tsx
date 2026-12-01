@@ -58,6 +58,16 @@ function Details({ group }: { group: ResultGroup }) {
             </dd>
             <dt>Harness</dt>
             <dd>{d.harness}</dd>
+            {d.generation && (
+              <>
+                <dt>Generation / local limits</dt>
+                <dd>
+                  {Object.entries(d.generation)
+                    .map(([k, v]) => `${k}: ${v}`)
+                    .join(" · ")}
+                </dd>
+              </>
+            )}
             <dt>Time includes</dt>
             <dd>{d.timingScope}</dd>
           </dl>
@@ -72,7 +82,8 @@ function Details({ group }: { group: ResultGroup }) {
                 </strong>
                 <p>
                   Cleared {r.deepestFloorCleared}/{d.config.totalFloors} floors
-                  · highest adventurer level {r.highestAdventurerLevel} ·{" "}
+                  · highest adventurer level{" "}
+                  {r.highestAdventurerLevel || "none (no recruits)"} ·{" "}
                   {r.survivors} survivors
                 </p>
                 <p>
@@ -168,7 +179,7 @@ function ResultsTable({
                 <span className="cell-label" aria-hidden="true">
                   Highest adventurer level
                 </span>
-                <b>{g.highestAdventurerLevel}</b>
+                <b>{g.highestAdventurerLevel || "—"}</b>
               </td>
               <td role="cell">
                 <span className="cell-label" aria-hidden="true">
@@ -415,7 +426,8 @@ export default function Leaderboard() {
                   <p className="section-note">
                     Real local model decisions. These short public-seed pilots
                     use the caps shown below; they are not full-budget benchmark
-                    rankings.
+                    rankings. Host-cap and policy-deadlock diagnostics remain
+                    unscored; inspect each life for its stop context.
                   </p>
                   {filtered.some((g) => g.kind === "pilot") ? (
                     <ResultsTable
@@ -476,7 +488,8 @@ export default function Leaderboard() {
                   <b>Deepest floor cleared</b> is the highest completed floor
                   across those runs. Entering a floor does not clear it.{" "}
                   <b>Highest adventurer level</b> is the highest RPG level
-                  attained, including fallen recruits.
+                  attained, including fallen recruits. A dash means no
+                  adventurer was recruited.
                 </p>
               </div>
               <div>

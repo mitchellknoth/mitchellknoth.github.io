@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { gunzipSync, gzipSync } from "node:zlib";
+import { stable, observe } from "../src/engine.ts";
 import { ingest, type ReviewedManifest } from "../results/ingest.ts";
 import {
   aggregate,
@@ -14,7 +15,8 @@ const root = new URL("../results/", import.meta.url),
   manifest: ReviewedManifest = JSON.parse(
     readFileSync(new URL("reviewed-manifest.json", root), "utf8"),
   );
-const sha = (b: Uint8Array) => createHash("sha256").update(b).digest("hex"),
+const sha = (b: Uint8Array | string) =>
+    createHash("sha256").update(b).digest("hex"),
   read = (p: string) => readFileSync(new URL(p, root));
 const hashes = {
   engine: sha(readFileSync(new URL("../src/engine.ts", import.meta.url))),
@@ -25,17 +27,20 @@ test("actual baseline receipts re-execute actions and use host monotonic first-d
   const { results, replays } = good();
   assert.equal(results.rankingEnabled, false);
   assert.deepEqual(results.ranked, []);
-  assert.equal(results.runs.length, 6);
+  assert.equal(results.runs.length, manifest.entries.length);
   for (const r of results.runs) {
     const entry = manifest.entries.find((e) => e.id === r.id)!,
       clock = JSON.parse(read(entry.clock).toString());
     assert.equal(r.wallMs, clock.elapsedMs);
     assert.equal(r.wallMs, clock.monotonicEndMs - clock.monotonicStartMs);
-    assert.equal(r.kind, "baseline");
-    assert.equal(r.controller.modelId, null);
-    assert.ok(r.highestAdventurerLevel >= 1);
+    assert.equal(r.kind, entry.kind);
+    assert.equal(r.controller.modelId, entry.controller.modelId);
+    assert.ok(r.highestAdventurerLevel >= (r.kind === "baseline" ? 1 : 0));
   }
-  assert.equal(aggregate(results.runs).length, 3);
+  assert.equal(
+    aggregate(results.runs.filter((r) => r.kind === "baseline")).length,
+    3,
+  );
   assert.equal(JSON.stringify(replays).includes('"pre"'), false);
   assert.equal(JSON.stringify(replays).includes('"seed"'), false);
 });
@@ -106,7 +111,7 @@ test("public schema fails closed and highest adventurer level includes the engin
 });
 test("aggregate medians keep controller/config groups separate, sort accessibly and exclude provider faults", () => {
   const d = good().results,
-    g = aggregate(d.runs);
+    g = aggregate(d.runs.filter((r) => r.kind === "baseline"));
   assert.equal(g.length, 3);
   assert.equal(median([100, 300, 200, 400]), 250);
   assert.equal(median([]), null);
@@ -125,4 +130,41 @@ test("aggregate medians keep controller/config groups separate, sort accessibly 
   other.id = "other";
   other.definition.config.maxActions = 12;
   assert.equal(aggregate([first, other]).length, 2);
+});
+
+test("actual local pilot receipts bind measured usage and observation hashes to accepted model actions", () => {
+  const pilots = manifest.entries.filter((e) => e.kind === "pilot"),
+    graded = good().results;
+  assert.ok(pilots.length >= 2);
+  for (const entry of pilots) {
+    const r = JSON.parse(gunzipSync(read(entry.canonical)).toString());
+    const clock = JSON.parse(read(entry.clock).toString());
+    assert.equal(entry.definition.config.maxActions, 12);
+    assert.ok(entry.controller.modelId?.startsWith("Qwen/"));
+    assert.match(entry.controller.revision!, /^[a-f0-9]{40}$/);
+    if (entry.controller.name.includes("1.5B"))
+      assert.equal(
+        graded.runs.find((x) => x.id === entry.id)!.highestAdventurerLevel,
+        0,
+      );
+    assert.equal(clock.calls.length, r.events.length);
+    assert.equal(
+      clock.calls.reduce(
+        (n: number, c: any) => n + c.inputTokens + c.outputTokens,
+        0,
+      ),
+      r.tokens,
+    );
+    assert.ok(clock.providerWaitMs <= clock.elapsedMs);
+    for (const [i, call] of clock.calls.entries()) {
+      assert.equal(
+        call.observationSha256,
+        sha(stable(observe(r.events[i].pre))),
+      );
+      assert.equal(call.inputTokens, call.preflightTokens);
+      assert.ok(call.inputTokens + 128 <= 8192);
+      assert.ok(call.outputTokens <= 128);
+      assert.equal(call.stopType, "eos");
+    }
+  }
 });

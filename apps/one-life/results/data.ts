@@ -261,7 +261,6 @@ export function validateResults(value: unknown): Results {
         r.actions,
         r.repeat,
       ].every(integer) ||
-      r.highestAdventurerLevel < 1 ||
       r.survivors > 4 ||
       r.deepestFloorCleared > c.totalFloors ||
       r.depthReached > c.totalFloors ||

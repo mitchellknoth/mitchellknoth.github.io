@@ -1,6 +1,7 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "test",
+  outputDir: "generated/leaderboard-test-results",
   testMatch: "leaderboard.spec.ts",
   workers: 2,
   reporter: "list",

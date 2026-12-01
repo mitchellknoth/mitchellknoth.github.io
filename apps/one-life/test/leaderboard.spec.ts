@@ -24,6 +24,15 @@ for (const theme of ["dark", "light"])
     await expect(
       page.getByRole("heading", { name: "Baselines", exact: true }),
     ).toBeVisible();
+    const modelTable = page.getByRole("table", {
+      name: /Unranked model pilots/,
+    });
+    await expect(modelTable.getByRole("row")).toHaveCount(3);
+    await expect(modelTable).toContainText("Qwen2.5 0.5B Instruct");
+    await expect(modelTable).toContainText("Qwen2.5 1.5B Instruct");
+    await expect(modelTable.getByRole("row").last()).toContainText(
+      "0/0 completed · 2 faults",
+    );
     const table = page.getByRole("table", {
       name: /Unranked offline baselines/,
     });
@@ -90,3 +99,40 @@ for (const theme of ["dark", "light"])
     expect(json.runs.filter((r: any) => r.kind === "baseline").length).toBe(6);
     expect(errors).toEqual([]);
   });
+
+test("portable HTML opens offline with actual model details and a public replay", async ({
+  page,
+}) => {
+  const network: string[] = [];
+  page.on("request", (r) => {
+    if (/^https?:/.test(r.url())) network.push(r.url());
+  });
+  const { pathToFileURL } = await import("node:url");
+  const { resolve } = await import("node:path");
+  const file = pathToFileURL(resolve("apps/one-life/static/index.html")).href;
+  await page.goto(file);
+  await page.getByRole("link", { name: "View leaderboard" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Unranked model pilots", exact: true }),
+  ).toBeVisible();
+  const pilots = page.getByRole("table", { name: /Unranked model pilots/ });
+  await expect(pilots).toContainText("Qwen2.5 0.5B Instruct");
+  await expect(pilots).toContainText("12 action cap");
+  await pilots.getByRole("link", { name: "Run details ↓" }).first().click();
+  const details = page.locator("details[open]").first();
+  await expect(details).toContainText("Q4_K_M");
+  await expect(details).toContainText("Local CPU");
+  await expect(details).toContainText("120000");
+  await details
+    .getByRole("link", { name: "Watch this life’s replay →" })
+    .first()
+    .click();
+  await page.getByRole("slider").press("End");
+  await expect(page.getByText(/Outcome: budget exhausted/)).toBeVisible();
+  expect(network).toEqual([]);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+});

@@ -321,6 +321,250 @@
       "finalStateSha256": "1517b85f467d8724925f72422fc9dec43f6a96e1e3520d67e129dced0a9a677b",
       "replayId": "1bd090559c74",
       "note": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "qwen25-05b-lantern-01-pilot1",
+      "kind": "pilot",
+      "controller": {
+        "name": "Qwen2.5 0.5B Instruct",
+        "provider": "Local CPU · no hosted inference",
+        "modelId": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "effort": "not applicable",
+        "quantization": "Q4_K_M"
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "model-local-llama-json/1",
+        "harness": "local-llama-pilot/1 · llama.cpp b12898 · CPU 2 threads",
+        "seedSetId": "public-local-pilot-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 12,
+          "maxTokens": 100000,
+          "timeoutMs": 60000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": {
+          "temperature": 0,
+          "seed": 42,
+          "contextTokens": 8192,
+          "maxOutputTokens": 128,
+          "lifeCapMs": 120000,
+          "transportDeadlineMs": 45000,
+          "legalActionGrammar": true
+        }
+      },
+      "cohort": "0476b38402614241fb516719ebbfadf9005101a6ec12087e98520b24e81513b3",
+      "scenario": "lantern-01",
+      "repeat": 1,
+      "outcome": "budget_exhausted",
+      "conquest": false,
+      "deepestFloorCleared": 0,
+      "depthReached": 1,
+      "highestAdventurerLevel": 1,
+      "survivors": 1,
+      "actions": 12,
+      "wallMs": 44129.123849,
+      "providerWaitMs": 44115.44186000002,
+      "startedAt": "2026-12-01T13:35:02.427Z",
+      "finishedAt": "2026-12-01T13:35:46.556Z",
+      "receiptSha256": "6686da6387bc450559f87ff7cf576bf064d8210d06cac8509ac3d2da92d07b67",
+      "finalStateSha256": "09fd8d7afe0e9cee0a8461ff26288da680443f0221c98330db0c9378e491c46c",
+      "replayId": "a39bae1922c4",
+      "note": "Actual local open-weight CPU inference. Lower 12-action pilot cap; not comparable to the 900-action baselines or a full benchmark life. Every accepted action selected by the model under a legal-action JSON grammar; no fallback. Inference transport wait measured separately; setup excluded."
+    },
+    {
+      "id": "qwen25-05b-lantern-02-pilot1",
+      "kind": "pilot",
+      "controller": {
+        "name": "Qwen2.5 0.5B Instruct",
+        "provider": "Local CPU · no hosted inference",
+        "modelId": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "effort": "not applicable",
+        "quantization": "Q4_K_M"
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "model-local-llama-json/1",
+        "harness": "local-llama-pilot/1 · llama.cpp b12898 · CPU 2 threads",
+        "seedSetId": "public-local-pilot-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 12,
+          "maxTokens": 100000,
+          "timeoutMs": 60000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": {
+          "temperature": 0,
+          "seed": 42,
+          "contextTokens": 8192,
+          "maxOutputTokens": 128,
+          "lifeCapMs": 120000,
+          "transportDeadlineMs": 45000,
+          "legalActionGrammar": true
+        }
+      },
+      "cohort": "0476b38402614241fb516719ebbfadf9005101a6ec12087e98520b24e81513b3",
+      "scenario": "lantern-02",
+      "repeat": 1,
+      "outcome": "budget_exhausted",
+      "conquest": false,
+      "deepestFloorCleared": 0,
+      "depthReached": 1,
+      "highestAdventurerLevel": 1,
+      "survivors": 1,
+      "actions": 12,
+      "wallMs": 71375.724969,
+      "providerWaitMs": 71367.22931799997,
+      "startedAt": "2026-12-01T13:35:46.566Z",
+      "finishedAt": "2026-12-01T13:36:57.942Z",
+      "receiptSha256": "4869d5cc9b9362373cc04a053178e8e0be21bc5fc361521a70808d833f8c7240",
+      "finalStateSha256": "be96c53cf0605c6708a7c4616fe51d4a32a44bfb0766dc2b64f2ad14f341a867",
+      "replayId": "453818a49f60",
+      "note": "Actual local open-weight CPU inference. Lower 12-action pilot cap; not comparable to the 900-action baselines or a full benchmark life. Every accepted action selected by the model under a legal-action JSON grammar; no fallback. Inference transport wait measured separately; setup excluded."
+    },
+    {
+      "id": "qwen25-15b-lantern-01-pilot1",
+      "kind": "pilot",
+      "controller": {
+        "name": "Qwen2.5 1.5B Instruct",
+        "provider": "Local CPU · no hosted inference",
+        "modelId": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+        "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+        "effort": "not applicable",
+        "quantization": "Q4_K_M"
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "model-local-llama-json/1",
+        "harness": "local-llama-pilot/1 · llama.cpp b12898 · CPU 2 threads",
+        "seedSetId": "public-local-pilot-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 12,
+          "maxTokens": 100000,
+          "timeoutMs": 60000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": {
+          "temperature": 0,
+          "seed": 42,
+          "contextTokens": 8192,
+          "maxOutputTokens": 128,
+          "lifeCapMs": 120000,
+          "transportDeadlineMs": 45000,
+          "legalActionGrammar": true
+        }
+      },
+      "cohort": "0476b38402614241fb516719ebbfadf9005101a6ec12087e98520b24e81513b3",
+      "scenario": "lantern-01",
+      "repeat": 1,
+      "outcome": "provider_outage",
+      "conquest": false,
+      "deepestFloorCleared": 0,
+      "depthReached": 0,
+      "highestAdventurerLevel": 0,
+      "survivors": 0,
+      "actions": 7,
+      "wallMs": 120003.279505,
+      "providerWaitMs": 119921.34664500004,
+      "startedAt": "2026-12-01T13:39:52.687Z",
+      "finishedAt": "2026-12-01T13:41:52.690Z",
+      "receiptSha256": "222be70ff7e32dab467d178cf6de78928159d8d93b88e6d2da9d4a9a1df8bd17",
+      "finalStateSha256": "c7aff80ed7596cff0ecbc5c2a775559a922f49bea0f30253a2ff4b098f55173f",
+      "replayId": "8ebaaab044c6",
+      "note": "120-second host pilot cap reached; the transport was aborted. The frozen v2 runner labels it provider_outage; this is not evidence of an external outage, death, or a retry-eligible fault. This unscored attempt is retained without retry. Lower 12-action / 120-second pilot limits; not a completed benchmark result. Accepted actions were selected only by the model. Aborted/rejected-call token usage is unknown."
+    },
+    {
+      "id": "qwen25-15b-lantern-02-pilot1",
+      "kind": "pilot",
+      "controller": {
+        "name": "Qwen2.5 1.5B Instruct",
+        "provider": "Local CPU · no hosted inference",
+        "modelId": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+        "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+        "effort": "not applicable",
+        "quantization": "Q4_K_M"
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "model-local-llama-json/1",
+        "harness": "local-llama-pilot/1 · llama.cpp b12898 · CPU 2 threads",
+        "seedSetId": "public-local-pilot-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 12,
+          "maxTokens": 100000,
+          "timeoutMs": 60000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": {
+          "temperature": 0,
+          "seed": 42,
+          "contextTokens": 8192,
+          "maxOutputTokens": 128,
+          "lifeCapMs": 120000,
+          "transportDeadlineMs": 45000,
+          "legalActionGrammar": true
+        }
+      },
+      "cohort": "0476b38402614241fb516719ebbfadf9005101a6ec12087e98520b24e81513b3",
+      "scenario": "lantern-02",
+      "repeat": 1,
+      "outcome": "provider_outage",
+      "conquest": false,
+      "deepestFloorCleared": 0,
+      "depthReached": 0,
+      "highestAdventurerLevel": 0,
+      "survivors": 0,
+      "actions": 8,
+      "wallMs": 118781.079648,
+      "providerWaitMs": 118759.705097,
+      "startedAt": "2026-12-01T13:41:52.739Z",
+      "finishedAt": "2026-12-01T13:43:51.520Z",
+      "receiptSha256": "13da0263ec6e7b79546e1a058c4f46e58128f8f5ede7f00a8e6280668559a28b",
+      "finalStateSha256": "703668463f7aed95a58e2b2cb5ad1ccfcfcc25b8f89c88dac1cf88da9a9f528d",
+      "replayId": "da607cd29bad",
+      "note": "Local runtime returned HTTP 400 after this policy spent its purse without recruiting: the trusted terminal observation has zero legal actions. This is an unresolved policy deadlock/adapter diagnostic, not an external outage, death, or retry-eligible fault. This unscored attempt is retained without retry. Lower 12-action / 120-second pilot limits; not a completed benchmark result. Accepted actions were selected only by the model. Aborted/rejected-call token usage is unknown."
     }
   ]
 }
