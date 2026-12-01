@@ -7,12 +7,17 @@
   "exclude": [
     "dist",
     "dist-agent-on",
-    "worker"
+    "worker",
+    "apps/one-life/worker",
+    "apps/one-life/dist",
+    "apps/one-life/generated"
   ],
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     },
     "jsx": "react-jsx",
     "jsxImportSource": "react"

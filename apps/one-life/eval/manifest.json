@@ -1,0 +1,68 @@
+{
+  "manifestVersion": "one-life-eval/1",
+  "engine": "one-life/0.1.0",
+  "content": "region-one/1",
+  "observation": "party-observation/1",
+  "prompt": "one-action-no-tools/1",
+  "adapter": "offline-heuristic/1-unranked",
+  "seedSetId": "public-dev-v1",
+  "publicSeeds": [
+    "lantern-01",
+    "lantern-02",
+    "lantern-03",
+    "lantern-04",
+    "lantern-05",
+    "lantern-06"
+  ],
+  "division": "unranked",
+  "rankedEnabled": false,
+  "model": {
+    "provider": "none",
+    "modelId": "offline-policy",
+    "reasoning": "none",
+    "temperature": null
+  },
+  "budgets": {
+    "maxActions": 500,
+    "maxTokens": 100000,
+    "timeoutMs": 10000
+  },
+  "repeatsPerSeed": 1,
+  "retry": {
+    "modelLoss": "never",
+    "invalidAction": "never",
+    "actionOrTokenBudget": "never",
+    "providerOrEnvironmentFault": "one separately logged rerun with the same frozen configuration; retain original"
+  },
+  "ranking": "disabled pending calibration, held-out seed custody and real restricted-driver validation",
+  "toolPins": {
+    "node": "24.22.3",
+    "harbor": "0.27.0",
+    "pier": "0.3.1"
+  },
+  "sourceHashes": {
+    "apps/one-life/src/engine.ts": "65a7435ba8d2c7521054ef7e58219568fb0e29aa3a1b58e219233fa92f4d2266",
+    "apps/one-life/src/runner.ts": "a8779b51e33548bd244bfd9fe49fe8a7b09962b76b7f58fe7a3def867812c91c",
+    "apps/one-life/eval/scripted-public.json": "5090b5dcd637a7253e24f5e3ff9a54423e9f86d57fbcb0e378300e9db4f9ed70",
+    "apps/one-life/eval/compare.ts": "0f22048508157fae52f8f57a488b640131b49fccb9991a1c6435e36f1a563823",
+    "apps/one-life/eval/cli.ts": "c973a966236d86bf01257d207422d3ef6a9af4b9e11588764008308688fe2ab7",
+    "apps/one-life/eval/external_agent.py": "d1f0494e60959444b0af5e91bf5809fb186a6b813dbed3f504bcbf9d30a52b06",
+    "apps/one-life/eval/external_environment.py": "9341cafa208895e8c94627aed099d8ed69dd5f8717a572e548586d6912a94e9c",
+    "apps/one-life/eval/trace-grade.ts": "8f44d104b8abec8ff99ec114c35227b4c3d592459af495d8c1fdf4ffe5500d50",
+    "apps/one-life/eval/export-tasks.py": "9973c05c851fb0381e70bdcb2049a591f899f8e2a56c0d32af77f5f7043ca2f9",
+    "apps/one-life/eval/compare-runners.py": "c708095334b4afed323b49782c566b3b33b4824f40668d2d79584bc66be7a485",
+    "apps/one-life/eval/run-smoke.sh": "21b882bddb18e7f939c4b30e63de4d088290f1880b6ed3bc3601d08919898bce",
+    "apps/one-life/eval/framework_cli.py": "48d68705fdeb42edc5ea8dcc88ed5a85f0a9e5a14d03a180c8f6d44d26900694"
+  },
+  "portfolioBoundaryHashes": {
+    "wrangler.jsonc": "e8c85e47cfde7c1d3b0e20841ce28b81562ad6c4b82b57436139945899c9bbc9",
+    "worker/index.ts": "9f8f771bd40605003189a425324ef857821675b828ade37e4f16228e9ea7c01f",
+    ".github/workflows/deploy.yml": "1a203f1b035cf6123c5866442e036600140e12af9c77ac8c34cc28f4b36a56f2"
+  },
+  "verifier": {
+    "environmentMode": "separate",
+    "input": "read-only trusted host canonical engine trace",
+    "modelWritable": false,
+    "frameworkRetries": 0
+  }
+}

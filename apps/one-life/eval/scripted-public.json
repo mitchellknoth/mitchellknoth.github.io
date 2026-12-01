@@ -1,0 +1,3334 @@
+{
+  "lantern-01": [
+    {
+      "type": "recruit",
+      "actor": "juno"
+    },
+    {
+      "type": "recruit",
+      "actor": "vale"
+    },
+    {
+      "type": "recruit",
+      "actor": "orin"
+    },
+    {
+      "type": "recruit",
+      "actor": "mira"
+    },
+    {
+      "type": "buy",
+      "item": "blade"
+    },
+    {
+      "type": "equip",
+      "actor": "vale",
+      "item": "blade"
+    },
+    {
+      "type": "buy",
+      "item": "mail"
+    },
+    {
+      "type": "equip",
+      "actor": "juno",
+      "item": "mail"
+    },
+    {
+      "type": "buy",
+      "item": "potion"
+    },
+    {
+      "type": "enter"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f1r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f1r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f2r1e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r1e1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "use",
+      "actor": "juno",
+      "target": "vale",
+      "item": "potion"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "return"
+    },
+    {
+      "type": "rest"
+    },
+    {
+      "type": "material",
+      "choice": "craft",
+      "actor": "juno"
+    },
+    {
+      "type": "finish"
+    }
+  ],
+  "lantern-02": [
+    {
+      "type": "recruit",
+      "actor": "juno"
+    },
+    {
+      "type": "recruit",
+      "actor": "vale"
+    },
+    {
+      "type": "recruit",
+      "actor": "orin"
+    },
+    {
+      "type": "recruit",
+      "actor": "mira"
+    },
+    {
+      "type": "buy",
+      "item": "blade"
+    },
+    {
+      "type": "equip",
+      "actor": "vale",
+      "item": "blade"
+    },
+    {
+      "type": "buy",
+      "item": "mail"
+    },
+    {
+      "type": "equip",
+      "actor": "juno",
+      "item": "mail"
+    },
+    {
+      "type": "buy",
+      "item": "potion"
+    },
+    {
+      "type": "enter"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f3r1e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r1e1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f4r3e1"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "return"
+    },
+    {
+      "type": "rest"
+    },
+    {
+      "type": "material",
+      "choice": "craft",
+      "actor": "juno"
+    },
+    {
+      "type": "finish"
+    }
+  ],
+  "lantern-03": [
+    {
+      "type": "recruit",
+      "actor": "juno"
+    },
+    {
+      "type": "recruit",
+      "actor": "vale"
+    },
+    {
+      "type": "recruit",
+      "actor": "orin"
+    },
+    {
+      "type": "recruit",
+      "actor": "mira"
+    },
+    {
+      "type": "buy",
+      "item": "blade"
+    },
+    {
+      "type": "equip",
+      "actor": "vale",
+      "item": "blade"
+    },
+    {
+      "type": "buy",
+      "item": "mail"
+    },
+    {
+      "type": "equip",
+      "actor": "juno",
+      "item": "mail"
+    },
+    {
+      "type": "buy",
+      "item": "potion"
+    },
+    {
+      "type": "enter"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f1r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f1r1e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r1e1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "return"
+    },
+    {
+      "type": "rest"
+    },
+    {
+      "type": "material",
+      "choice": "craft",
+      "actor": "juno"
+    },
+    {
+      "type": "finish"
+    }
+  ],
+  "lantern-04": [
+    {
+      "type": "recruit",
+      "actor": "juno"
+    },
+    {
+      "type": "recruit",
+      "actor": "vale"
+    },
+    {
+      "type": "recruit",
+      "actor": "orin"
+    },
+    {
+      "type": "recruit",
+      "actor": "mira"
+    },
+    {
+      "type": "buy",
+      "item": "blade"
+    },
+    {
+      "type": "equip",
+      "actor": "vale",
+      "item": "blade"
+    },
+    {
+      "type": "buy",
+      "item": "mail"
+    },
+    {
+      "type": "equip",
+      "actor": "juno",
+      "item": "mail"
+    },
+    {
+      "type": "buy",
+      "item": "potion"
+    },
+    {
+      "type": "enter"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f1r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f1r1e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r1e1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f1r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f1r3e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "return"
+    },
+    {
+      "type": "rest"
+    },
+    {
+      "type": "material",
+      "choice": "craft",
+      "actor": "juno"
+    },
+    {
+      "type": "finish"
+    }
+  ],
+  "lantern-05": [
+    {
+      "type": "recruit",
+      "actor": "juno"
+    },
+    {
+      "type": "recruit",
+      "actor": "vale"
+    },
+    {
+      "type": "recruit",
+      "actor": "orin"
+    },
+    {
+      "type": "recruit",
+      "actor": "mira"
+    },
+    {
+      "type": "buy",
+      "item": "blade"
+    },
+    {
+      "type": "equip",
+      "actor": "vale",
+      "item": "blade"
+    },
+    {
+      "type": "buy",
+      "item": "mail"
+    },
+    {
+      "type": "equip",
+      "actor": "juno",
+      "item": "mail"
+    },
+    {
+      "type": "buy",
+      "item": "potion"
+    },
+    {
+      "type": "enter"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f2r1e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r1e1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r1e1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f4r3e1"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "return"
+    },
+    {
+      "type": "rest"
+    },
+    {
+      "type": "material",
+      "choice": "craft",
+      "actor": "juno"
+    },
+    {
+      "type": "finish"
+    }
+  ],
+  "lantern-06": [
+    {
+      "type": "recruit",
+      "actor": "juno"
+    },
+    {
+      "type": "recruit",
+      "actor": "vale"
+    },
+    {
+      "type": "recruit",
+      "actor": "orin"
+    },
+    {
+      "type": "recruit",
+      "actor": "mira"
+    },
+    {
+      "type": "buy",
+      "item": "blade"
+    },
+    {
+      "type": "equip",
+      "actor": "vale",
+      "item": "blade"
+    },
+    {
+      "type": "buy",
+      "item": "mail"
+    },
+    {
+      "type": "equip",
+      "actor": "juno",
+      "item": "mail"
+    },
+    {
+      "type": "buy",
+      "item": "potion"
+    },
+    {
+      "type": "enter"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f1r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f2r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f2r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f3r1e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r1e1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f3r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f3r3e1"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f4r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f4r3e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f4r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "descend"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r1e1"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r1e0"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r3e0"
+    },
+    {
+      "type": "move",
+      "room": "r4"
+    },
+    {
+      "type": "move",
+      "room": "r6"
+    },
+    {
+      "type": "move",
+      "room": "r2"
+    },
+    {
+      "type": "move",
+      "room": "r0"
+    },
+    {
+      "type": "move",
+      "room": "r1"
+    },
+    {
+      "type": "move",
+      "room": "r3"
+    },
+    {
+      "type": "move",
+      "room": "r5"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "mira",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "skill",
+      "actor": "mira",
+      "target": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "juno",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "vale",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "guard",
+      "actor": "juno"
+    },
+    {
+      "type": "guard",
+      "actor": "vale"
+    },
+    {
+      "type": "attack",
+      "actor": "orin",
+      "target": "f5r5e0"
+    },
+    {
+      "type": "return"
+    },
+    {
+      "type": "rest"
+    },
+    {
+      "type": "material",
+      "choice": "craft",
+      "actor": "juno"
+    },
+    {
+      "type": "finish"
+    }
+  ]
+}

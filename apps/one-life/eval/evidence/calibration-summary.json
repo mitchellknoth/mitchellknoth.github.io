@@ -1,0 +1,58 @@
+{
+  "trialCount": 18,
+  "seedCount": 6,
+  "heuristicConquests": 6,
+  "scriptedConquests": 6,
+  "randomConquests": 0,
+  "outcomes": {
+    "budget_exhausted": 6,
+    "success": 12
+  },
+  "apiCostUsd": 0,
+  "tokens": 0,
+  "latencyMs": {
+    "heuristic": {
+      "min": 62,
+      "max": 159
+    },
+    "scripted": {
+      "min": 56,
+      "max": 121
+    },
+    "random": {
+      "min": 353,
+      "max": 690
+    }
+  },
+  "comparison": {
+    "left": "heuristic",
+    "right": "random",
+    "pairedSeedCount": 6,
+    "method": "95% percentile paired seed-cluster bootstrap; 5000 draws; deterministic resampling seed 42; descriptive public-fixture comparison only",
+    "metrics": {
+      "conquest": {
+        "meanDifference": 1,
+        "interval95": [
+          1,
+          1
+        ]
+      },
+      "floorsCleared": {
+        "meanDifference": 4.5,
+        "interval95": [
+          4.166666666666667,
+          4.833333333333333
+        ]
+      },
+      "level": {
+        "meanDifference": 3.1666666666666665,
+        "interval95": [
+          3,
+          3.5
+        ]
+      }
+    }
+  },
+  "rankable": false,
+  "reason": "Heuristic conquers every public seed. These are regression fixtures, not calibrated ranking difficulty."
+}
