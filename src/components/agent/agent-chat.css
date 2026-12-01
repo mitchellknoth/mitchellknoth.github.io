@@ -1,27 +1,114 @@
-/* Layout of the homepage agent island. Colours come from site tokens (global.css) and the shadcn
-   token map (src/styles/agent-theme.css); this file only composes the island. Width class: the
-   island sits in the hero's second column, so it never stretches across the shell on its own. */
+/* The hero keeps its slot even while the same panel is in the browser's modal top layer. */
 .agent-island {
-  /* A strong ease-out: UI motion starts fast so it reads as a response to the visitor's action. */
   --agent-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  display: grid;
-  gap: 1.25rem;
-  padding: 1.25rem;
+  min-inline-size: 0;
+  block-size: 21.25rem;
+}
+
+.agent-panel[open] {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  overflow-y: auto;
+  margin: 0;
+  padding: 1rem 1.125rem;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
   background: var(--bg-elevated);
   color: var(--fg);
-  font-size: 17px;
-  line-height: 1.7;
-}
-@media (min-width: 768px) {
-  .agent-island { padding: 1.5rem 1.75rem; }
 }
 
+@media (max-width: 479px) {
+  .agent-island { block-size: 21rem; }
+}
+
+@media (min-width: 768px) {
+  .agent-panel[open] { padding: 1.25rem 1.5rem; }
+}
+
+.agent-panel:modal {
+  position: fixed;
+  inset: 0;
+  block-size: 100dvh;
+  padding-block: clamp(0.85rem, 3vh, 2rem);
+  border: 0;
+  border-radius: 0;
+  background: var(--bg);
+  overscroll-behavior: contain;
+}
+
+.agent-panel:modal > * {
+  inline-size: min(100%, 49rem);
+  margin-inline: auto;
+}
+
+.agent-panel:modal .agent-header {
+  padding-block-end: 0.7rem;
+  border-block-end: 1px solid var(--border);
+}
+
+:root:has(.agent-panel:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.agent-body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.agent-body:has(.agent-suggestions) { justify-content: center; }
+
+.agent-body > .agent-notice { margin-block-end: 0.75rem; }
+
+.agent-reading {
+  min-block-size: 0;
+  flex: 1 1 0;
+}
+
+.agent-reading:not([data-active]) { flex: 0 0 0; }
+
+.agent-body:has(.agent-reading[data-active]) .agent-form { margin-block-start: 0.75rem; }
+
+.agent-timeline {
+  min-block-size: 0;
+  padding: 0.35rem 0.4rem;
+  padding-inline-end: 3rem;
+  gap: 1rem;
+}
+
+.agent-viewport { mask-image: none; }
+
+.agent-reading [data-slot="message-scroller-button"] {
+  inset-inline-start: auto;
+  inset-inline-end: 0.25rem;
+  inset-block-end: 0.35rem;
+  translate: none;
+}
+
+.agent-reading [data-slot="message-scroller-viewport"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* A short full-screen viewport (for example, in landscape) can scroll the panel as well. */
+@media (max-height: 430px) {
+  .agent-panel:modal .agent-body { min-block-size: 12rem; }
+}
+
+.agent-header { container-type: inline-size; }
+
 .agent-header h2 {
-  margin: 0 0 0.5rem;
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 2.2vw, 2rem);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.015em;
@@ -37,12 +124,47 @@
 }
 .agent-header-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0 1rem;
+  gap: 0.5rem;
 }
-.agent-header-row h2 { margin-bottom: 0.25rem; }
+
+.agent-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+}
+
+.agent-view-button {
+  border-color: var(--editorial-border);
+  border-radius: 6px;
+  color: var(--fg);
+}
+
+.agent-how {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border-radius: 6px;
+}
+
+.agent-how:hover { background: var(--muted); }
+.agent-how span { display: none; }
+
+@container (max-width: 19.5rem) {
+  .agent-view-button { padding-inline: 0.5rem; }
+  .agent-view-button span { display: none; }
+}
+
+@container (min-width: 27rem) {
+  .agent-how { padding-inline: 0.65rem; }
+  .agent-how svg { display: none; }
+  .agent-how span { display: inline; }
+}
+
 .agent-how,
 .agent-notice a,
 .agent-reply a:not(.agent-source) {
@@ -77,30 +199,31 @@
 
 .agent-suggestions {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 0.5rem;
-  margin: 0;
+  margin-block-start: 0.75rem;
   padding: 0;
   list-style: none;
 }
 .agent-suggestion {
-  display: flex;
-  align-items: center;
-  width: fit-content;
-  max-width: 100%;
+  justify-content: space-between;
+  width: 100%;
+  height: auto;
   min-height: 44px;
-  padding: 0.55rem 0.85rem;
-  /* The border is what marks a suggestion as a control, so it meets 3:1. */
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--editorial-border);
-  border-radius: 8px;
+  border-radius: 6px;
   background: transparent;
   color: var(--fg);
-  font: inherit;
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 400;
   line-height: 1.45;
   text-align: left;
+  white-space: normal;
   cursor: pointer;
   transition: border-color 150ms ease, background-color 150ms ease, transform 160ms var(--agent-ease-out);
 }
+.agent-suggestion svg { color: var(--accent); }
 /* Touch devices fire :hover on tap, so the hover treatment is for pointers that can really hover. */
 @media (hover: hover) and (pointer: fine) {
   .agent-suggestion:hover:not(:disabled) { border-color: var(--accent); background: var(--muted); }
@@ -110,8 +233,42 @@
 
 
 .agent-reply p { margin: 0; text-wrap: pretty; max-width: 68ch; }
-.agent-source { display: flex; text-decoration: none; }
-.agent-source:hover [data-slot="trace-title"] { text-decoration: underline; text-underline-offset: 3px; }
+.agent-timeline p { overflow-wrap: anywhere; }
+
+.agent-sources {
+  max-inline-size: 68ch;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid var(--border);
+}
+.agent-sources-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--fg-muted);
+  font-size: 14px;
+}
+.agent-sources ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  list-style: none;
+}
+.agent-sources li { min-inline-size: 0; }
+.agent-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.45;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.agent-source svg { flex: none; }
 
 /* The field's boundary is essential, so it uses the 3:1 editorial border rather than a tint. */
 .agent-field {
@@ -125,18 +282,10 @@
   width: 100%;
   min-width: 0;
   max-width: 100%;
+  max-height: 5rem;
   overflow-wrap: anywhere;
 }
-.agent-hint {
-  color: var(--fg-dim);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.5;
-}
-@media (max-width: 479px) {
-  .agent-hint { display: none; }
-}
+.agent-panel:modal .agent-field textarea { max-height: min(10rem, 25dvh); }
 
 /* The answer in flight. The words change with the phase the Worker reports and then with the clock; answer text is never streamed. */
 .agent-waiting {
@@ -165,7 +314,6 @@
 .agent-verify {
   display: grid;
   gap: 0.5rem;
-  margin-bottom: 0.75rem;
   padding: 0.9rem 1rem;
   border-left: 2px solid var(--editorial-border);
 }
@@ -186,11 +334,14 @@
 .agent-verify [data-turnstile-slot] { min-height: 65px; }
 
 .agent-count {
+  display: block;
+  padding-block-start: 0.25rem;
   color: var(--fg-dim);
   font-family: var(--font-mono);
   font-size: 12px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
+  text-align: end;
 }
 /* Over the limit is said in words for assistive tech; sighted visitors get the stronger foreground. */
 .agent-count[data-over] { color: var(--fg); font-weight: 600; }
