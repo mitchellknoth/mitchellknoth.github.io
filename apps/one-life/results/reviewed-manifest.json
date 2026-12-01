@@ -1,0 +1,274 @@
+{
+  "schema": "one-life-reviewed-ingestion/1",
+  "rankingEnabled": false,
+  "sourceSnapshot": "b5d91d34c4b87563827f0b32529fc2f06bedb8bf",
+  "expectedEngineSha256": "ee3741256d766d570ecb2a016b6c2b7c82355bb9972ac639368d27cca6eef24c",
+  "expectedRunnerSha256": "5f82881e824b13c2b417703a4e7ae8688aedfc6bd32f4b5f4dbe4f81ee4d7b78",
+  "measurementHarnessSha256": "130cdea3876c70365aebd1e3153c360627cc86512b7fd42117c500729ddc5158",
+  "publicPanels": {
+    "public-baselines-two-seeds/v1": [
+      "lantern-01",
+      "lantern-02"
+    ]
+  },
+  "entries": [
+    {
+      "id": "scripted-lantern-01-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Scripted reference",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "scripted/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "scripted/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "seed": "lantern-01",
+      "repeat": 1,
+      "canonical": "receipts/scripted-lantern-01-v2.json.gz",
+      "canonicalSha256": "e26619afabd9821210b05f7e30e0cf8692850fc8e003dd88006a6225440cd29d",
+      "clock": "receipts/scripted-lantern-01-v2-clock.json",
+      "clockSha256": "d832b73797ee0e957b810535308bf5615a769e906f7d68430362363ab8ff364e",
+      "clockFormat": "host-life/1",
+      "measurementNote": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "scripted-lantern-02-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Scripted reference",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "scripted/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "scripted/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "seed": "lantern-02",
+      "repeat": 1,
+      "canonical": "receipts/scripted-lantern-02-v2.json.gz",
+      "canonicalSha256": "0a1db1b06b19487bb0c2cb08af616f946acd77c2a30b063a12de8caef551a741",
+      "clock": "receipts/scripted-lantern-02-v2-clock.json",
+      "clockSha256": "a81b4f17de8ee5e39198c4e817f7a04a7540c617433a488fa5215c8015931c18",
+      "clockFormat": "host-life/1",
+      "measurementNote": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "heuristic-lantern-01-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Heuristic policy",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "offline-heuristic/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "offline-heuristic/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "seed": "lantern-01",
+      "repeat": 1,
+      "canonical": "receipts/heuristic-lantern-01-v2.json.gz",
+      "canonicalSha256": "f92cc86eab77ae7c95c9ceecab44e9031b1f50c1cf8a3191f08837587019aadd",
+      "clock": "receipts/heuristic-lantern-01-v2-clock.json",
+      "clockSha256": "fa548949d94f88bfccc6860699e461a977a01a440eacdde57201f4824e02be15",
+      "clockFormat": "host-life/1",
+      "measurementNote": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "heuristic-lantern-02-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Heuristic policy",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "offline-heuristic/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "offline-heuristic/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "seed": "lantern-02",
+      "repeat": 1,
+      "canonical": "receipts/heuristic-lantern-02-v2.json.gz",
+      "canonicalSha256": "8978a74620997ed4a6f56dce8eec56fc8e23c10819d376430a4433751a443e31",
+      "clock": "receipts/heuristic-lantern-02-v2-clock.json",
+      "clockSha256": "8b66a63d01107b542a6aa56fca247d3758db84c9cf66f7c9ea1cb58338d3ec4b",
+      "clockFormat": "host-life/1",
+      "measurementNote": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "random-lantern-01-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Random legal policy",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "random-legal/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "random-legal/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "seed": "lantern-01",
+      "repeat": 1,
+      "canonical": "receipts/random-lantern-01-v2.json.gz",
+      "canonicalSha256": "34c456131f57dbff89e675b198ae9d34dc2c94ff3064f9160b8b7928c892dfaf",
+      "clock": "receipts/random-lantern-01-v2-clock.json",
+      "clockSha256": "d3f7f6bb723ba1e46ddf2351259d3d3c20bd86663caefc0ad9e5baca2d44e71f",
+      "clockFormat": "host-life/1",
+      "measurementNote": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "random-lantern-02-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Random legal policy",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "random-legal/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "random-legal/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "seed": "lantern-02",
+      "repeat": 1,
+      "canonical": "receipts/random-lantern-02-v2.json.gz",
+      "canonicalSha256": "446daec92e88f7f5cd7ea565ecb39e0060ebc03bf43b5fba2f8dab16407e6088",
+      "clock": "receipts/random-lantern-02-v2-clock.json",
+      "clockSha256": "7810badeb44acdae28c37d910e22655301c58e7ab5598970a1ca20877cd12c10",
+      "clockFormat": "host-life/1",
+      "measurementNote": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    }
+  ]
+}

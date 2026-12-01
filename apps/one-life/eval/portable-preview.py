@@ -1,5 +1,6 @@
 """Bundle the built public spectator into one offline HTML file; never include canonical audits."""
 import base64
+import gzip
 import json
 import re
 import sys
@@ -32,14 +33,17 @@ def js_tag(match):
     js = asset(match[1]).read_text().replace('</script', '<\\/script')
     return '<script type="module">' + js + '</script>'
 html = re.sub(r'<script[^>]+src="([^"]+\.js)"[^>]*></script>', js_tag, html)
-fixtures = {name: json.loads((dist / name).read_text()) for name in ['demo.json', 'defeat.json']}
-encoded = base64.b64encode(json.dumps(fixtures, separators=(',', ':')).encode()).decode()
+fixtures = {name: json.loads((dist / name).read_text()) for name in sorted(p.name for p in dist.glob('*.json'))}
+packed={name:base64.b64encode(gzip.compress(json.dumps(value,separators=(',',':')).encode(),mtime=0)).decode() for name,value in fixtures.items()}
+encoded=base64.b64encode(json.dumps(packed,separators=(',',':')).encode()).decode()
 shim = '''<script>
 const offlineReplays=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob("ENCODED"),c=>c.charCodeAt(0))));
 const nativeFetch=window.fetch.bind(window);
 window.fetch=(input,options)=>{
  const name=String(input).split('/').pop();
- return Object.hasOwn(offlineReplays,name)?Promise.resolve(new Response(JSON.stringify(offlineReplays[name]),{headers:{'content-type':'application/json'}})):nativeFetch(input,options);
+ if(!Object.hasOwn(offlineReplays,name))return nativeFetch(input,options);
+ const compressed=Uint8Array.from(atob(offlineReplays[name]),c=>c.charCodeAt(0));
+ return Promise.resolve(new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip')),{headers:{'content-type':'application/json'}}));
 };
 document.addEventListener('DOMContentLoaded',()=>{const wordmark=document.querySelector('.wordmark');if(wordmark)wordmark.href=location.pathname;});
 </script>'''.replace('ENCODED', encoded)

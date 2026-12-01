@@ -1,0 +1,326 @@
+{
+  "schema": "one-life-results/1",
+  "methodologyVersion": "one-life-results-method/1",
+  "rankingEnabled": false,
+  "ranked": [],
+  "runs": [
+    {
+      "id": "scripted-lantern-01-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Scripted reference",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "scripted/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "scripted/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "cohort": "b90338d9879be4cd43a85421bd8b115241e9108edba1452e585d31fe264f3e18",
+      "scenario": "lantern-01",
+      "repeat": 1,
+      "outcome": "success",
+      "conquest": true,
+      "deepestFloorCleared": 20,
+      "depthReached": 20,
+      "highestAdventurerLevel": 15,
+      "survivors": 4,
+      "actions": 441,
+      "wallMs": 121.68801899999998,
+      "providerWaitMs": null,
+      "startedAt": "2026-12-01T13:22:30.297Z",
+      "finishedAt": "2026-12-01T13:22:30.418Z",
+      "receiptSha256": "e26619afabd9821210b05f7e30e0cf8692850fc8e003dd88006a6225440cd29d",
+      "finalStateSha256": "8fc0c5715144461b9966dfb70fc03bcdf4f7d1f7b8758bbbe9134eb47e76f536",
+      "replayId": "1fdc970f54bd",
+      "note": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "scripted-lantern-02-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Scripted reference",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "scripted/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "scripted/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "cohort": "b90338d9879be4cd43a85421bd8b115241e9108edba1452e585d31fe264f3e18",
+      "scenario": "lantern-02",
+      "repeat": 1,
+      "outcome": "success",
+      "conquest": true,
+      "deepestFloorCleared": 20,
+      "depthReached": 20,
+      "highestAdventurerLevel": 15,
+      "survivors": 4,
+      "actions": 437,
+      "wallMs": 73.063128,
+      "providerWaitMs": null,
+      "startedAt": "2026-12-01T13:22:30.632Z",
+      "finishedAt": "2026-12-01T13:22:30.705Z",
+      "receiptSha256": "0a1db1b06b19487bb0c2cb08af616f946acd77c2a30b063a12de8caef551a741",
+      "finalStateSha256": "4c06e5d1bf7735d45389895cba1f371f229766acf9c2f8d05a5287643a30c8e9",
+      "replayId": "33c428cb3898",
+      "note": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "heuristic-lantern-01-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Heuristic policy",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "offline-heuristic/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "offline-heuristic/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "cohort": "b90338d9879be4cd43a85421bd8b115241e9108edba1452e585d31fe264f3e18",
+      "scenario": "lantern-01",
+      "repeat": 1,
+      "outcome": "success",
+      "conquest": true,
+      "deepestFloorCleared": 20,
+      "depthReached": 20,
+      "highestAdventurerLevel": 15,
+      "survivors": 4,
+      "actions": 441,
+      "wallMs": 114.73735599999998,
+      "providerWaitMs": null,
+      "startedAt": "2026-12-01T13:22:30.874Z",
+      "finishedAt": "2026-12-01T13:22:30.989Z",
+      "receiptSha256": "f92cc86eab77ae7c95c9ceecab44e9031b1f50c1cf8a3191f08837587019aadd",
+      "finalStateSha256": "8fc0c5715144461b9966dfb70fc03bcdf4f7d1f7b8758bbbe9134eb47e76f536",
+      "replayId": "b7379a1109a5",
+      "note": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "heuristic-lantern-02-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Heuristic policy",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "offline-heuristic/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "offline-heuristic/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "cohort": "b90338d9879be4cd43a85421bd8b115241e9108edba1452e585d31fe264f3e18",
+      "scenario": "lantern-02",
+      "repeat": 1,
+      "outcome": "success",
+      "conquest": true,
+      "deepestFloorCleared": 20,
+      "depthReached": 20,
+      "highestAdventurerLevel": 15,
+      "survivors": 4,
+      "actions": 437,
+      "wallMs": 66.92039999999997,
+      "providerWaitMs": null,
+      "startedAt": "2026-12-01T13:22:31.159Z",
+      "finishedAt": "2026-12-01T13:22:31.226Z",
+      "receiptSha256": "8978a74620997ed4a6f56dce8eec56fc8e23c10819d376430a4433751a443e31",
+      "finalStateSha256": "4c06e5d1bf7735d45389895cba1f371f229766acf9c2f8d05a5287643a30c8e9",
+      "replayId": "dba4d4182eda",
+      "note": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "random-lantern-01-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Random legal policy",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "random-legal/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "random-legal/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "cohort": "b90338d9879be4cd43a85421bd8b115241e9108edba1452e585d31fe264f3e18",
+      "scenario": "lantern-01",
+      "repeat": 1,
+      "outcome": "budget_exhausted",
+      "conquest": false,
+      "deepestFloorCleared": 4,
+      "depthReached": 5,
+      "highestAdventurerLevel": 4,
+      "survivors": 4,
+      "actions": 900,
+      "wallMs": 234.1624700000002,
+      "providerWaitMs": null,
+      "startedAt": "2026-12-01T13:22:31.418Z",
+      "finishedAt": "2026-12-01T13:22:31.653Z",
+      "receiptSha256": "34c456131f57dbff89e675b198ae9d34dc2c94ff3064f9160b8b7928c892dfaf",
+      "finalStateSha256": "1856dd3dd865e33cc7a0d8a3b5b37b50d95f893489d8a99f7faea8a1a0d5bd53",
+      "replayId": "7d5e972d2eb6",
+      "note": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    },
+    {
+      "id": "random-lantern-02-v2",
+      "kind": "baseline",
+      "controller": {
+        "name": "Random legal policy",
+        "provider": "None (offline policy)",
+        "modelId": null,
+        "revision": "random-legal/2-unranked",
+        "effort": "not applicable",
+        "quantization": null
+      },
+      "definition": {
+        "engine": "one-life/0.2.0",
+        "content": "four-regions/2",
+        "observation": "party-observation/2",
+        "prompt": "one-action-no-tools/2",
+        "adapter": "random-legal/2-unranked",
+        "harness": "monotonic-local/1 · Node v24.22.3",
+        "seedSetId": "public-baselines-two-seeds/v1",
+        "seeds": [
+          "lantern-01",
+          "lantern-02"
+        ],
+        "repeatsPerSeed": 1,
+        "config": {
+          "maxActions": 900,
+          "maxTokens": 100000,
+          "timeoutMs": 10000,
+          "totalFloors": 20,
+          "difficulty": "story"
+        },
+        "timingScope": "First controller decision to trusted terminal outcome; excludes startup, queue and replay playback",
+        "generation": null
+      },
+      "cohort": "b90338d9879be4cd43a85421bd8b115241e9108edba1452e585d31fe264f3e18",
+      "scenario": "lantern-02",
+      "repeat": 1,
+      "outcome": "budget_exhausted",
+      "conquest": false,
+      "deepestFloorCleared": 2,
+      "depthReached": 3,
+      "highestAdventurerLevel": 2,
+      "survivors": 4,
+      "actions": 900,
+      "wallMs": 155.66957300000013,
+      "providerWaitMs": null,
+      "startedAt": "2026-12-01T13:22:32.006Z",
+      "finishedAt": "2026-12-01T13:22:32.162Z",
+      "receiptSha256": "446daec92e88f7f5cd7ea565ecb39e0060ebc03bf43b5fba2f8dab16407e6088",
+      "finalStateSha256": "1517b85f467d8724925f72422fc9dec43f6a96e1e3520d67e129dced0a9a677b",
+      "replayId": "1bd090559c74",
+      "note": "Actual offline controller decisions, measured with the host monotonic clock. No model inference or provider calls."
+    }
+  ]
+}

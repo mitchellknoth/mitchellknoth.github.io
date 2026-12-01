@@ -4,6 +4,7 @@ import { Button } from "../../../src/components/ui/button";
 import { Card } from "../../../src/components/ui/card";
 import type { PublicReplay } from "./runner";
 import "./style.css";
+import Leaderboard, { leaderboardHref } from "./leaderboard";
 function App() {
   const [replay, setReplay] = useState<PublicReplay | null>(null),
     [position, setPosition] = useState(0),
@@ -28,12 +29,15 @@ function App() {
   }, [theme]);
   useEffect(() => {
     const run = new URLSearchParams(location.search).get("run");
+    const replayId = new URLSearchParams(location.search).get("replay");
     const path =
-      run && /^[a-f0-9-]{36}$/.test(run)
-        ? `/api/runs/${run}`
-        : new URLSearchParams(location.search).get("demo") === "defeat"
-          ? "/defeat.json"
-          : "/demo.json";
+      replayId && /^[a-f0-9]{12}$/.test(replayId)
+        ? `/replay-${replayId}.json`
+        : run && /^[a-f0-9-]{36}$/.test(run)
+          ? `/api/runs/${run}`
+          : new URLSearchParams(location.search).get("demo") === "defeat"
+            ? "/defeat.json"
+            : "/demo.json";
     fetch(path)
       .then((r) => {
         if (!r.ok) throw new Error("The replay could not be loaded.");
@@ -106,16 +110,21 @@ function App() {
                 One controller makes every decision for the whole party. You
                 watch the expedition unfold. Death is permanent.
               </p>
-              <Button
-                className="mobile-start"
-                onClick={() =>
-                  document
-                    .getElementById("playback")
-                    ?.scrollIntoView({ behavior: "auto" })
-                }
-              >
-                Jump to expedition ↓
-              </Button>
+              <div className="intro-actions">
+                <a className="spectator-leaderboard" href={leaderboardHref()}>
+                  View leaderboard <span aria-hidden="true">→</span>
+                </a>
+                <Button
+                  className="mobile-start"
+                  onClick={() =>
+                    document
+                      .getElementById("playback")
+                      ?.scrollIntoView({ behavior: "auto" })
+                  }
+                >
+                  Jump to expedition ↓
+                </Button>
+              </div>
             </div>
             <Card className="scope">
               <span className="label">The complete campaign</span>
@@ -545,4 +554,11 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+const view = new URLSearchParams(location.search).get("view");
+const board =
+  view === "leaderboard" ||
+  (view !== "spectator" &&
+    /\/leaderboard(?:\.html)?\/?$/.test(location.pathname));
+createRoot(document.getElementById("root")!).render(
+  board ? <Leaderboard /> : <App />,
+);

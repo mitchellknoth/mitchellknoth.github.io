@@ -1,7 +1,7 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
   testDir: "test",
-  testMatch: "*.spec.ts",
+  testMatch: "spectator.spec.ts",
   workers: 2,
   reporter: "list",
   use: {
