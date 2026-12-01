@@ -207,12 +207,91 @@ for (const theme of ['dark', 'light']) {
       // A missing session cookie is recovered by starting a session and asking once more.
       expect(calls).toEqual(['GET /agent/health', 'POST /agent/ask', 'POST /agent/session', 'POST /agent/ask']);
 
-      const sources = log.getByRole('button', { name: 'Used 2 sources' });
-      await expect(sources).toBeVisible();
-      await sources.click();
-      await expect(log.getByRole('link', { name: 'Team Brain: the problem' })).toHaveAttribute('href', '/work/team-brain/#the-problem');
-      await expect(log.getByRole('link', { name: 'Team Brain', exact: true })).toHaveAttribute('href', '/work/team-brain/');
+      const sources = log.getByRole('list', { name: 'Sources' });
+      const firstSource = sources.getByRole('link', { name: 'Team Brain: the problem' });
+      await expect(firstSource).toBeVisible();
+      await expect(firstSource).toHaveAttribute('href', '/work/team-brain/#the-problem');
+      await expect(sources.getByRole('link', { name: 'Team Brain', exact: true })).toHaveAttribute('href', '/work/team-brain/');
       await expectSoundLayout(page);
+    });
+
+    test('keeps the island and selected work in place while a long conversation scrolls', async ({ page }) => {
+      const paragraph = 'The work and the design decision are documented in the Team Brain case study.';
+      const longAnswer = { ...(ANSWER.body as object), text: Array(18).fill(paragraph).join('\n\n') };
+      await open(page, theme, { ask: { status: 200, body: longAnswer } });
+      await expect(island(page)).toHaveAttribute('data-state', 'online');
+      await page.evaluate(() => document.fonts.ready);
+
+      const positions = () => page.evaluate(() => {
+        const box = document.querySelector('[data-agent-island]')!.getBoundingClientRect();
+        const selectedWork = [...document.querySelectorAll('h2')].find((heading) => heading.textContent?.trim() === 'Selected work')!;
+        return { top: box.top + window.scrollY, width: box.width, height: box.height, next: selectedWork.getBoundingClientRect().top + window.scrollY };
+      });
+      const before = await positions();
+      await ask(page);
+      const viewport = island(page).locator('[data-slot="message-scroller-viewport"]');
+      const source = viewport.getByRole('link', { name: 'Team Brain: the problem' });
+      await expect(source).toBeVisible();
+      await expect.poll(() => viewport.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
+      await expect.poll(positions).toEqual(before);
+      const firstParagraph = viewport.getByText(paragraph, { exact: true }).first();
+      await expect.poll(async () => {
+        const [readingArea, first] = await Promise.all([viewport.boundingBox(), firstParagraph.boundingBox()]);
+        return Boolean(readingArea && first && first.y >= readingArea.y - 1 && first.y < readingArea.y + readingArea.height);
+      }).toBe(true);
+      await viewport.scrollIntoViewIfNeeded();
+      await viewport.evaluate((node) => { node.scrollTop = node.scrollHeight; });
+      await expect(source).toBeInViewport();
+      const [panel, composer] = await Promise.all([island(page).boundingBox(), island(page).getByRole('textbox').boundingBox()]);
+      expect(composer!.y).toBeGreaterThan(panel!.y);
+      expect(composer!.y + composer!.height).toBeLessThan(panel!.y + panel!.height);
+    });
+
+    test('expands and collapses the same conversation while an answer is in flight', async ({ page }) => {
+      const calls = await open(page, theme, {});
+      let release!: () => void;
+      const held = new Promise<void>((resolve) => (release = resolve));
+      let asks = 0;
+      await page.route(ASK_API, async (route) => {
+        asks += 1;
+        await held;
+        await route.fulfill({ status: ANSWER.status, json: ANSWER.body });
+      });
+      await ask(page);
+      await expect(island(page)).toHaveAttribute('data-state', 'answering');
+      const field = island(page).getByRole('textbox', { name: 'Ask about my work' });
+      await field.fill('What did it change for engineers?');
+      const expand = island(page).getByRole('button', { name: 'Expand conversation' });
+      await expand.focus();
+      await page.keyboard.press('Enter');
+
+      const dialog = page.getByRole('dialog', { name: 'Ask about my work' });
+      const close = dialog.getByRole('button', { name: 'Close full-screen conversation' });
+      await expect(close).toBeFocused();
+      await expectSiteFocus(close);
+      await expect(dialog).toHaveAttribute('open', '');
+      expect(await dialog.evaluate((node) => node.matches(':modal'))).toBe(true);
+      const size = await dialog.boundingBox();
+      expect(size?.width).toBe(page.viewportSize()!.width);
+      expect(size?.height).toBe(page.viewportSize()!.height);
+      const backgroundLink = page.locator('.hero-intro').getByRole('link', { name: 'Explore my work', includeHidden: true });
+      await backgroundLink.evaluate((link) => link.focus());
+      await expect(close).toBeFocused();
+      await expect(dialog.getByText('What is Team Brain?', { exact: true })).toBeVisible();
+      await expect(field).toHaveValue('What did it change for engineers?');
+
+      release();
+      await expect(dialog.getByRole('link', { name: 'Team Brain: the problem' })).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(expand).toBeFocused();
+      await expect(page.getByRole('link', { name: 'Explore my work' })).toBeVisible();
+      await expect(field).toHaveValue('What did it change for engineers?');
+      await expect(island(page).getByRole('link', { name: 'Team Brain: the problem' })).toBeVisible();
+      await expand.click();
+      await close.click();
+      await expect(expand).toBeFocused();
+      expect(asks).toBe(1);
+      expect(calls).toEqual(['GET /agent/health']);
     });
 
     test('shows that it is answering while the request is in flight', async ({ page }) => {
@@ -467,7 +546,8 @@ for (const theme of ['dark', 'light']) {
       await expect(island(page)).toHaveAttribute('data-state', 'online');
       await page.waitForLoadState('networkidle');
       await expect(island(page).getByRole('textbox', { name: 'Ask about my work' })).toBeEnabled();
-      await expect(island(page).getByRole('button', { name: /What is Team Brain/ })).toBeEnabled();
+      const suggestions = island(page).getByRole('list', { name: 'Suggested questions' }).getByRole('button');
+      await expect(suggestions.first()).toBeEnabled();
       expect(calls, 'one health check and nothing else on load').toEqual(['GET /agent/health']);
       expect(requests, 'Cloudflare’s script is not requested on load').toEqual([]);
       expect(await page.evaluate(() => 'turnstile' in window)).toBe(false);
@@ -528,6 +608,26 @@ for (const theme of ['dark', 'light']) {
       await expect(verify).not.toHaveAttribute('data-active', 'true');
       await expect(verify.locator('p')).toHaveCount(0);
       await expectSoundLayout(page);
+    });
+
+    test('keeps the active verification widget when switching views', async ({ page }) => {
+      const requests = await mockTurnstile(page, 'interactive');
+      const calls = await open(page, theme, { challenged: true });
+      await ask(page);
+      const frame = island(page).getByTitle('Cloudflare security challenge');
+      await expect(frame).toBeVisible();
+      const originalFrame = await frame.elementHandle();
+      await island(page).getByRole('button', { name: 'Expand conversation' }).click();
+      await expect(page.locator('dialog:modal')).toBeVisible();
+      expect(await frame.evaluate((current, original) => current === original, originalFrame)).toBe(true);
+      await page.keyboard.press('Escape');
+      await expect(island(page).getByRole('button', { name: 'Expand conversation' })).toBeFocused();
+      expect(await frame.evaluate((current, original) => current === original, originalFrame)).toBe(true);
+
+      await page.evaluate(() => (window as unknown as { __solve: () => void }).__solve());
+      await expect(island(page).getByRole('list', { name: 'Sources' })).toBeVisible();
+      expect(requests).toHaveLength(1);
+      expect(calls).toEqual(['GET /agent/health', 'POST /agent/ask', 'POST /agent/ask']);
     });
 
     test('says so when the check cannot be cleared', async ({ page }) => {
@@ -642,18 +742,19 @@ for (const theme of ['dark', 'light']) {
   test(`${theme} keyboard: suggestions, the field and send are reachable with visible focus`, async ({ page }) => {
     await open(page, theme, {});
     await expect(island(page)).toHaveAttribute('data-state', 'online');
-    // From the island's "How it works" link, Tab reaches each suggestion, then the field.
-    await island(page).getByRole('link', { name: 'How it works' }).focus();
+    const expand = island(page).getByRole('button', { name: 'Expand conversation' });
+    await expand.focus();
+    await page.keyboard.press('Tab');
+    const field = island(page).getByRole('textbox', { name: 'Ask about my work' });
+    await expect(field).toBeFocused();
+    await expectSiteFocus(island(page).locator('[data-slot="input-group"]'));
     const suggestions = island(page).getByRole('list', { name: 'Suggested questions' }).getByRole('button');
     for (let index = 0; index < (await suggestions.count()); index += 1) {
       await page.keyboard.press('Tab');
       await expect(suggestions.nth(index)).toBeFocused();
       await expectSiteFocus(suggestions.nth(index));
     }
-    await page.keyboard.press('Tab');
-    const field = island(page).getByRole('textbox', { name: 'Ask about my work' });
-    await expect(field).toBeFocused();
-    await expectSiteFocus(island(page).locator('[data-slot="input-group"]'));
+    await field.focus();
     await page.keyboard.type('What did Mitch build?');
     // Shift+Enter is a new line, not a send.
     await page.keyboard.press('Shift+Enter');

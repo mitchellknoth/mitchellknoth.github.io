@@ -3,9 +3,10 @@
 // src/styles/agent-theme.css maps them to DESIGN.md. The page around it is pre-rendered and works
 // without it: every state that stops the conversation points visitors to the work instead.
 import * as React from 'react';
-import { ArrowUpIcon, LoaderCircleIcon } from 'lucide-react';
+import { ArrowRightIcon, ArrowUpIcon, CircleHelpIcon, LoaderCircleIcon, MaximizeIcon, MinimizeIcon } from 'lucide-react';
 
 import { Bubble, BubbleContent } from '@/components/ui/bubble';
+import { Button } from '@/components/ui/button';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from '@/components/ui/input-group';
 import { Message, MessageContent } from '@/components/ui/message';
 import {
@@ -45,9 +46,8 @@ type View =
   | StoppedState;
 
 const SUGGESTIONS = [
-  'What is Team Brain, and why did Mitch build it?',
-  'Why should the agent harness not live on a laptop?',
-  'How were coding agents run in cloud sandboxes, and how were credentials kept out of them?',
+  'Why did you build Team Brain?',
+  'How did the coding sandboxes work?',
 ];
 
 const isStopped = (view: View): view is StoppedState =>
@@ -236,7 +236,10 @@ type Challenge = 'idle' | 'running' | 'interactive';
  */
 export default function AgentChat({ enabled = true, turnstileSiteKey = '' }: { enabled?: boolean; turnstileSiteKey?: string }) {
   const [view, setView] = React.useState<View>(enabled ? { kind: 'loading' } : { kind: 'offline' });
+  const [expanded, setExpanded] = React.useState(false);
   const [challenge, setChallenge] = React.useState<Challenge>('idle');
+  const panelRef = React.useRef<HTMLDialogElement>(null);
+  const viewButtonRef = React.useRef<HTMLButtonElement>(null);
   const turnstileHost = React.useRef<HTMLDivElement>(null);
   const verifyRef = React.useRef<HTMLDivElement>(null);
   const focusWasInVerify = React.useRef(false);
@@ -378,6 +381,18 @@ export default function AgentChat({ enabled = true, turnstileSiteKey = '' }: { e
     void send(draft);
   }
 
+  function changeView(nextExpanded: boolean) {
+    const panel = panelRef.current;
+    if (!panel) return;
+    // A dialog must be closed before changing modes. Both modes use the same mounted form,
+    // transcript, and Turnstile host inside it, so a switch never restarts a question.
+    panel.close();
+    if (nextExpanded) panel.showModal();
+    else panel.show();
+    setExpanded(nextExpanded);
+    viewButtonRef.current?.focus({ preventScroll: true });
+  }
+
   // The hero is two columns for the island; when the island removes itself the intro goes back to one.
   React.useEffect(() => {
     if (view.kind === 'absent') document.querySelector('.home-hero')?.setAttribute('data-island', 'absent');
@@ -410,133 +425,172 @@ export default function AgentChat({ enabled = true, turnstileSiteKey = '' }: { e
 
   return (
     <section className="agent-ui agent-island" data-agent-island data-state={view.kind} aria-labelledby="agent-title">
-      <header className="agent-header">
-        <div className="agent-header-row">
-          <h2 id="agent-title">Ask about my work</h2>
-          <a href="/how-this-works/" data-slot="button" data-site="link" className={`${linkClass} agent-how`}>
-            How it works →
-          </a>
-        </div>
-        <p className="agent-lede">Answers from the case studies, essays and résumé published on this site, and links the pages it used. If they don’t say, it tells you.</p>
-      </header>
-
-      {messages.length > 0 && (
-        <MessageScrollerProvider autoScroll>
-          <div className="agent-thread">
-            {/* Grows with the conversation up to a cap, then scrolls; no empty box under a short answer. */}
-            <MessageScroller className="h-auto w-full">
-              <MessageScrollerViewport className="h-auto max-h-[min(30rem,62vh)] w-full">
-                <MessageScrollerContent role="log" aria-label="Conversation" className="gap-6 py-2">
-                  {messages.map((message) =>
-                    message.role === 'user' ? (
-                      <MessageScrollerItem key={message.id} messageId={message.id} className="agent-enter">
-                        <Message align="end" className="text-base">
-                          <MessageContent>
-                            <Bubble align="end" variant="muted">
-                              <BubbleContent className="text-base">{textOf(message)}</BubbleContent>
-                            </Bubble>
-                          </MessageContent>
-                        </Message>
-                      </MessageScrollerItem>
-                    ) : (
-                      <MessageScrollerItem key={message.id} messageId={message.id} className="agent-enter">
-                        <Reply message={message} />
-                      </MessageScrollerItem>
-                    ),
-                  )}
-                  {busy && (
-                    <MessageScrollerItem messageId="answering">
-                      <Waiting key={attempt} confirming={challenge !== 'idle'} />
-                    </MessageScrollerItem>
-                  )}
-                </MessageScrollerContent>
-              </MessageScrollerViewport>
-              <MessageScrollerButton className="size-11" behavior={reduceMotion ? 'auto' : 'smooth'} />
-            </MessageScroller>
-          </div>
-        </MessageScrollerProvider>
-      )}
-
-      {stopped ? (
-        <StoppedNotice view={view} noticeRef={noticeRef} />
-      ) : (
-        <>
-          {/* The loading message lives in the field's placeholder, so nothing shifts when it clears. */}
-          <p className="sr-only" role="status" data-agent-announce>
-            {view.kind === 'loading' ? 'Checking whether the agent is available…' : busy ? 'Waiting for the agent’s answer.' : ''}
-          </p>
-          {/* Rendered (disabled) while loading too, so the server-rendered shell reserves their space. */}
-          {messages.length === 0 && (
-            <ul className="agent-suggestions" aria-label="Suggested questions">
-              {SUGGESTIONS.map((suggestion) => (
-                <li key={suggestion}>
-                  <button type="button" className="agent-suggestion" disabled={busy || view.kind === 'loading'} onClick={() => void send(suggestion)}>
-                    {suggestion}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {alert}
-          <form ref={formRef} onSubmit={onSubmit} className="agent-form">
-            {/* The Turnstile widget renders here (./turnstile.ts); it is invisible unless Cloudflare needs the visitor. */}
-            <div
-              ref={verifyRef}
-              className="agent-verify"
-              role="group"
-              aria-label="Confirm you are a person"
-              tabIndex={-1}
-              data-active={challenge === 'interactive' || undefined}
-              // Laid out but out of sight and out of the tab order until Cloudflare asks for the visitor (a
-              // display:none container can stop the widget from running at all).
-              inert={challenge !== 'interactive'}
-              onFocus={() => (focusWasInVerify.current = true)}
-              onBlur={() => (focusWasInVerify.current = false)}
-            >
-              {challenge === 'interactive' && <p>Cloudflare needs to confirm a person is asking before the agent answers.</p>}
-              <div data-turnstile-slot ref={turnstileHost} />
+      <dialog
+        ref={panelRef}
+        open
+        className="agent-panel"
+        aria-labelledby="agent-title"
+        aria-modal={expanded || undefined}
+        onCancel={(event) => {
+          event.preventDefault();
+          changeView(false);
+        }}
+      >
+        <header className="agent-header">
+          <div className="agent-header-row">
+            <h2 id="agent-title" className="type-h2">Ask about my work</h2>
+            <div className="agent-header-actions">
+              <a href="/how-this-works/" className="agent-how" aria-label="How it works" title="How it works">
+                <CircleHelpIcon size={18} aria-hidden="true" />
+                <span>How it works</span>
+              </a>
+              <Button
+                ref={viewButtonRef}
+                variant="outline"
+                className="agent-view-button min-h-11 min-w-11"
+                aria-label={expanded ? 'Close full-screen conversation' : 'Expand conversation'}
+                aria-haspopup={expanded ? undefined : 'dialog'}
+                title={expanded ? 'Close full-screen conversation' : 'Expand conversation'}
+                onClick={() => changeView(!expanded)}
+              >
+                {expanded ? <MinimizeIcon aria-hidden="true" /> : <MaximizeIcon aria-hidden="true" />}
+                <span>{expanded ? 'Close' : 'Expand'}</span>
+              </Button>
             </div>
-            <InputGroup className="agent-field">
-              <InputGroupTextarea
-                ref={fieldRef}
-                value={draft}
-                // Fetch Cloudflare's script (nothing renders) while the visitor reads or types, so the check that runs
-                // when they send is quicker.
-                onFocus={() => needsClearance.current && prepareHumanCheck()}
-                onChange={(event) => {
-                  setDraft(event.target.value);
-                  if (view.kind === 'too-long' || view.kind === 'error' || view.kind === 'throttled') setView({ kind: 'online' });
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-                    event.preventDefault();
-                    formRef.current?.requestSubmit();
-                  }
-                }}
-                placeholder={view.kind === 'loading' ? 'Checking whether the agent is available…' : 'Ask about a project, an essay or my experience'}
-                aria-label="Ask about my work"
-                aria-invalid={view.kind === 'too-long' || tooLong || undefined}
-                aria-describedby={[alert ? alertId : '', draft.length >= COUNT_FROM ? 'agent-count' : ''].filter(Boolean).join(' ') || undefined}
-                disabled={view.kind === 'loading'}
-                rows={2}
-                className="max-h-48 min-h-14 overflow-y-auto px-3 text-base md:text-base"
-              />
-              <InputGroupAddon align="block-end">
-                <span className="agent-hint">Enter to send · Shift+Enter for a new line</span>
+          </div>
+          {messages.length === 0 && !stopped && !alert && (
+            <p className="agent-lede">Answers from my published work, with links to the sources.</p>
+          )}
+        </header>
+
+        <div className="agent-body">
+          <div className="agent-reading" data-active={messages.length > 0 || stopped || undefined}>
+            <MessageScrollerProvider autoScroll defaultScrollPosition="start">
+              <MessageScroller>
+                <MessageScrollerViewport
+                  tabIndex={messages.length > 0 ? 0 : -1}
+                  aria-label="Scroll conversation"
+                  className="agent-viewport"
+                >
+                  <MessageScrollerContent
+                    aria-label="Conversation"
+                    className="agent-timeline"
+                    aria-hidden={messages.length === 0 || undefined}
+                  >
+                    {messages.map((message) => (
+                      <MessageScrollerItem
+                        key={message.id}
+                        messageId={message.id}
+                        scrollAnchor={message.role === 'user'}
+                        className="agent-enter"
+                      >
+                        {message.role === 'user' ? (
+                          <Message align="end" className="text-base">
+                            <MessageContent>
+                              <Bubble align="end" variant="muted">
+                                <BubbleContent className="text-base">{textOf(message)}</BubbleContent>
+                              </Bubble>
+                            </MessageContent>
+                          </Message>
+                        ) : (
+                          <Reply message={message} />
+                        )}
+                      </MessageScrollerItem>
+                    ))}
+                    {busy && (
+                      <MessageScrollerItem messageId="answering">
+                        <Waiting key={attempt} confirming={challenge !== 'idle'} />
+                      </MessageScrollerItem>
+                    )}
+                  </MessageScrollerContent>
+                  {stopped ? (
+                    <StoppedNotice view={view} noticeRef={noticeRef} />
+                  ) : (
+                    // Keep the widget laid out while it is inert, so Cloudflare can run the check.
+                    <div
+                      ref={verifyRef}
+                      className="agent-verify"
+                      role="group"
+                      aria-label="Confirm you are a person"
+                      aria-hidden={challenge !== 'interactive' || undefined}
+                      tabIndex={-1}
+                      data-active={challenge === 'interactive' || undefined}
+                      inert={challenge !== 'interactive'}
+                      onFocus={() => (focusWasInVerify.current = true)}
+                      onBlur={() => (focusWasInVerify.current = false)}
+                    >
+                      {challenge === 'interactive' && <p>Cloudflare needs to confirm a person is asking before the agent answers.</p>}
+                      <div data-turnstile-slot ref={turnstileHost} />
+                    </div>
+                  )}
+                </MessageScrollerViewport>
+                {messages.length > 0 && (
+                  <MessageScrollerButton className="size-11" behavior={reduceMotion ? 'auto' : 'smooth'} />
+                )}
+              </MessageScroller>
+            </MessageScrollerProvider>
+          </div>
+
+          {!stopped && (
+            <>
+              <p className="sr-only" role="status" data-agent-announce>
+                {view.kind === 'loading' ? 'Checking whether the agent is available…' : busy ? 'Waiting for the agent’s answer.' : ''}
+              </p>
+              {alert}
+              <form ref={formRef} onSubmit={onSubmit} className="agent-form">
+                <InputGroup className="agent-field">
+                  <InputGroupTextarea
+                    ref={fieldRef}
+                    value={draft}
+                    // Fetch the script while the visitor types, so a check at send time is quicker.
+                    onFocus={() => needsClearance.current && prepareHumanCheck()}
+                    onChange={(event) => {
+                      setDraft(event.target.value);
+                      if (view.kind === 'too-long' || view.kind === 'error' || view.kind === 'throttled') setView({ kind: 'online' });
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                        event.preventDefault();
+                        formRef.current?.requestSubmit();
+                      }
+                    }}
+                    placeholder={view.kind === 'loading' ? 'Checking availability…' : 'Ask a question'}
+                    aria-label="Ask about my work"
+                    aria-invalid={view.kind === 'too-long' || tooLong || undefined}
+                    aria-describedby={[alert ? alertId : '', draft.length >= COUNT_FROM ? 'agent-count' : ''].filter(Boolean).join(' ') || undefined}
+                    disabled={view.kind === 'loading'}
+                    rows={1}
+                    className="min-h-11 overflow-y-auto px-3 text-base md:text-base"
+                  />
+                  <InputGroupAddon align="inline-end">
+                    <InputGroupButton type="submit" variant="default" size="icon-sm" disabled={!canSend} aria-label="Send" className="size-11">
+                      <ArrowUpIcon />
+                    </InputGroupButton>
+                  </InputGroupAddon>
+                </InputGroup>
                 {draft.length >= COUNT_FROM && (
                   <span id="agent-count" className="agent-count" data-over={tooLong || undefined}>
                     {draft.length.toLocaleString('en-US')} / {MAX_QUESTION_CHARS.toLocaleString('en-US')}
                     {tooLong && <span className="sr-only"> Too long to send.</span>}
                   </span>
                 )}
-                <InputGroupButton type="submit" variant="default" size="icon-sm" disabled={!canSend} aria-label="Send" className="ml-auto size-11">
-                  <ArrowUpIcon />
-                </InputGroupButton>
-              </InputGroupAddon>
-            </InputGroup>
-          </form>
-        </>
-      )}
+              </form>
+              {messages.length === 0 && !alert && (
+                <ul className="agent-suggestions" aria-label="Suggested questions">
+                  {SUGGESTIONS.map((suggestion) => (
+                    <li key={suggestion}>
+                      <Button type="button" variant="outline" className="agent-suggestion" disabled={view.kind === 'loading'} onClick={() => void send(suggestion)}>
+                        {suggestion}
+                        <ArrowRightIcon aria-hidden="true" />
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+        </div>
+      </dialog>
     </section>
   );
 }
