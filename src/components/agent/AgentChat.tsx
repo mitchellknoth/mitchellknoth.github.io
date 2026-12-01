@@ -438,7 +438,7 @@ export default function AgentChat({ enabled = true, turnstileSiteKey = '' }: { e
       >
         <header className="agent-header">
           <div className="agent-header-row">
-            <h2 id="agent-title">Ask about my work</h2>
+            <h2 id="agent-title" className="type-h2">Ask about my work</h2>
             <div className="agent-header-actions">
               <a href="/how-this-works/" className="agent-how" aria-label="How it works" title="How it works">
                 <CircleHelpIcon size={18} aria-hidden="true" />

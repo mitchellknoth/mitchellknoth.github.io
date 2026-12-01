@@ -546,7 +546,8 @@ for (const theme of ['dark', 'light']) {
       await expect(island(page)).toHaveAttribute('data-state', 'online');
       await page.waitForLoadState('networkidle');
       await expect(island(page).getByRole('textbox', { name: 'Ask about my work' })).toBeEnabled();
-      await expect(island(page).getByRole('button', { name: /What is Team Brain/ })).toBeEnabled();
+      const suggestions = island(page).getByRole('list', { name: 'Suggested questions' }).getByRole('button');
+      await expect(suggestions.first()).toBeEnabled();
       expect(calls, 'one health check and nothing else on load').toEqual(['GET /agent/health']);
       expect(requests, 'Cloudflare’s script is not requested on load').toEqual([]);
       expect(await page.evaluate(() => 'turnstile' in window)).toBe(false);
