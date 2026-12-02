@@ -1,0 +1,105 @@
+{
+  "schema": "one-life-host-life/1",
+  "measurementOrigin": "trusted-host",
+  "startBoundary": "first-decision",
+  "endBoundary": "trusted-terminal-outcome",
+  "adapter": "model-local-llama-json/1",
+  "canonicalSha256": "13da0263ec6e7b79546e1a058c4f46e58128f8f5ede7f00a8e6280668559a28b",
+  "seed": "lantern-02",
+  "config": {
+    "maxActions": 12,
+    "maxTokens": 100000,
+    "timeoutMs": 60000,
+    "totalFloors": 20,
+    "difficulty": "story"
+  },
+  "modelId": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "outcome": "provider_outage",
+  "startedAt": "2026-12-01T13:41:52.739Z",
+  "finishedAt": "2026-12-01T13:43:51.520Z",
+  "monotonicStartMs": 120193.740301,
+  "monotonicEndMs": 238974.819949,
+  "elapsedMs": 118781.079648,
+  "providerWaitMs": 118759.705097,
+  "runtime": "llama.cpp b12898 a3f7cb2b9; Node v24.22.3",
+  "hardware": "AMD EPYC 9V74 80-Core Processor; CPU only; 2 inference threads",
+  "modelArtifact": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": {
+      "tag": "b12898",
+      "asset": "llama-b12898-bin-ubuntu-x64.tar.gz",
+      "sha256": "sha256:515fdae0045de69d888887a8f33129d9a3ec2d00bab38283d3707b52e5a54b39"
+    }
+  },
+  "calls": [
+    {
+      "observationSha256": "a4260828cd3b966c5019f4dc53672753cce90220dfdc4f46112fb01abc83f4ae",
+      "inputTokens": 880,
+      "preflightTokens": 880,
+      "outputTokens": 14,
+      "outputSha256": "d1344286f73a21958a201fc841242bba6dc3a56f3698ac84177fa99a9d9032fd",
+      "stopType": "eos"
+    },
+    {
+      "observationSha256": "626be12848e6d40286f4fb16107c1e8bc529f5e8d7072ab12b7b0dbfa40b5403",
+      "inputTokens": 868,
+      "preflightTokens": 868,
+      "outputTokens": 14,
+      "outputSha256": "d1344286f73a21958a201fc841242bba6dc3a56f3698ac84177fa99a9d9032fd",
+      "stopType": "eos"
+    },
+    {
+      "observationSha256": "34bac76445c6e8f6ec9aff6025a183114685395eaba1e469bc435663f8182ed5",
+      "inputTokens": 860,
+      "preflightTokens": 860,
+      "outputTokens": 14,
+      "outputSha256": "28e23b07c7f4c14a41480d32c6d37c97a3033d8a1bd7834b1ae4b9a9fbe19c5c",
+      "stopType": "eos"
+    },
+    {
+      "observationSha256": "660d55d80b47dc867b93ee4497e02523bb59126b274d07aa417e4fb04df26ef5",
+      "inputTokens": 860,
+      "preflightTokens": 860,
+      "outputTokens": 14,
+      "outputSha256": "28e23b07c7f4c14a41480d32c6d37c97a3033d8a1bd7834b1ae4b9a9fbe19c5c",
+      "stopType": "eos"
+    },
+    {
+      "observationSha256": "7726070511765c0c2c7c264cc7d83f45b3a3c1b03d0e3eec3783deb5499b0a05",
+      "inputTokens": 852,
+      "preflightTokens": 852,
+      "outputTokens": 15,
+      "outputSha256": "b47409b73ce2a3a2b67ec776cc382d28ca3679892347afadf30d3854063fffb9",
+      "stopType": "eos"
+    },
+    {
+      "observationSha256": "1cd902c92daa35794533fc4d868b1a2b5aa84d446e3b8c49dd7fa5d1fcc2cf5d",
+      "inputTokens": 852,
+      "preflightTokens": 852,
+      "outputTokens": 15,
+      "outputSha256": "b47409b73ce2a3a2b67ec776cc382d28ca3679892347afadf30d3854063fffb9",
+      "stopType": "eos"
+    },
+    {
+      "observationSha256": "5835105b2c1e95e56590383d617feaa8af9d6916ecc568cdd2d267ffc4c2fe78",
+      "inputTokens": 852,
+      "preflightTokens": 852,
+      "outputTokens": 15,
+      "outputSha256": "b47409b73ce2a3a2b67ec776cc382d28ca3679892347afadf30d3854063fffb9",
+      "stopType": "eos"
+    },
+    {
+      "observationSha256": "1ed96ed1df58682dc28dbbb78f14cf08de603d320c319fdc474a800cb166c3a4",
+      "inputTokens": 832,
+      "preflightTokens": 832,
+      "outputTokens": 15,
+      "outputSha256": "b47409b73ce2a3a2b67ec776cc382d28ca3679892347afadf30d3854063fffb9",
+      "stopType": "eos"
+    }
+  ]
+}

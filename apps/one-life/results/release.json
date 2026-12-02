@@ -1,0 +1,117 @@
+{
+  "schema": "one-life-static-release/1",
+  "ranked": false,
+  "runs": 10,
+  "files": [
+    {
+      "path": "apps/one-life/static/index.html",
+      "bytes": 908364,
+      "sha256": "b9ecfd279c69b4067fd38f4b6b20dc9f169e318e86f4943217b65838ac530ac4"
+    },
+    {
+      "path": "apps/one-life/static/leaderboard.html",
+      "bytes": 908364,
+      "sha256": "b9ecfd279c69b4067fd38f4b6b20dc9f169e318e86f4943217b65838ac530ac4"
+    },
+    {
+      "path": "apps/one-life/static/results.json",
+      "bytes": 22050,
+      "sha256": "b24afd42c375df9e82dce94b3f26af20193e3b5f39de699d5a63ee10a1f39294"
+    }
+  ],
+  "sourceBase": "a4d5df9f83e3eb639890220f3d381e66b493d674",
+  "staticWorker": "one-life-dungeon",
+  "deploymentByThisSession": false,
+  "intendedDomain": "dungeon.mitchellknoth.com",
+  "apiEndpoints": false,
+  "measuredBaselineLives": 6,
+  "localModelAttempts": 4,
+  "targetedChecks": {
+    "engineGraderResults": "34 passed",
+    "realWorkerAndPortableBrowser": "15 passed; 390/320/768/1440/3440, dark/light HTTP + offline file playback",
+    "spectatorBrowser": "12 passed",
+    "astroCheck": "exit 0; 0 errors, 0 warnings, 1 unused-import hint",
+    "rankGate": "exit 1 as required, ranking disabled",
+    "wranglerStaticDryRun": "exit 0; 3 assets, no bindings, no deployment"
+  },
+  "broaderChecks": {
+    "quality": "failed at unchanged portfolio guard timeout",
+    "workerRetry": "154 passed, 2 guard timeouts at 5 seconds",
+    "portfolioVisual": "exit 1: 1431 passed, 377 skipped, 16 failures in a run invalidated by dev reloads and shared report cleanup; clean full frozen run pending",
+    "frozenFocused": "64 agent/focus + 8 hydration + 6 guard passed; zero page errors/unhydrated islands in independent fixture read"
+  },
+  "screenshots": [
+    {
+      "path": "apps/one-life/results/evidence/leaderboard-desktop-dark.png",
+      "bytes": 493219,
+      "sha256": "f95c43c4420f977ac64aaf7ed8e1c2c574405384f21b122aa45f0061bd0edb65"
+    },
+    {
+      "path": "apps/one-life/results/evidence/leaderboard-phone390-dark.png",
+      "bytes": 490230,
+      "sha256": "a89de61bfd8de0cddabc64b3a3246de2919641ae0ed1cd942ca6f2c63f77b62f"
+    }
+  ],
+  "logReceipts": [
+    {
+      "name": "one-life-leaderboard-verified-tests",
+      "exit": 0,
+      "sha256": "ecb70086ddb90fc070dd415ef2f1feeeefee4c213f971b89dd3e7df409de5102"
+    },
+    {
+      "name": "one-life-leaderboard-verified-browser",
+      "exit": 0,
+      "sha256": "07a6249f2542d801944b939955e75a93ff83022ef062043a1f686e7f96f333c1"
+    },
+    {
+      "name": "one-life-leaderboard-spectator",
+      "exit": 0,
+      "sha256": "d500c41e6abe30c1c6f97e09d82d7dfa1f5d4958c889fd751f97f9e66c4a6cb3"
+    },
+    {
+      "name": "one-life-leaderboard-final-build",
+      "exit": 0,
+      "sha256": "bc347271aa551cc746631505a5b9525e08614d98a054280de8a680d5322587b9"
+    },
+    {
+      "name": "one-life-leaderboard-final-check",
+      "exit": 0,
+      "sha256": "7e24a16f89a494f7004857683a275a67de4f6a4c83123e0cd066f21318bed22e"
+    },
+    {
+      "name": "one-life-leaderboard-rank-gate",
+      "exit": 1,
+      "sha256": "065bde7ff394214159864707a8e5c2cb7d8d04d74b6096662dd5d9f18dcd2c6d"
+    },
+    {
+      "name": "one-life-leaderboard-dry-run",
+      "exit": 0,
+      "sha256": "916ff5e2c7c25d4d57bbbf387e7c1fd5fe0ca8ebb50d14912346932aa8df1b69"
+    },
+    {
+      "name": "one-life-leaderboard-quality",
+      "exit": 1,
+      "sha256": "f186a18a1818b17d809fbd8839047c28636bbc822ee47ee4a4bb0fdaec3cff30"
+    },
+    {
+      "name": "one-life-leaderboard-portfolio-visual-fixed",
+      "exit": 1,
+      "sha256": "01b38da8fc6ef1df9f816763b6d4973deee1b765dae6807d3553ac65b9eaba95"
+    },
+    {
+      "name": "one-life-portfolio-frozen",
+      "exit": 0,
+      "sha256": "ff4f8e4c94a1aa89776b9ca0aeb30abbbfd130951f5583cabfb09d5696100bba"
+    },
+    {
+      "name": "one-life-portfolio-hydration",
+      "exit": 0,
+      "sha256": "67a7b741c534299209f761c1d70a5dacc14a72a6b3ae5c49beece56397de16e2"
+    },
+    {
+      "name": "one-life-portfolio-guard-frozen",
+      "exit": 0,
+      "sha256": "199fa0d309d5330bb5feb4c387e1f126f60e9cd4f79b14fbe7133be6a5096eba"
+    }
+  ]
+}
