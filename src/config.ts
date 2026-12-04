@@ -1,3 +1,5 @@
+const xUsername = 'MitchellKnoth';
+
 export const site = {
   name: 'Mitchell Knoth',
   shortName: 'Mitch',
@@ -7,6 +9,8 @@ export const site = {
   location: 'Des Moines, Iowa',
   email: 'mknoth197@gmail.com',
   github: 'https://github.com/mitchellknoth',
+  x: `https://x.com/${xUsername}`,
+  xHandle: `@${xUsername}`,
   linkedin: 'https://www.linkedin.com/in/mitchellknoth/',
 };
 

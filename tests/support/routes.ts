@@ -10,6 +10,7 @@ export const routes = [
   '/work/team-brain/',
   '/work/secure-agent-execution/',
   '/work/agent-trust/',
+  '/work/oakline/',
   '/work/bounded-runner/',
   '/work/pr-to-production/',
   '/work/onecloud-network/',

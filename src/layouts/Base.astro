@@ -43,6 +43,8 @@ const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={site.xHandle} />
+    <meta name="twitter:creator" content={site.xHandle} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDesc} />
     <meta name="twitter:image" content={socialImageUrl} />
@@ -118,6 +120,7 @@ const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
         <span class="-mx-3 flex flex-wrap">
           <a href={site.github} target="_blank" rel="noreferrer" {...footerLinkProps}>github</a>
           <a href={site.linkedin} target="_blank" rel="noreferrer" {...footerLinkProps}>linkedin</a>
+          <a href={site.x} target="_blank" rel="noreferrer" {...footerLinkProps}>X</a>
           <a href={`mailto:${site.email}`} {...footerLinkProps}>email</a>
           <a href="/rss.xml" {...footerLinkProps}>rss</a>
         </span>

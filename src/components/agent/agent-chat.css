@@ -89,6 +89,9 @@
   inset-inline-start: auto;
   inset-inline-end: 0.25rem;
   inset-block-end: 0.35rem;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  scale: none;
   translate: none;
 }
 
