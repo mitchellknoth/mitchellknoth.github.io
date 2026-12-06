@@ -35,6 +35,10 @@ test('a mapped bowl opens its scorecard across standings pages', async ({ page }
   const illinois = page.locator('.atlas-pin[aria-label$="Arlington Heights, Illinois"]');
   const tokyo = page.locator('.atlas-pin[aria-label$="Tokyo, Japan"]');
   await expect(illinois).toBeVisible();
+  // Tokyo is 89° from the US overview, but 91° from Arlington Heights.
+  await expect(tokyo).toBeVisible();
+  await page.getByLabel('Mapped bowl').selectOption('sample-0');
+  await expect(illinois).toBeVisible();
   await expect(tokyo).toHaveCount(1);
   await expect(tokyo).toBeHidden();
 
