@@ -32,7 +32,16 @@ test('a mapped bowl opens its scorecard across standings pages', async ({ page }
   await expect(page.locator('#detail-sample-996')).toBeVisible();
   expect(await rows.count()).toBeLessThanOrEqual(12);
   await page.getByRole('button', {name:'US view'}).click();
-  await expect(page.locator('.atlas-pin')).toHaveCount(4);
+  const illinois = page.locator('.atlas-pin[aria-label$="Arlington Heights, Illinois"]');
+  const tokyo = page.locator('.atlas-pin[aria-label$="Tokyo, Japan"]');
+  await expect(illinois).toBeVisible();
+  await expect(tokyo).toHaveCount(1);
+  await expect(tokyo).toBeHidden();
+
+  await page.getByLabel('Mapped bowl').selectOption('sample-1');
+  await expect(tokyo).toBeVisible();
+  await expect(illinois).toHaveCount(1);
+  await expect(illinois).toBeHidden();
 });
 
 test('empty visit collection leaves a readable empty state', async ({page}) => {
