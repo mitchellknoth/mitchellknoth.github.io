@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Button } from '../ui/button';
+import Standings from "./Standings";
+import { measures, scoreGuide, type RamenVisit } from '../../data/ramen';
+
+const { visits } = Astro.props as { visits: RamenVisit[] };
+---
+<Base title="Ramen Leaderboard" description="Mitch’s personal ramen leaderboard, from the first spoonful of broth to the last noodle.">
+  <article class="ramen">
+    <header class="menu">
+      <div>
+        <p class="imprint">Extras / Food</p>
+        <h1>Ramen <em>Leaderboard</em></h1>
+        <p class="lede">The bowls I’ve eaten, scored from the first spoonful to the last slurp.</p>
+      </div>
+      <div class="hero-art">
+        <ramen-bowl class="print" aria-hidden="true"></ramen-bowl>
+        <Button hidden data-bowl-playback aria-label="Pause animation" title="Pause animation" variant="ghost" className="bowl-playback"><span aria-hidden="true"></span></Button>
+      </div>
+    </header>
+    <Standings visits={visits} client:load />
+    <section class="guide" aria-labelledby="guide">
+      <div><h2 id="guide">How I score</h2><p>Each score is out of ten. Overall sets the opening order. Ingredients I didn’t order get a pass.</p></div>
+      <dl>{measures.map(key => <div><dt>{key}</dt><dd>{scoreGuide[key]}</dd></div>)}</dl>
+    </section>
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .ramen { max-width: 76rem; margin-inline: auto; --chili: #aa3526; }
+  .menu { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; gap: 1rem; padding: clamp(1.3rem, 5vw, 4rem); background: #f6e6c6; color: #341f17; border-block: 6px double var(--chili); }
+  .imprint { font-family: var(--font-mono); font-size: .8rem; }
+  .imprint { color: var(--chili); text-transform: uppercase; letter-spacing: .13em; }
+  h1,h2 { font-family: var(--font-serif); font-weight: 400; }
+  h1 { font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1.08; margin-block: 1.1rem; letter-spacing: -.045em; }
+  h1 em { display: block; color: var(--chili); }
+  .lede { max-width: 33ch; line-height: 1.5; }
+  .hero-art { width:min(100%,24rem); justify-self:center; }
+  .print { display:block; position:relative; width:100%; aspect-ratio:360/232; background:url('/ramen/bowl.webp') center/contain no-repeat; }
+  .print[data-ready="live"] { background:none; }
+  .print[data-ready="frames"] { background-image:url('/ramen/bowl-loop.webp'); background-size:1600% 800%; }
+  .print :global(canvas) { position:absolute; inset:0; width:100%; height:100%; }
+  .menu { position:relative; }
+  .hero-art :global(.bowl-playback) { position:absolute; bottom:.35rem; right:.35rem; display:grid; place-items:center; width:44px; height:44px; color:#633d2d; }
+  .hero-art :global(.bowl-playback span) { display:block; width:10px; height:12px; border-inline:3px solid currentColor; }
+  .hero-art :global(.bowl-playback[data-paused] span) { width:0; height:0; border:0; border-block:6px solid transparent; border-left:10px solid currentColor; }
+  .hero-art :global(.bowl-playback[hidden]) { display:none; }
+  .guide { margin-top: clamp(2rem, 5vw, 4rem); }
+  h2 { font-size: clamp(1.6rem, 2.2vw, 2rem); line-height: 1.2; }
+  .guide p,.guide dd { color: var(--fg-muted); }
+  .guide dl { display:grid; gap:1rem 2rem; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .guide { border-top: 1px solid var(--border-strong); padding-top: 2rem; display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; }
+  .guide p { max-width: 30ch; margin-top: .7rem; }
+  dt { font-weight: 600; }
+  dd { margin: .25rem 0 0; }
+  @media (max-width: 48rem) { .guide { grid-template-columns: 1fr; } }
+  @media (max-width: 36rem) {
+    .menu { grid-template-columns: minmax(0,1fr); padding-inline:min(1.3rem,6vw); }
+    h1 { overflow-wrap:anywhere; font-size:min(2.5rem,15vw); }
+    .guide dl { overflow-wrap:anywhere; }
+    .hero-art { width: min(85%, 16rem); justify-self: end; }
+    .guide dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+</style>
+
+<script>
+  class RamenBowl extends HTMLElement {
+    private cleanup?: () => void;
+    private generation = 0;
+    async connectedCallback() {
+      const generation = ++this.generation;
+      try {
+        const { mountBowl } = await import('./hero-scene');
+        if (generation === this.generation && this.isConnected) this.cleanup = mountBowl(this);
+      } catch { /* The printed bowl remains visible when WebGL is unavailable. */ }
+    }
+    disconnectedCallback() { this.generation++; this.cleanup?.(); }
+  }
+  if (!customElements.get('ramen-bowl')) customElements.define('ramen-bowl', RamenBowl);
+</script>

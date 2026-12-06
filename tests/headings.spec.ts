@@ -12,7 +12,7 @@ import { routes } from './support/routes';
 
 const TOLERANCE = 0.6; // px: sub-pixel rounding, and a scrollbar's width in `vw`
 
-const pageTitleRoutes = new Set(['/', '/about/', '/resume/', '/work/', '/writing/', '/how-this-works/', '/this-route-should-not-exist/']);
+const pageTitleRoutes = new Set(['/', '/about/', '/extras/ramen/', '/resume/', '/work/', '/writing/', '/how-this-works/', '/this-route-should-not-exist/']);
 const isEssay = (route: string) => route.startsWith('/writing/') && route !== '/writing/';
 const isCase = (route: string) => route.startsWith('/work/') && route !== '/work/';
 

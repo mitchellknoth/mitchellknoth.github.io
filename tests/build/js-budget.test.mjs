@@ -12,7 +12,7 @@ const dist = 'dist';
 const KB = 1024;
 
 /** gzipped KB a page may ship. Raise a budget only with a reason in the commit; the point is the ceiling. */
-const BUDGET_KB = { default: 100, home: 125 };
+const BUDGET_KB = { default: 100, home: 125, ramen: 235 };
 
 function htmlPages(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -53,7 +53,8 @@ const gzipKb = (files) => files.reduce((sum, f) => sum + gzipSync(readFileSync(f
 
 for (const page of htmlPages(dist).sort()) {
   const route = '/' + path.relative(dist, page).replace(/index\.html$/, '').replace(/\.html$/, '');
-  const budget = route === '/' ? BUDGET_KB.home : BUDGET_KB.default;
+  // The two live 3D scenes on the ramen route share one self-hosted Three.js WebGL renderer.
+  const budget = ({ '/': BUDGET_KB.home, '/extras/ramen/': BUDGET_KB.ramen })[route] ?? BUDGET_KB.default;
   test(`${route} ships at most ${budget} KB of gzipped JavaScript`, () => {
     const files = closure(urlsIn(readFileSync(page, 'utf8')));
     const size = gzipKb(files);
