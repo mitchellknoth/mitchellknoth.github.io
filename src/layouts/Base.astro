@@ -118,6 +118,7 @@ const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
       >
         <span>{site.location}</span>
         <span class="-mx-3 flex flex-wrap">
+          <a href="/extras/ramen/" {...footerLinkProps}>Ramen Leaderboard</a>
           <a href={site.github} target="_blank" rel="noreferrer" {...footerLinkProps}>github</a>
           <a href={site.linkedin} target="_blank" rel="noreferrer" {...footerLinkProps}>linkedin</a>
           <a href={site.x} target="_blank" rel="noreferrer" {...footerLinkProps}>X</a>

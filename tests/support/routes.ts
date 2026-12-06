@@ -2,6 +2,7 @@
 export const routes = [
   '/',
   '/about/',
+  '/extras/ramen/',
   '/resume/',
   '/work/',
   '/writing/',

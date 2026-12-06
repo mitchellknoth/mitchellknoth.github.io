@@ -1,0 +1,32 @@
+---
+import RamenPage from '../../../components/ramen/RamenPage.astro';
+import { visits, type RamenVisit } from '../../../data/ramen';
+export function getStaticPaths() {
+  return import.meta.env.DEV ? ['demo', 'worst', 'empty', 'large'].map(sample => ({params:{sample}})) : [];
+}
+const names = ['KitahamaHakkotsuTonkotsuRamenKitchen', '麺処 あおぞら', 'Jo', 'Atelier de nouilles du Marché'];
+const cities: [string, [number, number]][] = [
+  ['Arlington Heights, Illinois', [-87.98, 42.04]], ['Tokyo, Japan', [139.7, 35.7]],
+  ['Montréal, Québec', [-73.57, 45.5]], ['Chicago, Illinois', [-87.63, 41.88]],
+];
+const sample = Astro.params.sample;
+const mock: RamenVisit[] = Array.from({length: sample === 'large' ? 1000 : 24}, (_, i) => {
+  const [city, coordinates] = cities[i % cities.length];
+  return {
+    id: 'sample-' + i, place: names[i % names.length] + (i >= 4 ? ' · ' + (i + 1) : ''), city,
+    coordinates: i % 6 === 5 ? undefined : coordinates,
+    bowl: i % 3 ? undefined : 'Black garlic miso ramen with roasted sweet corn, bamboo shoots and marinated egg',
+    scores: { Overall: i < 2 ? 10 : i % 4 === 0 ? undefined : i % 10, Broth: i % 10, Meat: null, Noodles: 8 },
+  };
+});
+---
+<RamenPage visits={sample === 'demo' ? visits : sample === 'empty' ? [] : mock}>
+  <nav aria-label="Development test data" class="fixtures">
+    {Object.entries({demo:'Demo data', worst:'Worst case',empty:'Empty',large:'1,000 rows'}).map(([id,label]) => <a href={`/dev/ramen/${id}/`} aria-current={sample === id ? 'page' : undefined}>{label}</a>)}
+  </nav>
+</RamenPage>
+<style>
+.fixtures { position:fixed; z-index:20; bottom:.6rem; left:50%; transform:translateX(-50%); width:max-content; max-width:98vw; display:flex; background:#383838; color:white; border-radius:.5rem; padding:.25rem; font:12px system-ui; }
+.fixtures a { padding:.7rem .4rem; color:inherit; }
+.fixtures [aria-current] { background:white;color:#222;border-radius:.25rem; }
+</style>
