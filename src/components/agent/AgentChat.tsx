@@ -537,6 +537,18 @@ export default function AgentChat({ enabled = true, turnstileSiteKey = '' }: { e
                 {view.kind === 'loading' ? 'Checking whether the agent is available…' : busy ? 'Waiting for the agent’s answer.' : ''}
               </p>
               {alert}
+              {messages.length === 0 && !alert && (
+                <ul className="agent-suggestions" aria-label="Suggested questions">
+                  {SUGGESTIONS.map((suggestion) => (
+                    <li key={suggestion}>
+                      <Button type="button" variant="outline" className="agent-suggestion" disabled={view.kind === 'loading'} onClick={() => void send(suggestion)}>
+                        {suggestion}
+                        <ArrowRightIcon aria-hidden="true" />
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <form ref={formRef} onSubmit={onSubmit} className="agent-form">
                 <InputGroup className="agent-field">
                   <InputGroupTextarea
@@ -575,18 +587,6 @@ export default function AgentChat({ enabled = true, turnstileSiteKey = '' }: { e
                   </span>
                 )}
               </form>
-              {messages.length === 0 && !alert && (
-                <ul className="agent-suggestions" aria-label="Suggested questions">
-                  {SUGGESTIONS.map((suggestion) => (
-                    <li key={suggestion}>
-                      <Button type="button" variant="outline" className="agent-suggestion" disabled={view.kind === 'loading'} onClick={() => void send(suggestion)}>
-                        {suggestion}
-                        <ArrowRightIcon aria-hidden="true" />
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
-              )}
             </>
           )}
         </div>

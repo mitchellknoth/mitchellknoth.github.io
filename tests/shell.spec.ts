@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 /**
  * The shell (header, nav, footer, inline links, theme switch) is built from shadcn Button variants
  * (src/lib/site-ui.ts, src/components/site/ThemeToggle.tsx). These checks cover what the variants must still
- * deliver on this site: colour and underline that survive the global `a` rule, a visible current page,
+ * deliver on this site: colour and underline that survive the global `a` rule, current-page link omission,
  * press feedback, and a theme switch that works, persists and respects reduced motion.
  */
 
@@ -15,7 +15,7 @@ for (const theme of ['dark', 'light'] as const) {
       await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
     });
 
-    test('inline links are amber and underlined, nav is muted, the current page is amber', async ({ page }) => {
+    test('inline links are amber and underlined, nav is muted, the current page is omitted', async ({ page }) => {
       await page.goto('/about/');
       const tokens = await page.evaluate(() => {
         const probe = document.createElement('span');
@@ -35,9 +35,8 @@ for (const theme of ['dark', 'light'] as const) {
 
       const idle = await page.locator('[data-site="nav"]:not([aria-current])').first().evaluate((element) => getComputedStyle(element).color);
       expect(rgb(idle)).toBe(rgb(tokens.muted));
-      const current = page.locator('[data-site="nav"][aria-current="page"]');
-      await expect(current).toHaveText('About');
-      expect(rgb(await current.evaluate((element) => getComputedStyle(element).color))).toBe(rgb(tokens.accent));
+      const current = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'About' });
+      await expect(current).toHaveCount(0);
     });
 
     test('nav and links show a press state and one focus outline', async ({ page }) => {

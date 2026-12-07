@@ -32,7 +32,7 @@ const featuredMetrics = (await getProjects())
           <p class="max-w-[60ch] text-[16.5px] leading-[1.7] text-pretty" style="color: var(--fg-muted);">
             I’m Mitch, a Cloud Software Engineer at John Deere whose sole focus is DevAI and making Frontier
             Teams move faster without lowering the bar. Outside Deere, I lead product and engineering for
-            <a href="/work/oakline/" {...linkProps}>Oakline, an operations platform for independent insurance agencies</a>.
+            <a href="/work/oakline/" class="bio-link">Oakline, an operations platform for independent insurance agencies</a>.
           </p>
           <p class="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-[14px]" style="color: var(--accent);">
             <a href="/work/" {...linkProps}>Explore my work →</a>
@@ -51,6 +51,14 @@ const featuredMetrics = (await getProjects())
     <noscript><style is:inline>[data-agent-island] { display: none !important; } .home-hero { grid-template-columns: minmax(0, 1fr) !important; }</style></noscript>
     <AgentChat client:idle enabled={agentEnabled()} turnstileSiteKey={import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || TURNSTILE_SITE_KEY} />
   </section>
+
+  <figure class="clay-walk">
+    <video controls loop muted playsinline preload="none" width="1200" height="520"
+      poster="/film/clay-walk.jpg" aria-label="Claymation of Mitch walking between an AI research bench, the Oakline office, and a ramen counter">
+      <source src="/film/clay-walk.mp4" type="video/mp4" />
+    </video>
+    <figcaption>A walk through AI R&amp;D, Oakline, and ramen.</figcaption>
+  </figure>
 
   <SectionLabel label="Selected work" href="/work/" />
   <p
@@ -108,6 +116,19 @@ const featuredMetrics = (await getProjects())
   }
 </Base>
 <style>
+  .clay-walk { margin: clamp(2.5rem, 5vw, 5rem) auto 0; max-width: 85rem; }
+  .clay-walk video { width: 100%; height: auto; display: block; border-radius: 8px; }
+  .clay-walk figcaption { margin-top: .55rem; color: var(--fg-muted); font: italic 1.1rem var(--font-serif); }
+  .hero-copy .bio-link { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .16em; }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .hero-intro h1 em {
+      background: linear-gradient(108deg, var(--accent) 35%, var(--fg) 50%, var(--accent) 65%) 100% center / 300% 100%;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: headline-glint 2.8s ease-in-out .3s both;
+    }
+    @keyframes headline-glint { to { background-position: 0% center; } }
+  }
   .decision-note {
     /* The rule spans the shell like the section rules around it; the content keeps its 66rem measure. */
     padding-right: max(0px, calc(100% - 66rem));
