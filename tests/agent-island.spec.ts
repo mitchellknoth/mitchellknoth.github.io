@@ -744,17 +744,16 @@ for (const theme of ['dark', 'light']) {
     await expect(island(page)).toHaveAttribute('data-state', 'online');
     const expand = island(page).getByRole('button', { name: 'Expand conversation' });
     await expand.focus();
-    await page.keyboard.press('Tab');
-    const field = island(page).getByRole('textbox', { name: 'Ask about my work' });
-    await expect(field).toBeFocused();
-    await expectSiteFocus(island(page).locator('[data-slot="input-group"]'));
     const suggestions = island(page).getByRole('list', { name: 'Suggested questions' }).getByRole('button');
     for (let index = 0; index < (await suggestions.count()); index += 1) {
       await page.keyboard.press('Tab');
       await expect(suggestions.nth(index)).toBeFocused();
       await expectSiteFocus(suggestions.nth(index));
     }
-    await field.focus();
+    await page.keyboard.press('Tab');
+    const field = island(page).getByRole('textbox', { name: 'Ask about my work' });
+    await expect(field).toBeFocused();
+    await expectSiteFocus(island(page).locator('[data-slot="input-group"]'));
     await page.keyboard.type('What did Mitch build?');
     // Shift+Enter is a new line, not a send.
     await page.keyboard.press('Shift+Enter');

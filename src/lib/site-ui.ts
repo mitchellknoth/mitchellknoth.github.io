@@ -20,11 +20,11 @@ export const linkClass = cn(
   "h-auto px-0 font-normal whitespace-normal underline underline-offset-4",
 )
 
-/** A primary navigation item; the current page is amber (aria-current). */
+/** A primary navigation item; a parent section is amber on detail pages. */
 export const navClass = cn(
   buttonVariants({ variant: "ghost" }),
   touch,
-  "h-11 px-3 text-[13.5px] font-normal text-muted-foreground hover:text-foreground aria-[current=page]:text-accent",
+  "h-11 px-3 text-[13.5px] font-normal text-muted-foreground hover:text-foreground aria-[current=location]:text-accent",
 )
 
 /** A footer link: mono, quiet. */

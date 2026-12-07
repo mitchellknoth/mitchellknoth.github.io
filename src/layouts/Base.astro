@@ -85,23 +85,20 @@ const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
     <a href="#main-content" class="skip-link">Skip to content</a>
     <div class="site-shell mx-auto flex min-h-dvh flex-col">
       <header
-        class="site-header flex items-center justify-between border-b py-4 sm:py-5"
+        class="site-header flex flex-wrap items-center justify-between border-b py-4 sm:py-5"
         style="border-color: var(--border);"
       >
         <a href="/" data-slot="button" data-site="brand" class={`${brandClass} shrink-0`} aria-label="Home">
           {site.name}
         </a>
-        <div class="site-header__actions flex items-center gap-3 sm:gap-4">
-          <nav aria-label="Primary" class="flex items-center sm:gap-1">
+        <div class="site-header__actions flex max-w-full items-center gap-3 sm:gap-4">
+          <nav aria-label="Primary" class="flex min-w-0 flex-wrap items-center sm:gap-1">
             {
-              nav.map((item) => {
-                const active = currentPath === item.href || currentPath.startsWith(item.href);
-                return (
-                  <a href={item.href} {...navProps} aria-current={active ? 'page' : undefined}>
-                    {item.label}
-                  </a>
-                );
-              })
+              nav.filter((item) => item.href !== currentPath).map((item) => (
+                <a href={item.href} {...navProps} aria-current={currentPath.startsWith(item.href) ? 'location' : undefined}>
+                  {item.label}
+                </a>
+              ))
             }
           </nav>
           <ThemeToggle client:load />
