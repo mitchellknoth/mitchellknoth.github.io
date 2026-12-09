@@ -114,6 +114,26 @@ const featuredMetrics = (await getProjects())
       </>
     )
   }
+  <script>
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function updateFilmPlayback() {
+      const film = document.querySelector<HTMLVideoElement>('.clay-walk video');
+      if (!film) return;
+
+      film.autoplay = !reducedMotion.matches;
+      if (film.autoplay) {
+        void film.play().catch(() => {
+          // Native controls remain available when browser settings block autoplay.
+        });
+      } else {
+        film.pause();
+      }
+    }
+
+    document.addEventListener('astro:page-load', updateFilmPlayback);
+    reducedMotion.addEventListener('change', updateFilmPlayback);
+  </script>
 </Base>
 <style>
   .clay-walk { margin: clamp(2.5rem, 5vw, 5rem) auto 0; max-width: 85rem; }
