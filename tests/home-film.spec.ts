@@ -19,7 +19,14 @@ for (const theme of ['light', 'dark']) {
         (video: HTMLVideoElement) => video.paused && video.loop && video.controls,
       ),
     ).toBe(true);
+    const posterBox = await film.boundingBox();
     await film.evaluate((video: HTMLVideoElement) => video.play());
+    const aspect = await film.evaluate(
+      (video: HTMLVideoElement) => video.videoWidth / video.videoHeight,
+    );
+    expect(aspect).toBeCloseTo(16 / 9, 3);
+    expect(posterBox!.width / posterBox!.height).toBeCloseTo(aspect, 2);
+
     await expect
       .poll(() => film.evaluate((video: HTMLVideoElement) => video.currentTime))
       .toBeGreaterThan(0);
