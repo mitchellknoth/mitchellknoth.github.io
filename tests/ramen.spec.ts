@@ -103,3 +103,17 @@ test('the bowl and pins keep working when WebGL is unavailable', async ({page}) 
   await page.keyboard.press('Enter');
   await expect(page.locator('.rank-row:focus')).toHaveAttribute('aria-expanded','true');
 });
+
+test('the two Aurora bowls have separate scorecards and visit prices', async ({ page }) => {
+  await openBoard(page, '/extras/ramen/');
+  await page.getByLabel('Rank by').selectOption('Vibe & service');
+  for (const [bowl, price] of [['Tonkotsu Premium', '$18.95'], ['Tonkotsu Kuro Buta', '$14.95']]) {
+    const row = page.getByRole('button', { name: new RegExp('Strings Ramen, ' + bowl) });
+    await row.click();
+    const detail = page.locator('.score-detail:visible');
+    await expect(detail).toContainText(price);
+    await expect(detail.getByRole('link')).toHaveAttribute('href', 'https://www.ramenstrings.com');
+    await expect(detail.getByText('Vibe & service')).toBeVisible();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});

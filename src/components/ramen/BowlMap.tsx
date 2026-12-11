@@ -262,7 +262,7 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
           <strong>{selected.place}</strong>
         )}
         <span>{selected.city}</span>
-        <small className="atlas-coordinates">{Math.abs(selected.coordinates[1]).toFixed(3)}° {selected.coordinates[1] < 0 ? 'S' : 'N'} · {Math.abs(selected.coordinates[0]).toFixed(3)}° {selected.coordinates[0] < 0 ? 'W' : 'E'}</small>
+        <small className="atlas-coordinates">{selected.cityPin && 'Approx. area · '}{Math.abs(selected.coordinates[1]).toFixed(3)}° {selected.coordinates[1] < 0 ? 'S' : 'N'} · {Math.abs(selected.coordinates[0]).toFixed(3)}° {selected.coordinates[0] < 0 ? 'W' : 'E'}</small>
         <div className="map-actions">
           <Button
             variant="link"

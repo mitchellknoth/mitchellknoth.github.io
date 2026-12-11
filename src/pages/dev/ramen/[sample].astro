@@ -16,7 +16,7 @@ const mock: RamenVisit[] = Array.from({length: sample === 'large' ? 1000 : 24}, 
     id: 'sample-' + i, place: names[i % names.length] + (i >= 4 ? ' · ' + (i + 1) : ''), city,
     coordinates: i % 6 === 5 ? undefined : coordinates,
     bowl: i % 3 ? undefined : 'Black garlic miso ramen with roasted sweet corn, bamboo shoots and marinated egg',
-    scores: { Overall: i < 2 ? 10 : i % 4 === 0 ? undefined : i % 10, Broth: i % 10, Meat: null, Noodles: 8 },
+    scores: { Broth: i < 2 ? 9 : i % 10, Meat: null, Noodles: i < 2 ? 10 : 8 },
   };
 });
 ---
