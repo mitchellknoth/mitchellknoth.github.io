@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { ChevronDown, Trophy } from 'lucide-react';
-import { measures, type Measure, type RamenVisit } from '../../data/ramen';
+import { measures, overallScore, type Measure, type RamenVisit } from '../../data/ramen';
 import { Button } from '../ui/button';
 import { BowlMap } from './BowlMap';
 import './standings.css';
@@ -14,7 +14,11 @@ export default function Standings({ visits }: { visits: RamenVisit[] }) {
   const [mapId, setMapId] = useState(visits.find((v) => v.coordinates)?.id);
   const hasMap = visits.some((v) => v.coordinates);
   const list = useRef<HTMLOListElement>(null);
-  const board = [...visits].sort((a, b) => (b.scores[measure] ?? -1) - (a.scores[measure] ?? -1));
+  const scoredVisits = useMemo(() => visits.map((visit) => ({
+    ...visit,
+    scores: { ...visit.scores, Overall: overallScore(visit.scores) },
+  })), [visits]);
+  const board = [...scoredVisits].sort((a, b) => (b.scores[measure] ?? -1) - (a.scores[measure] ?? -1));
   const rankedCount = board.filter((v) => v.scores[measure] != null).length;
   const ranks = new Map<number, number>();
   board.forEach((visit, i) => {
@@ -101,7 +105,7 @@ export default function Standings({ visits }: { visits: RamenVisit[] }) {
                   className="rank-row"
                   aria-expanded={open}
                   aria-controls={'detail-' + v.id}
-                  aria-label={`${rank ? 'Rank ' + rank : 'Unranked'}, ${v.place}, ${measure} ${score ?? 'unscored'}. Scorecard`}
+                  aria-label={`${rank ? 'Rank ' + rank : 'Unranked'}, ${v.place}${v.bowl ? ', ' + v.bowl : ''}, ${measure} ${score ?? 'unscored'}. Scorecard`}
                   onClick={() => {
                     setOpened(open ? null : v.id);
                     if (!open && v.coordinates) setMapId(v.id);
@@ -112,6 +116,7 @@ export default function Standings({ visits }: { visits: RamenVisit[] }) {
                   </span>
                   <span className="identity">
                     <strong dir="auto">{v.place}</strong>
+                    {v.bowl && <small>{v.bowl}</small>}
                     <small>{v.city}</small>
                   </span>
                   <span className="total">
@@ -121,7 +126,8 @@ export default function Standings({ visits }: { visits: RamenVisit[] }) {
                   <ChevronDown size={16} aria-hidden="true" className="disclose" />
                 </button>
                 <div className="score-detail" id={'detail-' + v.id} hidden={!open}>
-                  {v.bowl && <p className="dish">{v.bowl}</p>}
+                  {v.website && <a href={v.website}>{v.place} website</a>}
+                  {v.priceUsd != null && <p className="dish">Bowl price · ${v.priceUsd.toFixed(2)}</p>}
                   {v.note && <p>{v.note}</p>}
                   <dl>
                     {measures.map((key) => (
