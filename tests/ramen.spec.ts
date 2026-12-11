@@ -183,3 +183,15 @@ test('street map is opt-in and preserves the globe and standings', async ({page}
   await expect(page.getByLabel('Rank by')).toHaveValue('Broth');
   await expect(row).toHaveAttribute('aria-expanded','true');
 });
+
+test('clicking Hinodeya frames the California coast and names the region', async ({ page }) => {
+  await openBoard(page, '/extras/ramen/');
+  await page.getByRole('button', { name: 'US view' }).click();
+  const pin = page.getByRole('button', { name: 'Hinodeya Ramen & Bar, Union Square, San Francisco, California', exact:true });
+  await pin.click({ position: { x: 20, y: 3 } });
+  await expect(page.locator('.atlas .pin-name')).toContainText('San Francisco, California');
+  for (const name of ['California', 'Pacific Ocean']) {
+    await expect(page.locator('.region-label').filter({hasText:new RegExp('^'+name+'$')})).toBeVisible();
+  }
+  await expect(page.locator('.atlas .region-label').filter({hasText:'California'})).toBeInViewport();
+});

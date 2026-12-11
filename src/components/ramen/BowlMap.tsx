@@ -5,7 +5,8 @@ import { Button } from '../ui/button';
 import { GlobeSurface } from './MapMarkers';
 import { MapBoundaries } from './MapBoundaries';
 import { RestaurantLinks } from './RestaurantLinks';
-import { closestZoom, locationView, project, type GlobeView } from './globe-view';
+import { regionLabels } from './region-labels';
+import { closestZoom, distanceMiles, locationView, project, type GlobeView } from './globe-view';
 
 interface Props {
   visits: RamenVisit[];
@@ -33,6 +34,11 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
   }, [mapped, selectedId]);
   const locations = useMemo(() => pins.map(pin => pin.coordinates), [pins]);
   const [streetMode, setStreetMode] = useState(false);
+  const nearby = useMemo(() => selected ? pins
+    .filter(pin => pin.coordinates[0] !== selected.coordinates[0] || pin.coordinates[1] !== selected.coordinates[1])
+    .map(pin => ({ pin, miles: distanceMiles(selected.coordinates, pin.coordinates) }))
+    .filter(({ miles }) => miles <= 100)
+    .sort((a, b) => a.miles - b.miles) : [], [pins, selected]);
   const [view, setView] = useState(departure);
   const [ready, setReady] = useState(false);
   const loaded = useCallback(() => setReady(true), []);
@@ -138,6 +144,7 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
     cy: height * 0.46,
     radius: Math.min(width - inset, height) * 0.4 * view.zoom,
   };
+  const selectedPoint = project(selected.coordinates[0], selected.coordinates[1], view, frame);
   const rotate = (lon: number, lat: number) =>
     change({
       ...view,
@@ -199,6 +206,14 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
         {view.zoom < 4 && <div className="globe-limb" aria-hidden="true" style={{left:frame.cx-frame.radius,top:frame.cy-frame.radius,width:frame.radius*2,height:frame.radius*2}}/>}
         <GlobeSurface view={view} frame={frame} onReady={loaded} />
         <MapBoundaries view={view} frame={frame} />
+        {view.zoom >= 6 && regionLabels.map(label => {
+          const point = project(label.lon, label.lat, view, frame);
+          if (!point.front || point.x < inset + 42 || point.x > width - 42 || point.y < 55 || point.y > height - 18) return null;
+          const underCityLabel = Math.abs(point.x - selectedPoint.x) < 115
+            && point.y > selectedPoint.y - 68 && point.y < selectedPoint.y - 20;
+          if (underCityLabel || (point.x > width - 150 && point.y < 130)) return null;
+          return <span key={label.name} className="region-label" data-water={label.name === 'Pacific Ocean' || label.name === 'Lake Michigan'} style={{left:point.x, top:point.y}}>{label.name}</span>;
+        })}
         {pins.map((v) => {
           const p = project(v.coordinates[0], v.coordinates[1], view, frame);
           return (
@@ -224,7 +239,7 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
                   <path d="m16 8 1-3m6 5 2-3" stroke="#42251d" strokeWidth="3.5" />
                 </g>
               </svg>
-              {view.zoom >= 12 && selected.id === v.id && <span className="pin-name" aria-hidden="true">{v.place}</span>}
+              {view.zoom >= 6 && selected.id === v.id && <span className="pin-name" aria-hidden="true">{v.city.split(', ').slice(-2).join(', ')}</span>}
             </button>
           );
         })}
@@ -307,6 +322,16 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
           {!streetMap && <Button variant="link" onClick={() => change(usa)}>US view</Button>}
         </div>
       </div>
+      {!streetMap && view.zoom >= 6 && nearby.length > 0 && (
+        <nav className="nearby-shops" aria-label="Nearby shops">
+          <strong>Within 100 miles</strong>
+          {nearby.map(({pin, miles}) => (
+            <Button key={pin.id} variant="link" onClick={() => { focusVisit(pin.id); onOpen(pin.id, true); }}>
+              {pin.place} · {Math.round(miles)} mi
+            </Button>
+          ))}
+        </nav>
+      )}
     </section>
   );
 }

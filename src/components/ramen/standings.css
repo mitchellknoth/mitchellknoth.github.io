@@ -146,3 +146,10 @@
 @media (min-width:50.01rem) {
   .explorer[data-panel="open"] .street-map { padding-left:42%; }
 }
+
+.region-label { position:absolute; transform:translate(-50%,-50%); color:#242d25; text-shadow:0 0 3px #fff2cf,0 0 6px #fff2cf; font:italic 600 clamp(.78rem,1.15vw,1rem)/1 var(--font-serif); white-space:nowrap; pointer-events:none; }
+.pin-name { max-width:min(14rem,65vw); text-align:center; }
+.atlas-pin .pin-name { top:auto; bottom:calc(50% + 1.55rem); }
+.nearby-shops { display:flex; align-items:center; flex-wrap:wrap; gap:0 .75rem; border-top:1px solid var(--border-strong); padding:.4rem 1rem; }
+.nearby-shops strong { font-size:.85rem; }
+.region-label[data-water="true"] { color:#fcf3d9; text-shadow:0 1px 3px #153d47; }

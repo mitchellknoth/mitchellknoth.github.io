@@ -15,12 +15,12 @@ function sphericalLines(lines: Coordinates[][]): Lines {
 
 export function MapBoundaries({ view, frame }: { view: GlobeView; frame: GlobeFrame }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [layers, setLayers] = useState<{ countries: Lines; states: Lines }>();
+  const [layers, setLayers] = useState<{ countries: Lines; states: Lines; coasts: Lines }>();
   useEffect(() => {
     const controller = new AbortController();
     fetch('/maps/ramen-boundaries.json', { signal: controller.signal })
       .then(response => response.json())
-      .then(data => setLayers({ countries: sphericalLines(data.countries), states: sphericalLines(data.states) }))
+      .then(data => setLayers({ countries: sphericalLines(data.countries), states: sphericalLines(data.states), coasts: sphericalLines(data.coasts) }))
       .catch(() => { /* The relief map and pins remain usable. */ });
     return () => controller.abort();
   }, []);
@@ -56,6 +56,7 @@ export function MapBoundaries({ view, frame }: { view: GlobeView; frame: GlobeFr
       ctx!.lineWidth = weight;
       ctx!.stroke(path);
     }
+    if (view.zoom >= 6) draw(layers.coasts, '#e8e3c7', 1.3);
     draw(layers.states, '#544836b8', 0.9);
     draw(layers.countries, '#443b2e', 1.4);
   }, [layers, view, frame]);
