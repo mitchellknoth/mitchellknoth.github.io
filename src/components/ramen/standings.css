@@ -116,3 +116,25 @@
 .atlas-location { position:absolute; top:50%; left:50%; width:6px; height:6px; transform:translate(-50%,-50%); border-radius:50%; background:#752b21; box-shadow:0 0 0 2px #fff0d4,0 0 0 5px #ab542632; }
 .atlas-coordinates { color:var(--fg-muted); font:.67rem/1.6 var(--font-mono); letter-spacing:.04em; }
 .explorer .bowl-map h2 { color:#fff3d7; background:#14272ae3; font-style:italic; }
+
+.map-boundaries { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.ranking-controls,.restaurant-links { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .9rem; }
+.ranking-controls { margin-top:.75rem; justify-content:space-between; }
+.ranking-controls .sort-field { margin:0; }
+.restaurant-links a { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); text-decoration:underline; text-underline-offset:.2em; }
+.explorer { --atlas-height:clamp(28rem,68vh,40rem); }
+.explorer .atlas { height:var(--atlas-height); }
+.explorer .ranking { max-height:calc(var(--atlas-height) - 5.8rem); }
+.explorer .atlas-caption { position:static; width:100%; padding:1rem; display:grid; align-items:center; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto; gap:.75rem 1.5rem; border:0; border-top:1px solid var(--border-strong); border-radius:0; }
+.place-details { font-size:.87rem; }
+.explorer[data-expanded=true] .bowl-map,.explorer[data-expanded=true] .panel-toggle { display:none; }
+.explorer[data-expanded=true] .ranking { position:static; width:100%; max-height:none; border:0; overflow:visible; padding:clamp(1rem,3vw,2.5rem); }
+@media (min-width:51rem) {
+  .explorer[data-expanded=true] .ranking-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:2rem; align-items:start; }
+}
+@media (max-width:50rem) {
+  .explorer { --atlas-height:clamp(22rem,50vh,30rem); }
+  .explorer .ranking { max-height:min(34rem,72vh); }
+  .explorer .atlas-caption { grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
+}
+.pin-name { position:absolute; top:calc(50% + .65rem); left:50%; transform:translateX(-50%); width:max-content; max-width:10rem; border-radius:.25rem; padding:.2rem .5rem; background:#203b39; color:#fff3db; font:600 .78rem/1.35 var(--font-sans); pointer-events:none; }

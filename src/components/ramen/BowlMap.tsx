@@ -3,14 +3,16 @@ import { Plus, Minus } from 'lucide-react';
 import type { RamenVisit } from '../../data/ramen';
 import { Button } from '../ui/button';
 import { GlobeSurface } from './MapMarkers';
-import { project, type GlobeView } from './globe-view';
+import { MapBoundaries } from './MapBoundaries';
+import { RestaurantLinks } from './RestaurantLinks';
+import { closestZoom, locationView, project, type GlobeView } from './globe-view';
 
 interface Props {
   visits: RamenVisit[];
   selectedId?: string;
   onSelect: (id: string) => void;
   panelOpen: boolean;
-  onOpen: (id: string) => void;
+  onOpen: (id: string, keepMapVisible?: boolean) => void;
 }
 
 const usa: GlobeView = { lon: -98, lat: 38, zoom: 1.1 };
@@ -29,6 +31,7 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
     }
     return [...places.values()];
   }, [mapped, selectedId]);
+  const locations = useMemo(() => pins.map(pin => pin.coordinates), [pins]);
   const [view, setView] = useState(departure);
   const [ready, setReady] = useState(false);
   const loaded = useCallback(() => setReady(true), []);
@@ -42,6 +45,7 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
     const node = atlas.current;
     if (!node) return;
     const ro = new ResizeObserver(([e]) => {
+      if (!e.contentRect.width || !e.contentRect.height) return;
       setSize({
         width: e.contentRect.width,
         height: e.contentRect.height,
@@ -118,10 +122,10 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
     if (selectedId !== previousId.current && selected) {
       cancelIntro.current();
       introDone.current = true;
-      setView({ lon: selected.coordinates[0], lat: selected.coordinates[1], zoom: 2 });
+      setView(locationView(selected.coordinates, locations));
     }
     previousId.current = selectedId;
-  }, [selectedId, selected]);
+  }, [selectedId, selected, locations]);
   if (!selected) return null;
   const { width, height } = size;
   const inset = panelOpen && size.overlay ? width * 0.42 : 0;
@@ -142,7 +146,7 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
     const v = mapped.find((v) => v.id === id);
     if (v) {
       onSelect(id);
-      change({ lon: v.coordinates[0], lat: v.coordinates[1], zoom: 2 });
+      change(locationView(v.coordinates, locations));
     }
   }
   return (
@@ -185,26 +189,28 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
           const d = steps[e.key];
           if (d) {
             e.preventDefault();
-            rotate(view.lon + d[0], view.lat + d[1]);
+            rotate(view.lon + d[0] / view.zoom, view.lat + d[1] / view.zoom);
           }
         }}
       >
-        <div className="globe-limb" aria-hidden="true" style={{left:frame.cx-frame.radius,top:frame.cy-frame.radius,width:frame.radius*2,height:frame.radius*2}}/>
+        {view.zoom < 4 && <div className="globe-limb" aria-hidden="true" style={{left:frame.cx-frame.radius,top:frame.cy-frame.radius,width:frame.radius*2,height:frame.radius*2}}/>}
         <GlobeSurface view={view} frame={frame} onReady={loaded} />
+        <MapBoundaries view={view} frame={frame} />
         {pins.map((v) => {
           const p = project(v.coordinates[0], v.coordinates[1], view, frame);
           return (
             <button
-              hidden={!p.front}
+              hidden={!p.front || p.x < 0 || p.x > width || p.y < 0 || p.y > height}
               type="button"
               key={v.id}
               className="atlas-pin"
               style={{ left: p.x, top: p.y }}
               aria-label={v.place + ', ' + v.city}
+              title={v.place}
               aria-pressed={v.id === selected.id}
               onClick={() => {
                 focusVisit(v.id);
-                onOpen(v.id);
+                onOpen(v.id, true);
               }}
             >
               <span aria-hidden="true" className="atlas-location" />
@@ -215,6 +221,7 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
                   <path d="m16 8 1-3m6 5 2-3" stroke="#42251d" strokeWidth="3.5" />
                 </g>
               </svg>
+              {view.zoom >= 12 && selected.id === v.id && <span className="pin-name" aria-hidden="true">{v.place}</span>}
             </button>
           );
         })}
@@ -223,12 +230,12 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
             variant="outline"
             size="icon"
             aria-label="Zoom in around selected bowl"
-            disabled={view.zoom >= 4}
+            disabled={view.zoom >= closestZoom}
             onClick={() =>
               change({
                 lon: selected.coordinates[0],
                 lat: selected.coordinates[1],
-                zoom: Math.min(4, view.zoom * 1.5),
+                zoom: Math.min(closestZoom, view.zoom * 1.5),
               })
             }
           >
@@ -261,8 +268,10 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
         ) : (
           <strong>{selected.place}</strong>
         )}
-        <span>{selected.city}</span>
-        <small className="atlas-coordinates">{selected.cityPin && 'Approx. area · '}{Math.abs(selected.coordinates[1]).toFixed(3)}° {selected.coordinates[1] < 0 ? 'S' : 'N'} · {Math.abs(selected.coordinates[0]).toFixed(3)}° {selected.coordinates[0] < 0 ? 'W' : 'E'}</small>
+        <div className="place-details">
+          <span>{selected.address ?? selected.city}</span>
+          <RestaurantLinks visit={selected} />
+        </div>
         <div className="map-actions">
           <Button
             variant="link"

@@ -112,8 +112,46 @@ test('the two Aurora bowls have separate scorecards and visit prices', async ({ 
     await row.click();
     const detail = page.locator('.score-detail:visible');
     await expect(detail).toContainText(price);
-    await expect(detail.getByRole('link')).toHaveAttribute('href', 'https://www.ramenstrings.com');
+    await expect(detail.getByRole('link', { name: 'Restaurant website' })).toHaveAttribute('href', 'https://www.ramenstrings.com');
     await expect(detail.getByText('Vibe & service')).toBeVisible();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('expanded standings preserve sorting, page and scorecard', async ({ page }) => {
+  await openBoard(page, '/extras/ramen/');
+  await page.getByLabel('Rank by').selectOption('Broth');
+  await page.getByRole('button', { name: 'Next' }).click();
+  const row = page.locator('.rank-row').first();
+  await row.click();
+  const id = await row.getAttribute('id');
+  await page.getByRole('button', { name: 'Expand standings' }).click();
+  await expect(page.locator('.bowl-map')).toBeHidden();
+  await expect(row).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('button', { name: 'Compact standings' }).click();
+  await expect(page.locator('.bowl-map')).toBeVisible();
+  await expect(row).toHaveAttribute('id', id!);
+  await expect(page.getByLabel('Rank by')).toHaveValue('Broth');
+});
+
+test('pin focus fits neighboring shops and isolates distant visits', async ({ page }) => {
+  await openBoard(page, '/extras/ramen/');
+  const atlas = page.locator('.atlas');
+  await expect(page.locator('.map-boundaries')).toHaveAttribute('data-ready', 'true');
+  await page.getByLabel('Mapped bowl').selectOption('kc-black');
+  await page.getByRole('button', { name: 'US view' }).click();
+  await page.getByRole('button', { name: 'KC Craft Ramen, Overland Park, Kansas', exact: true }).click();
+  const clusterZoom = Number(await atlas.getAttribute('data-zoom'));
+  expect(clusterZoom).toBeGreaterThan(2);
+  const bounds = (await atlas.boundingBox())!;
+  const neighbor = (await page.getByRole('button', { name: 'JINYA Ramen Bar, Overland Park, Kansas' }).boundingBox())!;
+  expect(neighbor.x).toBeGreaterThan(bounds.x);
+  expect(neighbor.y).toBeGreaterThan(bounds.y);
+  expect(neighbor.x + neighbor.width).toBeLessThan(bounds.x + bounds.width);
+  expect(neighbor.y + neighbor.height).toBeLessThan(bounds.y + bounds.height);
+  await page.getByLabel('Mapped bowl').selectOption('hinodeya-union-square');
+  expect(Number(await atlas.getAttribute('data-zoom'))).toBeGreaterThan(clusterZoom);
+  const links = page.locator('.atlas-caption');
+  await expect(links.getByRole('link', {name:'Google Maps'})).toHaveAttribute('href', /query_place_id=ChIJ84iU6DOBhYARHXonh3NuCNo/);
+  await expect(links.getByRole('link', {name:'Restaurant website'})).toHaveAttribute('href', 'https://hinodeyaramen.com/union-square');
 });

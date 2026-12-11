@@ -25,6 +25,7 @@ export const THIRD_PARTY_ALLOWLIST = [
  * @type {ReadonlyArray<{ url: string, match: 'exact' | 'prefix', reason: string }>}
  */
 export const SCRIPT_URL_REFERENCES = [
+  { url: 'https://www.google.com/maps/search/?', match: 'exact', reason: 'restaurant location link opened only on navigation' },
   { url: 'http://www.w3.org/1999/xhtml', match: 'exact', reason: 'Three.js canvas creation uses the XHTML namespace' },
   { url: 'http://www.w3.org/2000/svg', match: 'exact', reason: 'SVG namespace URI used by react-dom and the icon components' },
   { url: 'http://www.w3.org/1999/xlink', match: 'exact', reason: 'XLink namespace URI used by react-dom' },
