@@ -3,6 +3,7 @@ import { ChevronDown, Trophy } from 'lucide-react';
 import { measures, overallScore, type Measure, type RamenVisit } from '../../data/ramen';
 import { Button } from '../ui/button';
 import { BowlMap } from './BowlMap';
+import { RestaurantLinks } from './RestaurantLinks';
 import './standings.css';
 
 const pageSize = 12;
@@ -10,6 +11,7 @@ export default function Standings({ visits }: { visits: RamenVisit[] }) {
   const [measure, setMeasure] = useState<Measure>('Overall');
   const [page, setPage] = useState(0);
   const [opened, setOpened] = useState<string | null>(visits.length === 1 ? visits[0].id : null);
+  const [expanded, setExpanded] = useState(false);
   const [panelOpen, setPanelOpen] = useState(true);
   const [mapId, setMapId] = useState(visits.find((v) => v.coordinates)?.id);
   const hasMap = visits.some((v) => v.coordinates);
@@ -25,12 +27,19 @@ export default function Standings({ visits }: { visits: RamenVisit[] }) {
     const value = visit.scores[measure];
     if (value != null && !ranks.has(value)) ranks.set(value, i + 1);
   });
-  function openFromMap(id: string) {
+  function openFromMap(id: string, keepMapVisible = false) {
     setPanelOpen(true);
     setMapId(id);
     setPage(Math.floor(board.findIndex((v) => v.id === id) / pageSize));
     setOpened(id);
-    requestAnimationFrame(() => document.getElementById('score-' + id)?.focus());
+    requestAnimationFrame(() => {
+      const row = document.getElementById('score-' + id);
+      row?.focus({ preventScroll: keepMapVisible });
+      const panel = row?.closest<HTMLElement>('.ranking');
+      if (keepMapVisible && row && panel) {
+        panel.scrollTop += row.getBoundingClientRect().top - panel.getBoundingClientRect().top - 12;
+      }
+    });
   }
   function turnPage(next: number) {
     setPage(next);
@@ -40,6 +49,7 @@ export default function Standings({ visits }: { visits: RamenVisit[] }) {
   return (
     <div
       className={'ramen-layout' + (hasMap ? ' explorer' : '')}
+      data-expanded={expanded}
       data-panel={panelOpen ? 'open' : 'closed'}
     >
       {hasMap && (
@@ -74,23 +84,28 @@ export default function Standings({ visits }: { visits: RamenVisit[] }) {
             {rankedCount.toLocaleString('en-US')} ranked / {visits.length.toLocaleString('en-US')} logged
           </span>
         </header>
-        {visits.length > 1 && (
-          <label className="sort-field">
-            Rank by
-            <select
-              value={measure}
-              onChange={(e) => {
-                setMeasure(e.target.value as Measure);
-                setPage(0);
-                setOpened(null);
-              }}
-            >
-              {measures.map((key) => (
-                <option key={key}>{key}</option>
-              ))}
-            </select>
-          </label>
-        )}
+        <div className="ranking-controls">
+          {visits.length > 1 && (
+            <label className="sort-field">
+              Rank by
+              <select
+                value={measure}
+                onChange={(e) => {
+                  setMeasure(e.target.value as Measure);
+                  setPage(0);
+                  setOpened(null);
+                }}
+              >
+                {measures.map((key) => (
+                  <option key={key}>{key}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          {hasMap && <Button variant="outline" aria-pressed={expanded} onClick={() => setExpanded(!expanded)}>
+            {expanded ? 'Compact standings' : 'Expand standings'}
+          </Button>}
+        </div>
         {board.length === 0 && <p className="empty">The first bowl is still to come.</p>}
         <ol ref={list} tabIndex={-1} className="ranking-list" start={page * pageSize + 1}>
           {board.slice(page * pageSize, (page + 1) * pageSize).map((v) => {
@@ -126,7 +141,7 @@ export default function Standings({ visits }: { visits: RamenVisit[] }) {
                   <ChevronDown size={16} aria-hidden="true" className="disclose" />
                 </button>
                 <div className="score-detail" id={'detail-' + v.id} hidden={!open}>
-                  {v.website && <a href={v.website}>{v.place} website</a>}
+                  <RestaurantLinks visit={v} />
                   {v.priceUsd != null && <p className="dish">Bowl price · ${v.priceUsd.toFixed(2)}</p>}
                   {v.note && <p>{v.note}</p>}
                   <dl>

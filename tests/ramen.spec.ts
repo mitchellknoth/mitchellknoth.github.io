@@ -112,8 +112,86 @@ test('the two Aurora bowls have separate scorecards and visit prices', async ({ 
     await row.click();
     const detail = page.locator('.score-detail:visible');
     await expect(detail).toContainText(price);
-    await expect(detail.getByRole('link')).toHaveAttribute('href', 'https://www.ramenstrings.com');
+    await expect(detail.getByRole('link', { name: 'Restaurant website' })).toHaveAttribute('href', 'https://www.ramenstrings.com');
     await expect(detail.getByText('Vibe & service')).toBeVisible();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('expanded standings preserve sorting, page and scorecard', async ({ page }) => {
+  await openBoard(page, '/extras/ramen/');
+  await page.getByLabel('Rank by').selectOption('Broth');
+  await page.getByRole('button', { name: 'Next' }).click();
+  const row = page.locator('.rank-row').first();
+  await row.click();
+  const id = await row.getAttribute('id');
+  await page.getByRole('button', { name: 'Expand standings' }).click();
+  await expect(page.locator('.bowl-map')).toBeHidden();
+  await expect(row).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('button', { name: 'Compact standings' }).click();
+  await expect(page.locator('.bowl-map')).toBeVisible();
+  await expect(row).toHaveAttribute('id', id!);
+  await expect(page.getByLabel('Rank by')).toHaveValue('Broth');
+});
+
+test('pin focus fits neighboring shops and isolates distant visits', async ({ page }) => {
+  await openBoard(page, '/extras/ramen/');
+  const atlas = page.locator('.atlas');
+  await expect(page.locator('.map-boundaries')).toHaveAttribute('data-ready', 'true');
+  await page.getByLabel('Mapped bowl').selectOption('kc-black');
+  await page.getByRole('button', { name: 'US view' }).click();
+  await page.getByRole('button', { name: 'KC Craft Ramen, Overland Park, Kansas', exact: true }).click();
+  const clusterZoom = Number(await atlas.getAttribute('data-zoom'));
+  expect(clusterZoom).toBeGreaterThan(2);
+  const bounds = (await atlas.boundingBox())!;
+  const neighbor = (await page.getByRole('button', { name: 'JINYA Ramen Bar, Overland Park, Kansas' }).boundingBox())!;
+  expect(neighbor.x).toBeGreaterThan(bounds.x);
+  expect(neighbor.y).toBeGreaterThan(bounds.y);
+  expect(neighbor.x + neighbor.width).toBeLessThan(bounds.x + bounds.width);
+  expect(neighbor.y + neighbor.height).toBeLessThan(bounds.y + bounds.height);
+  await page.getByLabel('Mapped bowl').selectOption('hinodeya-union-square');
+  expect(Number(await atlas.getAttribute('data-zoom'))).toBeGreaterThan(clusterZoom);
+  const links = page.locator('.atlas-caption');
+  await expect(links.getByRole('link', {name:'Google Maps'})).toHaveAttribute('href', /query_place_id=ChIJ84iU6DOBhYARHXonh3NuCNo/);
+  await expect(links.getByRole('link', {name:'Restaurant website'})).toHaveAttribute('href', 'https://hinodeyaramen.com/union-square');
+});
+
+test('street map is opt-in and preserves the globe and standings', async ({page}) => {
+  const requests: string[] = [];
+  await page.route('https://maps.google.com/maps?**', async route => {
+    requests.push(route.request().url());
+    await route.fulfill({contentType:'text/html', body:'<main>Restaurant map</main>'});
+  });
+  await openBoard(page, '/extras/ramen/');
+  await page.getByLabel('Rank by').selectOption('Broth');
+  const row = page.locator('#score-kc-black');
+  await row.click();
+  const atlas = page.locator('.atlas');
+  await atlas.focus();
+  await page.keyboard.press('ArrowRight');
+  const longitude = await atlas.getAttribute('data-longitude');
+  const zoom = await atlas.getAttribute('data-zoom');
+  expect(requests).toEqual([]);
+  await page.getByRole('button', {name:'Street map', exact:true}).click();
+  await expect(page.frameLocator('.street-map iframe').getByRole('main')).toBeVisible();
+  expect(requests[0]).toContain('cid=11327065549101674243');
+  await page.getByRole('button', {name:'Back to globe'}).click();
+  await expect(page.locator('.street-map iframe')).toHaveCount(0);
+  await expect(atlas).toHaveAttribute('data-zoom', zoom!);
+  await expect(atlas).toHaveAttribute('data-longitude', longitude!);
+  await expect(page.getByLabel('Mapped bowl')).toHaveValue('kc-black');
+  await expect(page.getByLabel('Rank by')).toHaveValue('Broth');
+  await expect(row).toHaveAttribute('aria-expanded','true');
+});
+
+test('clicking Hinodeya frames the California coast and names the region', async ({ page }) => {
+  await openBoard(page, '/extras/ramen/');
+  await page.getByRole('button', { name: 'US view' }).click();
+  const pin = page.getByRole('button', { name: 'Hinodeya Ramen & Bar, Union Square, San Francisco, California', exact:true });
+  await pin.click({ position: { x: 20, y: 3 } });
+  await expect(page.locator('.atlas .pin-name')).toContainText('San Francisco, California');
+  for (const name of ['California', 'Pacific Ocean']) {
+    await expect(page.locator('.region-label').filter({hasText:new RegExp('^'+name+'$')})).toBeVisible();
+  }
+  await expect(page.locator('.atlas .region-label').filter({hasText:'California'})).toBeInViewport();
 });
