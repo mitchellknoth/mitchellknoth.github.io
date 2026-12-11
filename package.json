@@ -23,7 +23,20 @@
     "preview:workers": "wrangler dev --local --ip 127.0.0.1 --port 8787 --show-interactive-dev-session=false",
     "deploy:workers": "node scripts/cloudflare/require-deploy-env.mjs && npm run corpus && wrangler deploy",
     "check:worker": "wrangler types --strict-vars=false worker/worker-configuration.d.ts && tsc -p worker/tsconfig.json && tsc -p worker/test/tsconfig.json",
-    "test:worker": "vitest run --config worker/vitest.config.ts"
+    "test:worker": "vitest run --config worker/vitest.config.ts",
+    "dungeon:fixtures": "node --experimental-strip-types apps/one-life/eval/cli.ts fixtures && node --experimental-strip-types apps/one-life/results/ingest.ts",
+    "dungeon:dev": "npm run dungeon:fixtures && vite --config apps/one-life/vite.config.ts",
+    "dungeon:build": "npm run dungeon:fixtures && vite build --config apps/one-life/vite.config.ts",
+    "dungeon:test": "node --experimental-strip-types --test apps/one-life/test/*.test.ts",
+    "dungeon:worker": "wrangler dev --config apps/one-life/wrangler.jsonc --ip 0.0.0.0 --port 3001 --show-interactive-dev-session=false",
+    "dungeon:check-worker": "wrangler types --config apps/one-life/wrangler.jsonc apps/one-life/worker/worker-configuration.d.ts && tsc -p apps/one-life/worker/tsconfig.json",
+    "dungeon:test:browser": "playwright test --config apps/one-life/playwright.config.ts",
+    "dungeon:calibrate": "node --experimental-strip-types apps/one-life/eval/cli.ts calibrate",
+    "dungeon:rank-gate": "node --experimental-strip-types apps/one-life/eval/rank-gate.ts",
+    "dungeon:quality": "npm run check && npm run dungeon:test && npm run dungeon:build && npm run dungeon:check-worker && npm run dungeon:test:browser && git diff --check",
+    "dungeon:portable": "npm run dungeon:build && python3 apps/one-life/eval/portable-preview.py",
+    "dungeon:static": "npm run dungeon:build && python3 apps/one-life/eval/portable-preview.py apps/one-life/static/index.html && node --experimental-strip-types apps/one-life/results/package-static.ts",
+    "dungeon:test:leaderboard": "playwright test --config apps/one-life/leaderboard.playwright.config.ts"
   },
   "dependencies": {
     "@astrojs/check": "0.9.8",
