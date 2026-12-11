@@ -14,6 +14,7 @@ const CONTENT_TYPES: Record<string, string[]> = {
   html: ['text/html'],
   css: ['text/css'],
   js: ['text/javascript', 'application/javascript'],
+  json: ['application/json'],
   pdf: ['application/pdf'],
   jpg: ['image/jpeg'],
   mp4: ['video/mp4'],
