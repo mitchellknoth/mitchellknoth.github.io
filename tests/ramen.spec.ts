@@ -155,3 +155,31 @@ test('pin focus fits neighboring shops and isolates distant visits', async ({ pa
   await expect(links.getByRole('link', {name:'Google Maps'})).toHaveAttribute('href', /query_place_id=ChIJ84iU6DOBhYARHXonh3NuCNo/);
   await expect(links.getByRole('link', {name:'Restaurant website'})).toHaveAttribute('href', 'https://hinodeyaramen.com/union-square');
 });
+
+test('street map is opt-in and preserves the globe and standings', async ({page}) => {
+  const requests: string[] = [];
+  await page.route('https://maps.google.com/maps?**', async route => {
+    requests.push(route.request().url());
+    await route.fulfill({contentType:'text/html', body:'<main>Restaurant map</main>'});
+  });
+  await openBoard(page, '/extras/ramen/');
+  await page.getByLabel('Rank by').selectOption('Broth');
+  const row = page.locator('#score-kc-black');
+  await row.click();
+  const atlas = page.locator('.atlas');
+  await atlas.focus();
+  await page.keyboard.press('ArrowRight');
+  const longitude = await atlas.getAttribute('data-longitude');
+  const zoom = await atlas.getAttribute('data-zoom');
+  expect(requests).toEqual([]);
+  await page.getByRole('button', {name:'Street map', exact:true}).click();
+  await expect(page.frameLocator('.street-map iframe').getByRole('main')).toBeVisible();
+  expect(requests[0]).toContain('cid=11327065549101674243');
+  await page.getByRole('button', {name:'Back to globe'}).click();
+  await expect(page.locator('.street-map iframe')).toHaveCount(0);
+  await expect(atlas).toHaveAttribute('data-zoom', zoom!);
+  await expect(atlas).toHaveAttribute('data-longitude', longitude!);
+  await expect(page.getByLabel('Mapped bowl')).toHaveValue('kc-black');
+  await expect(page.getByLabel('Rank by')).toHaveValue('Broth');
+  await expect(row).toHaveAttribute('aria-expanded','true');
+});

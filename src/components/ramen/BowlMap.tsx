@@ -32,6 +32,7 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
     return [...places.values()];
   }, [mapped, selectedId]);
   const locations = useMemo(() => pins.map(pin => pin.coordinates), [pins]);
+  const [streetMode, setStreetMode] = useState(false);
   const [view, setView] = useState(departure);
   const [ready, setReady] = useState(false);
   const loaded = useCallback(() => setReady(true), []);
@@ -127,6 +128,7 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
     previousId.current = selectedId;
   }, [selectedId, selected, locations]);
   if (!selected) return null;
+  const streetMap = streetMode ? selected.streetMapUrl : undefined;
   const { width, height } = size;
   const inset = panelOpen && size.overlay ? width * 0.42 : 0;
   const frame = {
@@ -150,10 +152,11 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
     }
   }
   return (
-    <section className="bowl-map" aria-labelledby="map-title">
-      <h2 id="map-title">Bowl globe</h2>
+    <section className="bowl-map" aria-labelledby="map-title" data-street={!!streetMap}>
+      <h2 id="map-title">{streetMap ? 'Street map' : 'Bowl globe'}</h2>
       <div
         className="atlas"
+        hidden={!!streetMap}
         ref={atlas}
         role="group"
         tabIndex={0}
@@ -252,6 +255,16 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
           </Button>
         </div>
       </div>
+      {streetMap && (
+        <div className="street-map">
+          <iframe
+            title={selected.place + ' street map'}
+            src={streetMap}
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      )}
       <div className="atlas-caption">
         {mapped.length > 1 ? (
           <label>
@@ -276,15 +289,22 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
           <Button
             variant="link"
             onClick={() => {
-              focusVisit(selected.id);
+              if (!streetMap) focusVisit(selected.id);
               onOpen(selected.id);
             }}
           >
             View scorecard ↗
           </Button>
-          <Button variant="link" onClick={() => change(usa)}>
-            US view
-          </Button>
+          {selected.streetMapUrl && (
+            <Button variant="outline" aria-pressed={!!streetMap} onClick={() => {
+              introDone.current = true;
+              cancelIntro.current();
+              setStreetMode(!streetMode);
+            }}>
+              {streetMap ? 'Back to globe' : 'Street map'}
+            </Button>
+          )}
+          {!streetMap && <Button variant="link" onClick={() => change(usa)}>US view</Button>}
         </div>
       </div>
     </section>

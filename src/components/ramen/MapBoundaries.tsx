@@ -16,18 +16,6 @@ function sphericalLines(lines: Coordinates[][]): Lines {
 export function MapBoundaries({ view, frame }: { view: GlobeView; frame: GlobeFrame }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [layers, setLayers] = useState<{ countries: Lines; states: Lines }>();
-  const [roads, setRoads] = useState<Lines>();
-  const localScale = view.zoom >= 12;
-  useEffect(() => {
-    if (!localScale || roads) return;
-    const controller = new AbortController();
-    // US Census TIGERweb primary and secondary roads around the logged restaurants.
-    fetch('/maps/ramen-roads.json', { signal: controller.signal })
-      .then(response => response.json())
-      .then(data => setRoads(sphericalLines(data)))
-      .catch(() => { /* Administrative boundaries are independent of local roads. */ });
-    return () => controller.abort();
-  }, [localScale, roads]);
   useEffect(() => {
     const controller = new AbortController();
     fetch('/maps/ramen-boundaries.json', { signal: controller.signal })
@@ -68,9 +56,8 @@ export function MapBoundaries({ view, frame }: { view: GlobeView; frame: GlobeFr
       ctx!.lineWidth = weight;
       ctx!.stroke(path);
     }
-    if (localScale && roads) draw(roads, '#735e4f80', 1);
     draw(layers.states, '#544836b8', 0.9);
     draw(layers.countries, '#443b2e', 1.4);
-  }, [layers, roads, localScale, view, frame]);
-  return <canvas className="map-boundaries" ref={canvas} aria-hidden="true" data-ready={!!layers} data-roads={!!roads && localScale} />;
+  }, [layers, view, frame]);
+  return <canvas className="map-boundaries" ref={canvas} aria-hidden="true" data-ready={!!layers} />;
 }

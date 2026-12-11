@@ -138,3 +138,11 @@
   .explorer .atlas-caption { grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); }
 }
 .pin-name { position:absolute; top:calc(50% + .65rem); left:50%; transform:translateX(-50%); width:max-content; max-width:10rem; border-radius:.25rem; padding:.2rem .5rem; background:#203b39; color:#fff3db; font:600 .78rem/1.35 var(--font-sans); pointer-events:none; }
+
+.explorer .atlas[hidden] { display:none; }
+.street-map { height:var(--atlas-height); padding-top:4.75rem; background:var(--bg); }
+.street-map iframe { display:block; width:100%; height:100%; border:0; }
+.map-actions button[aria-pressed] { padding-inline:.8rem; }
+@media (min-width:50.01rem) {
+  .explorer[data-panel="open"] .street-map { padding-left:42%; }
+}
