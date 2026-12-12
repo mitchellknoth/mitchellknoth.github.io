@@ -8,7 +8,7 @@ const current = (): Theme => (document.documentElement.getAttribute("data-theme"
 
 function applyTheme(next: Theme) {
   document.documentElement.setAttribute("data-theme", next)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#fbf8f1" : "#0c0a08")
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", next === "light" ? "#f8f7f2" : "#18191a")
   try {
     localStorage.setItem("theme", next)
   } catch {
@@ -48,8 +48,8 @@ export default function ThemeToggle() {
       aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
       onClick={toggle}
     >
-      <Moon aria-hidden="true" className="hidden dark:block" />
-      <Sun aria-hidden="true" className="block dark:hidden" />
+      <Sun aria-hidden="true" className="hidden dark:block" />
+      <Moon aria-hidden="true" className="block dark:hidden" />
     </Button>
   )
 }

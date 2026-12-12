@@ -3,18 +3,18 @@ version: alpha
 name: Mitchell Knoth — Engineering Field Journal
 description: Editorial design contract for the engineering field journal.
 colors:
-  primary: "#f4eee1"
-  dark-bg: "#0c0a08"
-  dark-surface: "#14110d"
-  dark-muted: "#a39785"
-  dark-meta: "#8a7d68"
-  dark-accent: "#c8973a"
-  light-bg: "#fbf8f1"
-  light-surface: "#ffffff"
-  light-ink: "#1a1410"
-  light-muted: "#5b5244"
-  light-meta: "#766a57"
-  light-accent: "#866214"
+  primary: "#faf7ed"
+  dark-bg: "#18191a"
+  dark-surface: "#202224"
+  dark-muted: "#c4c4bc"
+  dark-meta: "#acafa9"
+  dark-accent: "#ff9460"
+  light-bg: "#f8f7f2"
+  light-surface: "#fffefa"
+  light-ink: "#1d1e1c"
+  light-muted: "#474a47"
+  light-meta: "#61645d"
+  light-accent: "#ac380e"
 typography:
   display: { fontFamily: 'Instrument Serif, Georgia, serif', fontSize: 56px, fontWeight: 400, lineHeight: 1.08, letterSpacing: -0.015em }
   section: { fontFamily: 'Instrument Serif, Georgia, serif', fontSize: 32px, fontWeight: 400, lineHeight: 1.2 }
@@ -57,15 +57,16 @@ This contract guides implementation; rendered review and regression checks verif
 
 ## Colors
 
-Use two equally finished themes. Map semantic `bg`, `surface`, `fg`, `muted`, `meta`, and `accent` to the corresponding dark/light tokens above; `primary` is dark-theme foreground, not a universal foreground. Structural rules use #706654 in dark and #91856d in light. Focus uses the accent token. These non-text roles are specified here because the alpha component schema does not expose border/outline-color roles. Respect saved theme choice, otherwise system preference. Prevent a flash of the wrong theme. Expose the current theme through an accessible control label or state.
+Use two equally finished themes. Map semantic `bg`, `surface`, `fg`, `muted`, `meta`, and `accent` to the corresponding dark/light tokens above; `primary` is dark-theme foreground, not a universal foreground. Structural rules use #777b78 in dark and #878781 in light. Focus uses the accent token. These non-text roles are specified here because the alpha component schema does not expose border/outline-color roles. Respect saved theme choice, otherwise system preference. Prevent a flash of the wrong theme. Expose the current theme through an accessible control label or state.
 
-Amber identifies links, intentional emphasis, and focus—not every label or border. Text links retain an underline or another persistent non-color affordance. Hover changes underline thickness or uses a tested foreground token; never dim small link text using opacity. Ordinary panels may use quieter decorative borders, but essential boundaries and focus indicators must meet 3:1 against their adjacent backgrounds. Body, metadata, captions, and all link states must meet 4.5:1; large display text at least 3:1. Test composited colors, not just raw token pairs.
+Use the theme accent for links and keyboard focus. Reserve vivid orange (#ff5a24) for the monogram, the full stop, pixel icons and underline details. Text links retain an underline or another persistent non-color affordance. Hover changes underline thickness or uses a tested foreground token; never dim small link text using opacity. Ordinary panels may use quieter decorative borders, but essential boundaries and focus indicators must meet 3:1 against their adjacent backgrounds. Body, metadata, captions, and all link states must meet 4.5:1; large display text at least 3:1. Test composited colors, not just raw token pairs.
 
 ## Typography
 
-Keep Instrument Serif for display/editorial titles, Inter for reading/interface text, and JetBrains Mono only for short metadata, dates, status, and code. Use explicit fallbacks and only loaded weights. Never use uppercase mono as a semantic section heading.
+Set editorial titles in Instrument Serif, the home introduction and body in Inter, and short metadata, dates, status, code and the computer screen in JetBrains Mono. Use explicit fallbacks and only loaded weights. Never use uppercase mono as a semantic section heading.
 
-- H1: `clamp(2.5rem, 4vw, 3.5rem)`, line-height 1.08; one H1 per page. Long essay titles may reach 3.45rem but must wrap naturally at 320px without clipping or forced desktop line breaks.
+- The home name uses Inter 600 at `clamp(5.5rem, 10.25vw, 9.3rem)` with a .93 line height. Below 42rem of available space it scales at 15.45vw and can wrap between the two names. Home chapter headings use Inter 600 at `clamp(1.65rem, 3.1vw, 2.85rem)`. The Team Brain feature uses a larger serif headline, `clamp(2rem, 3.65vw, 3.3rem)`.
+- Editorial H1 uses `clamp(2.5rem, 4vw, 3.5rem)`, line-height 1.08; one H1 per page. Long essay titles may reach 3.45rem but must wrap naturally at 320px without clipping or forced desktop line breaks.
 - H2: `clamp(1.6rem, 2.2vw, 2rem)`, serif, line-height 1.2. H3: 1.375rem Inter semibold, line-height 1.35. All genuine H2/H3 labels remain at least 20px, including inside figures, navigation, and asides.
 - Body: 17px / 1.7; supporting text 14px / 1.6; metadata 12px / 1.5. Do not reduce prose below 16px to make a layout fit.
 - Reading measure: 68ch target, 72ch maximum; lead copy 55–60ch. Card summaries 35–55ch. Typography scales independently of the shell.
@@ -74,7 +75,7 @@ Keep Instrument Serif for display/editorial titles, Inter for reading/interface 
 
 ### Geometry and spacing
 
-Keep the fluid editorial shell: `width:100%`, border-box, `max-width:90rem`, centered, with `clamp(1rem,4vw,4rem)` inline gutters. It grows through 1440px and stops at 1440px on ultrawide screens. Outer ultrawide margins are intentional; empty space *inside* a full-width bordered panel is not.
+Keep the fluid editorial shell: `width:100%`, border-box, `max-width:90rem`, centered, with `clamp(1.125rem,5.9vw,5.5rem)` inline gutters. It grows through 1440px and stops at 1440px on ultrawide screens. Outer ultrawide margins are intentional; empty space *inside* a full-width bordered panel is not.
 
 Use the spacing scale, with 32px and 96px available for deliberate intermediate/hero relationships. Paragraph separation 20–24px; heading-to-copy 12–16px; component padding 16px phone / 24–32px wide; section gaps 40–48px phone / 64px wide. Avoid doubling section padding and child margins at the same boundary.
 
@@ -84,12 +85,12 @@ Give each component an explicit width class: `reading` (68–72ch), `diagram` (m
 
 - Under 768px: one column; consistent left edge for navigation, lists, dates, figures, and workflow steps. Below 360px, retain the two-row header with brand and theme control above navigation. No compressed tabbed columns.
 - 768–1023px: two columns only where labels and prose remain legible; allow long headlines and tags to wrap. No fixed card heights that clip content.
-- 1024–1439px: deliberate 12-column composition; the hero beside the agent island is 5/7 (intro / agent), so the agent gets the wider column; fact grids 2–3 columns, diagram comparisons 2–3. Reading copy does not inherit the shell width.
+- 1024–1439px: deliberate 12-column composition; the Team Brain feature shares a 5/7 split with the agent when available, fact grids 2–3 columns, diagram comparisons 2–3. Reading copy does not inherit the shell width.
 - 1440px and above: shell remains capped; figures max 992px; long prose max 72ch. Use additional *internal* width for relationships, not blank card acreage. No full-screen stretching at 3440px.
 
 ### Page recipes
 
-- Home: one positioning claim, a concise lead, two clear routes to Work/Experience, then three linked proof cards and featured writing. At 320×844 the primary route must remain visible; trim duplication before shrinking type. At desktop, pair the readable lead with a restrained original operating-model plate or compact evidence index if it adds meaning. No decorative dashboard or generic AI hero art.
+- On Home, pair a short introduction with the interactive desktop. Keep the Work and Résumé links in the opening phone screen. The desk provides optional routes into the same site. Follow it with three project disks, the Team Brain feature, recent essays and the personal film. Each disk keeps its color and label from the index through the case study.
 - About: short human introduction, a compact 2–3-column fact grid, then current practice and chronological chapters. Keep six facts out of six full-width ruled rows. Group skills into three understandable capabilities with supporting detail; do not make credentials a wall of equally prominent boxes.
 - Work: short lede, clear recent/foundations groupings, one featured case and a restrained case index. Target first case title at or above 700px from document top at 320×844. Each item shows project, contribution, outcome/status, and a link; technologies are secondary. No invented metric for a capability or completion state.
 - Case studies: title, readable one-sentence summary, compact context/contribution/result/evidence-boundary facts, then problem → decision → implementation/checks → result. Put one public-safe diagram adjacent to a real architectural tradeoff when useful. Do not require an illustration for a short case that needs none. The facts are the `facts` front-matter of the case (restating the write-up, `data-corpus-ignore`d so the agent corpus gains no duplicate), a `Card` with a two-column `dl` from 640px; a case that states no evidence limit shows three. End every case with a previous/next pair of stretched-link `Card`s in the Work page order (no wrap-around: the first case has only a next, the last only a previous).
@@ -103,7 +104,7 @@ Most content is flat on the page. Use one subtle surface level for a featured es
 
 ## Shapes
 
-Use 3px tag corners, 6px panel/image corners, 8px controls. Reserve pills for a short status—not paragraphs or every section label. Rectilinear diagrams fit the engineering vocabulary; no arbitrary blob decoration.
+Use 3px corners for tags, 6px for editorial panels and 8px for controls. The project shelf and film use softer corners. Round the primary action and contact link into pills. Rectilinear diagrams fit the engineering vocabulary; no arbitrary blob decoration.
 
 ## Components
 
@@ -128,7 +129,7 @@ The site's controls and surfaces are shadcn/ui components (style `base-rhea`, Ba
 | Comparison tables | `Table` | Real `<table>` semantics, cells wrap at 320px, stacks to cards on phones |
 | Section rules | `Separator` | Reserve for chapter boundaries |
 
-Components in `src/components/ui/` stay exactly as the shadcn CLI wrote them so upgrades stay clean. Restyle by token in `src/styles/agent-theme.css`, which maps shadcn's semantic tokens (`--background`, `--card`, `--primary`, `--ring`, `--input`, `--radius`) onto the site tokens and corrects defaults that conflict with this file by `data-slot`. Only components with behaviour hydrate (the theme switch, the agent island); presentational ones render to static HTML. Hydrating costs React and Base UI on every page, so each page has a gzipped JavaScript budget enforced in `tests/build/js-budget.test.mjs` (100 KB; 125 KB on Home, which also carries the agent). Raise a budget only for a stated reason.
+Components in `src/components/ui/` stay exactly as the shadcn CLI wrote them so upgrades stay clean. Restyle by token in `src/styles/agent-theme.css`, which maps shadcn's semantic tokens (`--background`, `--card`, `--primary`, `--ring`, `--input`, `--radius`) onto the site tokens and corrects defaults that conflict with this file by `data-slot`. Only components with behaviour hydrate. The theme switch, agent and ramen standings use React. A custom element connects the desktop to server-rendered buttons and links. The gzipped JavaScript limits in `tests/build/js-budget.test.mjs` are 100 KB by default, 125 KB for Home and 235 KB for Ramen. Raise a budget only for a stated reason.
 
 Stays custom, because shadcn has no equivalent: the diagram components, the essay figure artwork, the table of contents, and prose typography (`.content`). Restyle their borders and surfaces with the same tokens.
 
@@ -140,7 +141,9 @@ A figure that carries words is built as live HTML on the plate (see `LabFigure`)
 
 ### Motion and accessibility
 
-The Home portrait is static. Motion is optional feedback, not ambiance. Limit nonessential transitions to 120–180ms; no infinite pulse, parallax, scroll hijacking, or animation-driven navigation. Under `prefers-reduced-motion:reduce`, remove nonessential animations/transitions and use instant anchor scrolling. Theme/navigation must remain functional with motion disabled.
+Keep short feedback between 120 and 180ms. Page changes take 250ms, the disk travels into its case in 360ms and the desktop opens in 500ms. The desktop renders on demand and pauses when off screen. The film plays only in view and keeps native controls. Preserve native scrolling.
+
+With reduced motion, show the finished note, skip idle movement and camera travel, scroll instantly and leave film playback to the reader. With WebGL unavailable, keep the desk poster, HTML shortcuts and memory game. With scripting disabled, keep all ordinary navigation and work links available.
 
 Target WCAG 2.2 AA. Verify keyboard navigation, visible focus, semantic order, explicit control names/states, zoom/reflow at 200%, text spacing overrides, contrast in default/hover/focus/active states, meaningful alternatives for visuals, and no color-only status. Do not claim compliance from token lint or a handful of DOM assertions.
 

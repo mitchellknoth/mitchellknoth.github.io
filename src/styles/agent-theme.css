@@ -115,6 +115,7 @@
 }
 [data-slot="card-header"] {
   border-radius: 0;
+  grid-template-columns: minmax(0, 1fr);
 }
 /* A card that is one link (stretched title link, src/lib/site-ui.ts): hover steps the border up for pointers
    that can hover, and keyboard focus outlines the whole card. */
@@ -138,6 +139,9 @@
 }
 [data-slot="badge"] {
   border-radius: 3px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 /* The CLI's bare `border` resolves to currentColor, which draws white (dark) or black (light) hairlines.
    An alert is a real boundary, so it takes the 3:1 editorial border; table rules are quiet structure, with a
@@ -173,4 +177,241 @@
 }
 [data-slot="button"].border-border:focus-visible {
   border-color: var(--border);
+}
+
+/* The masthead uses the same ghost and outline buttons on every route. */
+.site-header [data-site="brand"] { justify-self: start; }
+.site-header [data-site="brand"] svg { width: 4.1rem; height: auto; }
+.site-header [data-site="nav"] {
+  color: var(--fg-muted);
+  font-size: .97rem;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  border-radius: .45rem;
+  gap: .45rem;
+}
+.site-header [data-pixel] { color: var(--orange); }
+.site-header [data-site="nav"][aria-current] {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: .35em;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+}
+.site-header span[data-site="nav"] { pointer-events: none; }
+.site-header [data-site="contact"], .site-header #theme-toggle {
+  min-height: 44px;
+  border-radius: 999px;
+  color: var(--fg);
+  background: transparent;
+}
+.site-header [data-site="contact"] {
+  border: 1px solid var(--fg);
+  gap: .85rem;
+  padding-inline: 1.15rem;
+  letter-spacing: -.02em;
+}
+.site-header #theme-toggle { border: 0; }
+.site-header #theme-toggle svg { width: 1.25rem; height: 1.25rem; }
+@media (hover: hover) and (pointer: fine) {
+  .site-header [data-site="nav"]:hover, .site-header #theme-toggle:hover { color: var(--fg); background: var(--muted); }
+  .site-header [data-site="contact"]:hover { color: var(--bg); background: var(--fg); }
+}
+@container page (max-width: 46rem) {
+  .site-header [data-site="nav"] { font-size: .9rem; padding-inline: .6rem; }
+  .site-header [data-site="brand"] svg { width: 3.4rem; }
+  .site-header [data-site="contact"] { gap: .4rem; padding-inline: .9rem; font-size: .875rem; }
+}
+@container page (max-width: 40rem) {
+  .site-header [data-site="nav"] { padding-inline: 0; }
+}
+@container page (max-width: 21rem) {
+  .site-header [data-site="contact"] { padding-inline: .65rem; font-size: .8125rem; }
+}
+@container page (width < 17rem) {
+  .site-header [data-site="contact"] { width: 100%; white-space: normal; }
+  .site-header [data-site="nav"] { min-width: 0; gap: .2rem; font-size: .8rem; }
+  .hero-actions [data-site], .chapter [data-site="link"] { max-width: 100%; white-space: normal; height: auto; }
+}
+
+/* The desk is one large button until the display takes over. */
+knoth-desk [data-slot="button"][data-start] {
+  position: absolute;
+  inset: 3% 0 3% 6%;
+  width: 94%;
+  height: 94%;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  touch-action: pan-y pinch-zoom;
+  translate: none;
+}
+knoth-desk [data-start][inert] { opacity: 0; pointer-events: none; }
+knoth-desk [data-start] .desk-note {
+  color: var(--fg);
+  position: absolute;
+  right: 0;
+  top: 1%;
+  width: 19%;
+  height: auto;
+  transition: transform 200ms var(--ease-out), opacity 120ms ease;
+}
+@container (max-width: 29rem) {
+  knoth-desk [data-start] .desk-note { width: 23%; top: -4%; right: -1.5%; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  knoth-desk [data-start]:hover .desk-note { transform: rotate(-6deg) translateX(-6%); }
+  knoth-desk[data-scene="live"] [data-start]:active { cursor: grabbing; }
+}
+#desktop [data-slot="button"] {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  border-radius: .25em;
+  background: none;
+  cursor: pointer;
+}
+#desktop [data-slot="button"]:focus-visible {
+  outline: 2px solid var(--phosphor);
+  outline-offset: 1px;
+}
+#desktop .desktop-apps [data-slot="button"] {
+  flex-direction: column;
+  gap: 1.2cqw;
+  padding: 1cqw .25cqw;
+  height: auto;
+}
+#desktop [data-slot="button"] svg { width: 8.5cqw; height: auto; }
+#desktop [data-pixel="Work"] { color: #ffca63; }
+#desktop [data-pixel="Writing"] { color: #fffbec; }
+#desktop [data-pixel="About"] { color: #91e1b7; }
+#desktop [data-pixel="Ramen"] { color: #ff9661; }
+#desktop [data-pixel="Film"], #desktop [data-pixel="Contact"] { color: #86cdff; }
+#desktop [data-pixel="Arcade"] { color: #e8b1fb; }
+#desktop [data-slot="button"][data-tile] {
+  height: auto;
+  background: #163736;
+  border: .35cqw solid #55897b;
+}
+#desktop [data-tile]:not([data-up]) svg, #desktop [data-up] span { display: none; }
+#desktop [data-slot="button"][data-retry] { text-decoration: underline; text-underline-offset: .23em; }
+@media (hover: hover) and (pointer: fine) {
+  #desktop [data-slot="button"]:hover { background: #2a4d46; }
+}
+
+.hero-actions [data-site] {
+  border-radius: 999px;
+  min-height: 3.4rem;
+  font-weight: 500;
+  font-size: .98rem;
+  letter-spacing: -.022em;
+}
+.hero-actions [data-site] svg { width: 1.16rem; height: 1.16rem; transition: transform 180ms var(--ease-out); }
+.hero-actions [data-site="explore"] {
+  background: var(--fg);
+  color: var(--bg);
+  padding-inline: 1.55rem;
+  gap: 1.1rem;
+}
+.hero-actions [data-site="resume"] {
+  padding-inline: .125rem;
+  background: none;
+  color: var(--fg);
+  gap: .35rem;
+}
+.chapter [data-site="link"] {
+  color: var(--fg);
+  font-size: .97rem;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  gap: .5em;
+  text-decoration: none;
+}
+.chapter [data-site="link"] svg { width: 1.15em; height: 1.15em; }
+[data-slot="card"].project {
+  padding: 0;
+  border: 0;
+  border-radius: .8rem;
+  background: none;
+  font-size: 1rem;
+  gap: 0;
+}
+/* Keep the summaries aligned when a longer project title wraps on a tablet. */
+@supports (grid-template-rows: subgrid) {
+  @container page (min-width: 42rem) {
+    [data-slot="card"].project {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+    }
+  }
+}
+/* The same disk marks a project on the shelf, in the index and at the head of the article. */
+[data-slot="card"].work-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem 0;
+}
+.work-card .work-card__head { grid-column: 1; }
+.work-card .work-card__body, .work-card .work-card__foot { grid-column: 1 / -1; }
+[data-slot="card"].work-card .disk.compact {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  margin-right: var(--card-spacing);
+  width: clamp(4.5rem, 6.5vw, 6.25rem);
+}
+@container page (min-width: 56rem) {
+  [data-slot="card"].work-card--split:has(.disk) {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    padding: .75rem;
+    gap: 1.15rem;
+  }
+  .work-card--split:has(.disk) .work-card__body, .work-card--split:has(.disk) .work-card__foot { grid-column: 1; }
+  .work-card--split:has(.disk) .work-card__head { padding-top: 1.25rem; }
+  .work-card--split:has(.disk) .work-card__foot { padding-bottom: 1.25rem; }
+  [data-slot="card"].work-card--split .disk.compact {
+    grid-row: 1 / 4;
+    width: 100%;
+    aspect-ratio: auto;
+    align-self: stretch;
+    background: color-mix(in srgb, var(--shade) 16%, var(--bg));
+    margin: 0;
+  }
+  [data-slot="card"].work-card--split .disk.compact img { width: min(75%, 14rem); }
+}
+@container page (width < 56rem) {
+  [data-slot="card"].work-card .disk.compact {
+    position: absolute;
+    inset: var(--card-spacing) var(--card-spacing) auto auto;
+    grid-area: auto;
+    margin: 0;
+    width: 52px;
+  }
+  .work-card:has(.disk) .work-card__head > div {
+    min-height: 52px;
+    padding-right: 58px;
+  }
+}
+@media (hover:hover) and (pointer:fine) {
+  .chapter [data-site="link"]:hover, .hero-actions [data-site="resume"]:hover {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .hero-actions [data-site="explore"]:hover svg { transform: translateY(3px); }
+  .hero-actions [data-site="resume"]:hover svg { transform: translate(2px,-2px); }
+}
+@container page (width < 56rem) {
+  .hero-actions [data-site] { font-size: .92rem; min-height: 3rem; }
+  .hero-actions [data-site="explore"] { padding-inline: 1.2rem; gap: .75rem; }
+}
+@container page (max-width: 21rem) {
+  .hero-actions [data-site] { font-size: .8625rem; }
+  .hero-actions [data-site="explore"] { padding-inline: 1rem; gap: .5rem; }
+  .chapter-heading [data-site="link"] { font-size: .84rem; gap: .25rem; }
 }

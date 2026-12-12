@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SectionLabel from '../../components/SectionLabel.astro';
 import WorkCard from '../../components/WorkCard.astro';
+import Pixel from '../../components/studio/Pixel.astro';
 import { getProjects } from '../../lib/content';
 
 const projects = await getProjects();
@@ -23,7 +24,7 @@ const foundationsLede =
   description="Recent delivery across the AI-era SDLC and developer experience, built on earlier cloud and platform engineering at John Deere."
 >
   <section class="mb-2">
-    <h1 class="type-h1 mb-4" style="color: var(--fg);">Work</h1>
+    <h1 class="type-h1 collection-title mb-4"><Pixel name="Work" />Work</h1>
     <p
       class="max-w-[60ch] text-[15.5px] leading-[1.7] text-pretty"
       style="color: var(--fg-muted);"
@@ -37,7 +38,7 @@ const foundationsLede =
   <p class="mb-6 max-w-[60ch] text-[15px] leading-[1.65] text-pretty" style="color: var(--fg-muted);">
     {recentLede}
   </p>
-  <div class="grid items-start gap-4 md:grid-cols-2">
+  <div class="work-list grid items-start gap-4 md:grid-cols-2">
     {
       recent.map((p, i) => (
         <div class={i === 0 || oddLast(recent, i) ? 'md:col-span-2' : ''}>
@@ -51,7 +52,7 @@ const foundationsLede =
   <p class="mb-6 max-w-[60ch] text-[15px] leading-[1.65] text-pretty" style="color: var(--fg-muted);">
     {foundationsLede}
   </p>
-  <div class="grid items-start gap-4 md:grid-cols-2">
+  <div class="work-list grid items-start gap-4 md:grid-cols-2">
     {
       foundations.map((project, i) => (
         <div class={oddLast(foundations, i, 0) ? 'md:col-span-2' : ''}>

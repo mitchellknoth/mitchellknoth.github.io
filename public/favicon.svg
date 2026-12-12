@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="6" fill="#0c0a08"/>
-  <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle"
-        font-family="ui-serif, Georgia, serif" font-size="22" font-style="italic" fill="#c8973a">m</text>
+  <rect width="32" height="32" rx="7" fill="#e5ddcd"/>
+  <rect width="28" height="24" x="2" y="2" rx="5" fill="#102124"/>
+  <path fill="#92ffd1" d="M9 8h4v6H9zm10 0h4v6h-4zM10 17h3v2h6v-2h3v2h-2v2h-8v-2h-2z"/>
+  <path fill="#ff8751" d="M5 15h4v2H5zm18 0h4v2h-4z"/>
+  <path fill="#ff5a24" d="M6 28h5v2H6z"/>
+  <path fill="#383b37" d="M17 28h9v2h-9z"/>
 </svg>

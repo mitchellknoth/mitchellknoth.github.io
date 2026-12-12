@@ -57,3 +57,27 @@ test('reduced motion leaves the film ready for manual playback', async ({ page }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(film).toHaveJSProperty('paused', true);
 });
+
+test('the film waits for its chapter, pauses away from it and respects a reader pause', async ({ page }) => {
+  const downloads: string[] = [];
+  page.on('request', request => {
+    if (request.url().endsWith('.mp4')) downloads.push(request.url());
+  });
+  await page.goto('/');
+  await page.waitForFunction(() => !document.querySelector('[data-agent-island][data-state="loading"]'));
+  const film = page.locator('video');
+  await expect(film).not.toBeInViewport();
+  expect(downloads).toEqual([]);
+  await film.scrollIntoViewIfNeeded();
+  await expect.poll(() => film.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(.1);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(film).toHaveJSProperty('paused', true);
+  await film.scrollIntoViewIfNeeded();
+  await expect(film).toHaveJSProperty('paused', false);
+  await film.evaluate((video: HTMLVideoElement) => video.pause());
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(film).toHaveJSProperty('autoplay', false);
+  await film.scrollIntoViewIfNeeded();
+  await expect(film).toBeInViewport();
+  await expect(film).toHaveJSProperty('paused', true);
+});

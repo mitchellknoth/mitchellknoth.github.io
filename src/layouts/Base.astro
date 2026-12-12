@@ -3,6 +3,9 @@ import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import { site, nav } from '../config';
 import ThemeToggle from '../components/site/ThemeToggle';
+import Pixel from '../components/studio/Pixel.astro';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { buttonVariants } from '../components/ui/button';
 import { brandClass, footerLinkProps, navProps } from '../lib/site-ui';
 import '../styles/global.css';
 
@@ -18,6 +21,7 @@ const pageDesc = description ?? site.description;
 const currentPath = Astro.url.pathname;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
 const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
+const socialImageAlt = 'Mitch Knoth, Cloud Software Engineer, beside a smiling retro computer.';
 ---
 
 <!doctype html>
@@ -27,7 +31,7 @@ const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={pageDesc} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0c0a08" />
+    <meta name="theme-color" content="#18191a" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -39,6 +43,7 @@ const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
     <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -48,6 +53,7 @@ const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDesc} />
     <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
 
     {/* No `preload`: Astro's local font provider can't filter preloads by subset, so preloading would also
         fetch every latin-ext file (~130 KB) that these pages never use. The size-adjusted fallbacks
@@ -62,7 +68,7 @@ const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
         var theme = document.documentElement.dataset.theme || 'dark';
         event.newDocument.documentElement.dataset.theme = theme;
         var meta = event.newDocument.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#fbf8f1' : '#0c0a08');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f8f7f2' : '#18191a');
       });
     </script>
     <script is:inline>
@@ -73,39 +79,53 @@ const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
           const theme = stored || (prefersLight ? 'light' : 'dark');
           document.documentElement.setAttribute('data-theme', theme);
           const m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', theme === 'light' ? '#fbf8f1' : '#0c0a08');
+          if (m) m.setAttribute('content', theme === 'light' ? '#f8f7f2' : '#18191a');
         } catch (_) {}
       })();
     </script>
 
     <title>{pageTitle}</title>
+    <noscript><style is:inline>#theme-toggle { display: none; }</style></noscript>
     <ClientRouter />
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <div class="site-shell mx-auto flex min-h-dvh flex-col">
+    <div class="site-shell mx-auto flex min-h-dvh flex-col" data-home={currentPath === '/' || undefined}>
       <header
-        class="site-header flex flex-wrap items-center justify-between border-b py-4 sm:py-5"
-        style="border-color: var(--border);"
+        id="top"
+        class="site-header"
+        transition:name="masthead"
+        transition:animate="none"
       >
         <a href="/" data-slot="button" data-site="brand" class={`${brandClass} shrink-0`} aria-label="Home">
-          {site.name}
+          <svg class="size-auto" viewBox="0 0 73 34" width="68" height="32" fill="currentColor" aria-hidden="true">
+            <path d="M0 32V2H9L16 14L23 2H32V32H23V17L16 28L9 17V32ZM37 32V2H46V14L56 2H67L54 16L66 32H55L46 20V32Z"/>
+            <path fill="var(--orange)" d="M66 25H73V32H66Z"/>
+          </svg>
+          <span class="sr-only">{site.name}</span>
         </a>
-        <div class="site-header__actions flex max-w-full items-center gap-3 sm:gap-4">
-          <nav aria-label="Primary" class="flex min-w-0 flex-wrap items-center sm:gap-1">
-            {
-              nav.filter((item) => item.href !== currentPath).map((item) => (
-                <a href={item.href} {...navProps} aria-current={currentPath.startsWith(item.href) ? 'location' : undefined}>
-                  {item.label}
-                </a>
-              ))
-            }
-          </nav>
+        <nav aria-label="Primary">
+          {nav.map(({ href, label }) => {
+            const current = href === currentPath;
+            const Item = current ? 'span' : 'a';
+            return (
+              <Item {...navProps} href={current ? undefined : href} data-preview={label}
+                aria-current={current ? 'page' : currentPath.startsWith(href) ? 'location' : undefined}>
+                {label}
+                {label === 'Ramen' && <Pixel name="Ramen" />}
+              </Item>
+            );
+          })}
+        </nav>
+        <div class="site-header__actions">
           <ThemeToggle client:load />
+          <a href={`mailto:${site.email}`} data-slot="button" data-site="contact" data-preview="Contact" class={buttonVariants({ variant: 'outline' })}>
+            Get in touch <ArrowUpRight aria-hidden="true" />
+          </a>
         </div>
       </header>
 
-      <main id="main-content" class="flex-1 py-10 sm:py-14">
+      <main id="main-content" class:list={['flex-1', currentPath !== '/' && 'py-10 sm:py-14']}>
         <slot />
       </main>
 
@@ -121,6 +141,7 @@ const socialImageUrl = new URL('/social-card.png', Astro.site).toString();
           <a href={site.x} target="_blank" rel="noreferrer" {...footerLinkProps}>X</a>
           <a href={`mailto:${site.email}`} {...footerLinkProps}>email</a>
           <a href="/rss.xml" {...footerLinkProps}>rss</a>
+          <a href="#top" {...footerLinkProps}>Back to top <ArrowUp aria-hidden="true" /></a>
         </span>
       </footer>
     </div>

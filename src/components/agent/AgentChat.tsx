@@ -393,7 +393,7 @@ export default function AgentChat({ enabled = true, turnstileSiteKey = '' }: { e
     viewButtonRef.current?.focus({ preventScroll: true });
   }
 
-  // The hero is two columns for the island; when the island removes itself the intro goes back to one.
+  // Let the Team Brain feature use the whole row when the host has no agent.
   React.useEffect(() => {
     if (view.kind === 'absent') document.querySelector('.home-hero')?.setAttribute('data-island', 'absent');
   }, [view.kind]);

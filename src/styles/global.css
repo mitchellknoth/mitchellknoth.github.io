@@ -76,25 +76,24 @@
   /* Raw palette. `--color-rule` and `--color-amber` keep these names clear of shadcn/ui's
      `--color-border` and `--color-accent`, which src/styles/agent-theme.css maps onto `--border`
      and `--accent`; sharing a name would make the two definitions reference each other. */
-  /* Warm dark palette */
-  --color-bg: #0c0a08;
-  --color-bg-elevated: #14110d;
-  --color-rule: #1c1814;
-  --color-border-strong: #2a2520;
-  --color-fg: #f4eee1;
-  --color-fg-muted: #a39785;
-  --color-fg-dim: #8a7d68;
-  --color-amber: #c8973a;
-  --color-amber-dim: #a07a26;
+  --color-bg: #18191a;
+  --color-bg-elevated: #202224;
+  --color-rule: #3e4043;
+  --color-border-strong: #4b4d50;
+  --color-fg: #faf7ed;
+  --color-fg-muted: #c4c4bc;
+  --color-fg-dim: #acafa9;
+  --color-amber: #ff9460;
+  --color-amber-dim: #e57d4d;
 
   /* Light-mode mirror */
-  --color-bg-light: #fbf8f1;
-  --color-bg-elevated-light: #ffffff;
-  --color-rule-light: #e8e1cf;
-  --color-border-strong-light: #d2c8ad;
-  --color-fg-light: #1a1410;
-  --color-fg-muted-light: #5b5244;
-  --color-fg-dim-light: #766a57;
+  --color-bg-light: #f8f7f2;
+  --color-bg-elevated-light: #fffefa;
+  --color-rule-light: #d6d5cc;
+  --color-border-strong-light: #c4c3ba;
+  --color-fg-light: #1d1e1c;
+  --color-fg-muted-light: #474a47;
+  --color-fg-dim-light: #61645d;
 }
 
 /* =============================================================
@@ -102,8 +101,10 @@
    ------------------------------------------------------------- */
 :root {
   color-scheme: dark;
-  --site-gutter: clamp(1rem, 4vw, 4rem);
+  --site-gutter: clamp(1.125rem, 5.9vw, 5.5rem);
   --site-max-width: 90rem;
+  --orange: #ff5a24;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --bg: var(--color-bg);
   --bg-elevated: var(--color-bg-elevated);
   --border: var(--color-rule);
@@ -113,7 +114,7 @@
   --fg-dim: var(--color-fg-dim);
   --accent: var(--color-amber);
   --accent-dim: var(--color-amber-dim);
-  --editorial-border: #706654;
+  --editorial-border: #777b78;
 
   /* The heading scale from DESIGN.md's Typography section. Headings take these through the `type-h*` classes
      below, or, inside a component's scoped style, through the variables. Nothing else should set a heading size. */
@@ -134,9 +135,9 @@
   --fg: var(--color-fg-light);
   --fg-muted: var(--color-fg-muted-light);
   --fg-dim: var(--color-fg-dim-light);
-  --accent: #866214; /* darkened from #a07a26 to clear WCAG AA (4.5:1) for text/links on light bg */
+  --accent: #ac380e;
   --accent-dim: var(--color-amber);
-  --editorial-border: #91856d;
+  --editorial-border: #878781;
 }
 
 html {
@@ -156,33 +157,58 @@ body {
 }
 
 .site-shell {
+  container: page / inline-size;
   max-width: var(--site-max-width);
   padding-inline: var(--site-gutter);
   width: 100%;
 }
 
-@media (max-width: 479px) {
-  .site-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 0.55rem;
-  }
+.site-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-block: clamp(1.25rem, 2.5vw, 2.5rem);
+  column-gap: 1rem;
+  border-bottom: 1px solid var(--border);
+}
 
-  .site-header__actions {
-    display: contents;
+[data-home] .site-header { border-bottom: none; }
+.site-header__actions,
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(.25rem, 1.35vw, 1.25rem);
+}
+.site-header nav { flex-wrap: wrap; }
+.site-header__actions {
+  justify-self: end;
+  gap: clamp(.5rem, 1vw, 1rem);
+}
+@container page (max-width: 52rem) {
+  .site-header { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .site-header nav { justify-content: center; gap: 0; }
+}
+@container page (max-width: 40rem) {
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .6rem .5rem;
+    padding-block: 1rem .625rem;
   }
 
   .site-header nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    order: 1;
     justify-content: space-between;
     width: 100%;
   }
 
-  .site-header #theme-toggle {
-    grid-column: 2;
-    grid-row: 1;
-  }
+  .site-header__actions { gap: .375rem; flex-wrap: wrap; justify-content: flex-end; }
+}
+@container page (width < 17rem) {
+  .site-header__actions { display: contents; }
+  .site-header nav { display: grid; grid-template-columns: 1fr 1fr; }
+  main { overflow-wrap: anywhere; }
 }
 
 .skip-link {
@@ -267,6 +293,16 @@ button:focus-visible,
 .content {
   font-size: 1.0625rem;
   max-width: 72ch;
+}
+.collection-title {
+  display: flex;
+  align-items: center;
+  gap: .35em;
+}
+.collection-title svg { width: .82em; height: auto; flex-shrink: 0; color: var(--orange); }
+@container page (width < 42rem) {
+  .work-list { grid-template-columns: minmax(0, 1fr); }
+  .work-list > div { grid-column: 1; }
 }
 /* Heading and paragraph defaults for prose live in the components layer, with `:where()` keeping the content
    scope out of the specificity. Unlayered CSS beats every Tailwind utility whatever its specificity, so these
@@ -498,6 +534,16 @@ button:focus-visible,
   margin: 0;
 }
 
+.content header > .disk.compact {
+  float: right;
+  margin: 0 0 1.25rem 1.5rem;
+}
+@container page (width < 34rem) {
+  .content header > .disk.compact { width: 3.75rem; margin: -.9rem 0 .5rem .5rem; }
+  .content header > .disk + .mono-meta { min-height: 2.5rem; }
+  .content header > .disk ~ h1 { clear: both; }
+}
+
 /* The kicker is a tag, not a status pill (DESIGN.md: 3px tags). It may be long, so it wraps inside the column
    with balanced lines instead of overflowing or stretching a capsule. */
 .content .article-eyebrow {
@@ -598,4 +644,25 @@ button:focus-visible,
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Animate deliberate jumps only. A keyboard focus change must settle before the next action. */
+  html:not([data-astro-transition]):has(:is(#work, #film, #top):target):not(:has(:focus-visible)) {
+    scroll-behavior: smooth;
+  }
+  ::view-transition-group(*.disk) {
+    animation-duration: 360ms;
+    animation-timing-function: var(--ease-out);
+  }
+  ::view-transition-old(*.disk):only-child { animation-duration: 110ms; }
+  ::view-transition-new(*.disk):only-child { animation-duration: 180ms; }
+  html[data-astro-transition="forward"]::view-transition-new(root) {
+    animation: page-in 250ms var(--ease-out) both;
+  }
+  html[data-astro-transition="back"]::view-transition-new(root) {
+    animation: page-out 250ms var(--ease-out) both;
+  }
+  @keyframes page-in { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes page-out { from { opacity: 0; transform: translateY(-12px); } }
 }

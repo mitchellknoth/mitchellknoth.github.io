@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
+import Pixel from '../../components/studio/Pixel.astro';
 import SectionLabel from '../../components/SectionLabel.astro';
 import FeaturedPost from '../../components/writing/FeaturedPost.astro';
 import { getPublishedPosts, splitFeaturedPost } from '../../lib/content';
@@ -23,7 +24,7 @@ const lastCard = (index: number) => {
 
 <Base title="Writing" description="Notes on AI-native development, cloud networking, and enterprise platform engineering.">
   <section class="mb-12">
-    <h1 class="type-h1 mb-4" style="color: var(--fg);">Writing</h1>
+    <h1 class="type-h1 collection-title mb-4"><Pixel name="Writing" />Writing</h1>
     <p class="max-w-[60ch] text-[15.5px] leading-[1.7]" style="color: var(--fg-muted);">
       Published notes on AI-native development, cloud networking, and enterprise platform engineering.
     </p>

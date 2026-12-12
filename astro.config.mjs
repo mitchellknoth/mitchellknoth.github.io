@@ -98,8 +98,11 @@ export default defineConfig({
       'monospace',
     ]),
   ],
-  // React renders one island: the homepage agent chat (src/components/agent). No other page ships it.
-  integrations: [mdx(), sitemap(), agentCorpus(), react({ include: ['**/components/agent/**', '**/components/ui/**', '**/components/dev/**', '**/components/site/**'] })],
+  // Tag every React entry, including the standings that Astro prefetches from the desktop.
+  // Otherwise MDX probes that component by calling its hooks outside a React render.
+  integrations: [mdx(), sitemap(), agentCorpus(), react({
+    include: ['**/components/agent/**', '**/components/ui/**', '**/components/dev/**', '**/components/site/**', '**/components/ramen/**'],
+  })],
   vite: {
     plugins: [tailwindcss()],
     build: {
@@ -126,12 +129,15 @@ export default defineConfig({
         'astro/virtual-modules/transitions-swap-functions.js',
         '@base-ui/react/button',
         '@base-ui/react/collapsible',
+        '@base-ui/react/input',
         '@base-ui/react/merge-props',
         '@base-ui/react/use-render',
         '@shadcn/react/message-scroller',
         'class-variance-authority',
         'cn',
         'lucide-react',
+        'three',
+        'three/src/math/Matrix4.js',
       ],
     },
   },

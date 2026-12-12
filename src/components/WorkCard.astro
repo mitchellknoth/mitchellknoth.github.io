@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { Badge } from './ui/badge';
 import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
+import Disk from './studio/Disk.astro';
 import { cardLinkClass, stretchedLinkClass, tagClass } from '../lib/site-ui';
 import { bindDash } from '../lib/typography';
 
@@ -41,31 +42,5 @@ const split = lead || wide;
     )}
     <span aria-hidden="true" class="text-[14px] text-primary underline underline-offset-4">Read case study →</span>
   </CardFooter>
+  <Disk id={p.id} compact />
 </Card>
-
-<style>
-  @media (min-width: 1024px) {
-    /* A shell-width card earns its width with two columns: the case on the left; its stack and the way in on
-       the right, the way in pinned to the bottom so the column is used top to bottom. */
-    .work-card--split {
-      column-gap: clamp(2rem, 5vw, 4rem);
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
-      grid-template-rows: auto 1fr;
-      padding-block: 2rem;
-    }
-    .work-card--split .work-card__head {
-      grid-column: 1;
-    }
-    .work-card--split .work-card__body {
-      grid-column: 1;
-    }
-    .work-card--split .work-card__foot {
-      align-self: stretch;
-      margin-top: 0;
-      grid-column: 2;
-      grid-row: 1 / span 2;
-      justify-content: space-between;
-    }
-  }
-</style>
