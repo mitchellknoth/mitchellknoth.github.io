@@ -45,12 +45,14 @@ export async function mountStage(host: HTMLElement, signal: AbortSignal) {
     if (!ready || !visible || signal.aborted || document.hidden) return;
     const dt = clamp((now - last) / 1000, 0, .033);
     last = now;
-    const instant = reduced.matches;
+    const zoom = dolly.effect!.getComputedTiming().progress ?? 0;
+    // At full zoom the case rotation and face are invisible. Settle their springs
+    // now so we don't keep submitting identical frames behind the HTML desktop.
+    const instant = reduced.matches || zoom === 1;
     const turning = yaw.step(aim.yaw + aim.x * .088, dt, instant || !!drag);
     const lifting = pitch.step(-aim.y * .055, dt, instant);
     const happy = smile.step(aim.smile, dt, instant);
     reveal += instant ? aim.reveal - reveal : clamp(aim.reveal - reveal, -dt * 6, dt * 6);
-    const zoom = dolly.effect!.getComputedTiming().progress ?? 0;
     renderer.draw(aspect, .419 + yaw.value, .367 + pitch.value, zoom, aim.x, aim.y, blink, clamp(smile.value, 0, 1), reveal);
     // The HTML shortcuts and the handwritten cue should never float in front of a moving case.
     const view = zoom >= .98 ? 'screen' : zoom <= .08 ? 'desk' : 'moving';

@@ -24,6 +24,9 @@ async function capture(page: Page, name: string) {
 
 for (const theme of ['light', 'dark'] as const) {
   test(`${theme} desk previews a link, turns with a drag, and opens on click`, async ({ page }) => {
+    // Software WebGL can take over 30s for the full gesture sequence on a shared runner.
+    // Keep the shorter assertion timeouts for every individual response.
+    test.setTimeout(60_000);
     await page.emulateMedia({ colorScheme: theme });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
@@ -55,6 +58,21 @@ for (const theme of ['light', 'dark'] as const) {
     await expect.poll(async () => (await camera(page)).rotation).toBeCloseTo(0, 3);
     await expect(page.locator('#desktop')).toHaveCSS('opacity', '1');
     await expect(desk(page).locator('.desk-note')).toHaveCSS('opacity', '0');
+    // The case can still have momentum after the zoom. Once it is out of view,
+    // the renderer should go idle even if there are several more browser frames.
+    const draws = await desk(page).locator('canvas').evaluate(async (canvas: HTMLCanvasElement) => {
+      const gl = canvas.getContext('webgl2')!;
+      const draw = gl.drawElements;
+      let count = 0;
+      gl.drawElements = (...args) => { count++; draw.apply(gl, args); };
+      try {
+        for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
+        return count;
+      } finally {
+        gl.drawElements = draw;
+      }
+    });
+    expect(draws).toBeLessThanOrEqual(1);
     await expect(page.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
     await expect(apps(page).getByRole('link')).toHaveCount(5);
     const targets = await apps(page).locator('[data-slot="button"]').evaluateAll(items => items.map(item => {
