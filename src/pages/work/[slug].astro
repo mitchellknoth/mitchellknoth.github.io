@@ -1,6 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Disk from '../../components/studio/Disk.astro';
 import { getProjects } from '../../lib/content';
 import { linkClass, tagClass } from '../../lib/site-ui';
 import { bindDash } from '../../lib/typography';
@@ -45,6 +46,7 @@ const neighbours = [
     <a href="/work/" data-slot="button" data-site="link" class={`${linkClass} eyebrow-link`} data-corpus-ignore>← all work</a>
 
     <header class="mb-10 mt-5">
+      <Disk id={project.id} compact />
       <div class="mono-meta mb-4">{bindDash(project.data.period)}</div>
       <h1 class="work-title prose-serif" style="color: var(--fg);">
         {bindDash(project.data.title)}
@@ -131,6 +133,9 @@ const neighbours = [
   @media (min-width: 640px) {
     .case-facts__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .case-facts__grid > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
     }
   }
 

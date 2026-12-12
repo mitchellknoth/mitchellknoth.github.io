@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { routes } from './support/routes';
 
-// DESIGN.md, Typography: one heading scale for the whole site, measured on the rendered page at each of the four
+// DESIGN.md, Typography: the editorial scale and Home's display type, measured on the rendered page at the four
 // viewport projects. `.content h1/h2/h3/p` once out-ranked Tailwind utilities, so a size asked for in markup
 // (the Résumé title's `text-[40px]`) silently lost; this test reads computed styles, which is what the reader gets.
 //
@@ -18,6 +18,8 @@ const isCase = (route: string) => route.startsWith('/work/') && route !== '/work
 
 interface Heading {
   tag: string;
+  chapter: boolean;
+  feature: boolean;
   text: string;
   size: number;
   lineHeight: number;
@@ -41,6 +43,8 @@ for (const route of routes) {
           const style = getComputedStyle(heading);
           return {
             tag: heading.tagName,
+            chapter: heading.matches('.chapter-heading h2'),
+            feature: heading.id === 'decision-question',
             text: (heading.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 48),
             size: parseFloat(style.fontSize),
             lineHeight: parseFloat(style.lineHeight) / parseFloat(style.fontSize),
@@ -59,7 +63,15 @@ for (const route of routes) {
     const [h1] = h1s;
 
     const h1Scale = Math.min(Math.max(2.5 * 16, 0.04 * viewport), 3.5 * 16);
-    if (isEssay(route)) {
+    if (route === '/') {
+      const nameSize = viewport < 768
+        ? Math.min(Math.max(48, .1545 * viewport), 7.4 * 16)
+        : Math.min(Math.max(88, .1025 * viewport), 9.3 * 16);
+      expect(h1.size).toBeCloseTo(nameSize, 0);
+      expect(h1.family).toMatch(/Inter/);
+      expect(h1.weight).toBe(600);
+      expect(h1.lineHeight).toBeCloseTo(.93, 2);
+    } else if (isEssay(route)) {
       // Long essay titles may reach 3.45rem but stay on the scale's floor.
       expect(h1.size, `${route} essay title`).toBeGreaterThanOrEqual(40 - TOLERANCE);
       expect(h1.size, `${route} essay title`).toBeLessThanOrEqual(3.45 * 16 + TOLERANCE);
@@ -70,14 +82,28 @@ for (const route of routes) {
       expect(pageTitleRoutes.has(route), `${route} is a known page-title route`).toBe(true);
       expect(h1.size, `${route} page title is clamp(2.5rem, 4vw, 3.5rem)`).toBeCloseTo(h1Scale, 0);
     }
-    expect(h1.lineHeight, 'H1 line-height 1.08–1.1').toBeGreaterThanOrEqual(1.08 - 0.005);
-    expect(h1.lineHeight, 'H1 line-height 1.08–1.1').toBeLessThanOrEqual(1.1 + 0.005);
-    expect(h1.family, 'H1 is the serif').toMatch(/Instrument Serif/);
+    if (route !== '/') {
+      expect(h1.lineHeight, 'H1 line-height 1.08–1.1').toBeGreaterThanOrEqual(1.08 - 0.005);
+      expect(h1.lineHeight, 'H1 line-height 1.08–1.1').toBeLessThanOrEqual(1.1 + 0.005);
+      expect(h1.family, 'H1 is the serif').toMatch(/Instrument Serif/);
+    }
 
     // H2: the scale's clamp, in the serif.
     const h2Scale = Math.min(Math.max(1.6 * 16, 0.022 * viewport), 2 * 16);
     for (const heading of h2s) {
-      expect(heading.size, `H2 "${heading.text}" is clamp(1.6rem, 2.2vw, 2rem)`).toBeCloseTo(h2Scale, 0);
+      if (route === '/' && heading.chapter) {
+        expect(heading.size).toBeCloseTo(Math.min(Math.max(1.65 * 16, .031 * viewport), 2.85 * 16), 0);
+        expect(heading.family).toMatch(/Inter/);
+        expect(heading.weight).toBe(600);
+        expect(heading.lineHeight).toBeCloseTo(1.13, 2);
+        continue;
+      }
+      if (route === '/' && heading.feature) {
+        expect(heading.size).toBeCloseTo(Math.min(Math.max(32, .0365 * viewport), 3.3 * 16), 0);
+        expect(heading.lineHeight).toBeCloseTo(1.08, 2);
+      } else {
+        expect(heading.size, `H2 "${heading.text}" is clamp(1.6rem, 2.2vw, 2rem)`).toBeCloseTo(h2Scale, 0);
+      }
       expect(heading.family, `H2 "${heading.text}" is the serif`).toMatch(/Instrument Serif/);
       expect(heading.weight, `H2 "${heading.text}" is regular weight`).toBe(400);
     }

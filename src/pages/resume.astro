@@ -30,6 +30,11 @@ import { bindDash } from '../lib/typography';
 <style>
   /* The separator trails its item, so a narrow line never opens with a dot; `nowrap` keeps item and dot together. */
   .resume-links span { white-space: nowrap; }
+  @container page (width < 15rem) {
+    /* At 200% text, a whole download label can be wider than the phone. */
+    .resume-links span, .resume-entry .mono-meta span { white-space: normal; }
+    .type-h1 { font-size: min(var(--h1-size), 26cqw); }
+  }
   .resume-entry { margin: 2.5rem 0; }
   .resume-points { display: grid; gap: 0.8rem; margin: 1rem 0 1.3rem; padding: 0; list-style: none; }
   .resume-points li { position: relative; padding-left: 1.2rem; margin: 0; }

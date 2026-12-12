@@ -1,0 +1,60 @@
+---
+import { existsSync } from 'node:fs';
+import { disks } from './disks';
+interface Props {
+  id: string;
+  compact?: boolean;
+}
+const { id, compact } = Astro.props;
+// A new case can ship before it has cover art. Only the three shelf covers need the larger export.
+const src = `/studio/${id}.webp`;
+const size = Object.hasOwn(disks, id) ? 720 : 336;
+---
+{existsSync(`public${src}`) && (
+  <span class:list={['disk', { compact }]} data-project={id} aria-hidden="true">
+    <img width={size} height={size} {src} alt=""
+      loading="lazy" decoding="async" transition:name={`disk-${id}`} />
+  </span>
+)}
+<style>
+  .disk {
+    --paper: #dae9dc;
+    --shade: #163e30;
+    --turn: 7deg;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.48;
+    background-color: var(--paper);
+    border-radius: .85rem;
+    isolation: isolate;
+    position: relative;
+    pointer-events: none;
+  }
+  [data-project="bounded-runner"] { --paper: #fae0cb; --shade: #852911; --turn: -6deg; }
+  [data-project="agentic-engineering"] { --paper: #d7e5f7; --shade: #1e4277; }
+  :global([data-theme="dark"]) .disk:not(.compact) {
+    background-color: color-mix(in srgb, var(--paper) 15%, var(--shade) 55%);
+  }
+  .disk img {
+    view-transition-class: disk;
+    display: block;
+    width: 61%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    border: 0;
+    filter: drop-shadow(.3rem .68rem .53rem color-mix(in srgb, var(--shade) 33%, transparent));
+  }
+  .disk.compact {
+    aspect-ratio: 1;
+    width: clamp(4.75rem, 11vw, 8.5rem);
+    background: none;
+  }
+  .compact img { width: 100%; filter: drop-shadow(.1rem .27rem .3rem #251d151f); }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .disk img { transition: transform 250ms var(--ease-out); }
+    :global(.card-link:hover) .disk img {
+      transform: translateY(-3%) rotate(var(--turn)) scale(1.06);
+    }
+  }
+</style>

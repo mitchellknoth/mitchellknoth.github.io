@@ -173,6 +173,8 @@ test('both themes preserve readable foreground and background tokens', async ({ 
 
 for (const theme of ['dark', 'light']) {
   test(`${theme} standalone controls retain target size, state contrast, and keyboard focus`, async ({ page }) => {
+    // Six hover, focus and press sequences share a software-rendered page in CI.
+    test.setTimeout(60_000);
     await page.addInitScript((theme) => {
       if (!localStorage.getItem('theme')) localStorage.setItem('theme', theme);
     }, theme);
