@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="384" viewBox="0 0 2048 384">
+  <defs>
+    <g id="fan" fill="none" stroke="#fffae9" stroke-width="4">
+      <circle r="64" fill="#174578" stroke="none"/>
+      <circle r="60"/>
+      <circle r="47"/>
+      <circle r="34"/>
+      <circle r="21"/>
+      <circle r="8" fill="#fffae9"/>
+    </g>
+    <pattern id="waves" width="128" height="68" patternUnits="userSpaceOnUse">
+      <use href="#fan" x="64" y="0"/>
+      <use href="#fan" x="0" y="34"/>
+      <use href="#fan" x="128" y="34"/>
+      <use href="#fan" x="64" y="68"/>
+      <use href="#fan" x="0" y="102"/>
+      <use href="#fan" x="128" y="102"/>
+    </pattern>
+
+  </defs>
+  <path fill="#fff9e7" d="M0 0H2048V384H0z"/>
+  <path stroke="#c73418" stroke-width="7" d="M0 21H2048M0 320H2048"/>
+  <path stroke="#143667" stroke-width="4" d="M0 42H2048M0 66H2048M0 310H2048M0 346H2048"/>
+  <path fill="#163968" d="M0 78H2048V302H0zM0 356H2048V374H0z"/>
+  <path fill="url(#waves)" d="M0 84H2048V296H0z"/>
+  <g transform="translate(1024,171) scale(.86,.87)">
+    <rect x="-79" y="-99" width="158" height="198" rx="32" fill="#fff9e7"/>
+    <rect x="-64" y="-84" width="128" height="168" rx="17" fill="#dc3d1b"/>
+    <rect x="-56" y="-74" width="112" height="148" rx="11" fill="none" stroke="#fff8df" stroke-width="3"/>
+    <path transform="translate(-44,-28) scale(1.24,1.8)" fill="#fff8df" d="M0 32V2H9L16 14L23 2H32V32H23V17L16 28L9 17H9V32ZM37 32V2H46V14L56 2H67L54 16L66 32H55L46 20V32ZM66 25H73V32H66Z"/>
+  </g>
+</svg>

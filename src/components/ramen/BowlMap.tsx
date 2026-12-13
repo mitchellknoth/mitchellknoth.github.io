@@ -1,29 +1,41 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Plus, Minus } from 'lucide-react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, Plus, Minus } from 'lucide-react';
 import type { RamenVisit } from '../../data/ramen';
 import { Button } from '../ui/button';
 import { GlobeSurface } from './MapMarkers';
 import { MapBoundaries } from './MapBoundaries';
 import { RestaurantLinks } from './RestaurantLinks';
+import { useGlobeCamera, usa } from './useGlobeCamera';
+import { useFirstView } from './useFirstView';
 import { regionLabels } from './region-labels';
-import { closestZoom, distanceMiles, locationView, project, type GlobeView } from './globe-view';
+import { closestZoom, distanceMiles, locationView, placePins, project, type GlobeView } from './globe-view';
 
 interface Props {
   visits: RamenVisit[];
-  selectedId?: string;
+  selection?: { id: string };
   onSelect: (id: string) => void;
-  panelOpen: boolean;
   onOpen: (id: string, keepMapVisible?: boolean) => void;
 }
 
-const usa: GlobeView = { lon: -98, lat: 38, zoom: 1.1 };
-const departure: GlobeView = { lon: 150, lat: 8, zoom: 0.53 };
-export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Props) {
+export function BowlMap({ visits, selection, onSelect, onOpen }: Props) {
+  const selectedId = selection?.id;
   const mapped = useMemo(
     () => visits.filter((v): v is RamenVisit & { coordinates: [number, number] } => !!v.coordinates),
     [visits],
   );
   const selected = mapped.find((v) => v.id === selectedId) ?? mapped[0];
+  // The options don't move with the camera. Even a very long log should only
+  // build them once while dragging the globe.
+  const options = useMemo(
+    () =>
+      mapped.map((v) => (
+        <option key={v.id} value={v.id}>
+          {v.place} · {v.city}
+          {v.bowl ? ' · ' + v.bowl : ''}
+        </option>
+      )),
+    [mapped],
+  );
   const pins = useMemo(() => {
     const places = new Map<string, (typeof mapped)[number]>();
     for (const visit of mapped) {
@@ -32,21 +44,30 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
     }
     return [...places.values()];
   }, [mapped, selectedId]);
-  const locations = useMemo(() => pins.map(pin => pin.coordinates), [pins]);
+  const locations = useMemo(() => pins.map((pin) => pin.coordinates), [pins]);
   const [streetMode, setStreetMode] = useState(false);
-  const nearby = useMemo(() => selected ? pins
-    .filter(pin => pin.coordinates[0] !== selected.coordinates[0] || pin.coordinates[1] !== selected.coordinates[1])
-    .map(pin => ({ pin, miles: distanceMiles(selected.coordinates, pin.coordinates) }))
-    .filter(({ miles }) => miles <= 100)
-    .sort((a, b) => a.miles - b.miles) : [], [pins, selected]);
-  const [view, setView] = useState(departure);
+  const nearby = useMemo(
+    () =>
+      selected
+        ? pins
+            .filter(
+              (pin) =>
+                pin.coordinates[0] !== selected.coordinates[0] ||
+                pin.coordinates[1] !== selected.coordinates[1],
+            )
+            .map((pin) => ({ pin, miles: distanceMiles(selected.coordinates, pin.coordinates) }))
+            .filter(({ miles }) => miles <= 100)
+            .sort((a, b) => a.miles - b.miles)
+        : [],
+    [pins, selected],
+  );
   const [ready, setReady] = useState(false);
   const loaded = useCallback(() => setReady(true), []);
-  const [size, setSize] = useState({ width: 800, height: 520, overlay: false });
+  const [size, setSize] = useState({ width: 800, height: 520 });
   const [measured, measure] = useState(false);
   const atlas = useRef<HTMLDivElement>(null);
-  const introDone = useRef(false),
-    cancelIntro = useRef<() => void>(() => {});
+  const seen = useFirstView(atlas);
+  const { view, change, moving } = useGlobeCamera(atlas, ready);
   const drag = useRef<{ x: number; y: number; view: GlobeView } | null>(null);
   useEffect(() => {
     const node = atlas.current;
@@ -56,111 +77,46 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
       setSize({
         width: e.contentRect.width,
         height: e.contentRect.height,
-        overlay: getComputedStyle(node).getPropertyValue('--standing-overlay').trim() === '1'
       });
       measure(true);
     });
     ro.observe(node);
     return () => ro.disconnect();
   }, []);
+  // Selecting a restaurant again also recenters it after a manual spin.
   useEffect(() => {
-    if (!ready || introDone.current || !atlas.current) return;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let handle = 0,
-      previous = 0,
-      elapsed = 0,
-      visible = false;
-    function stop() {
-      cancelAnimationFrame(handle);
-      handle = 0;
-      previous = 0;
-    }
-    cancelIntro.current = () => {
-      introDone.current = true;
-      stop();
-    };
-    function tick(now: number) {
-      if (previous) elapsed += Math.min(100, now - previous);
-      previous = now;
-      const t = Math.min(1, elapsed / 3300),
-        ease = t * t * (3 - 2 * t);
-      setView({
-        lon: departure.lon + (usa.lon - departure.lon) * ease,
-        lat: departure.lat + (usa.lat - departure.lat) * ease,
-        zoom: departure.zoom + (usa.zoom - departure.zoom) * ease ** 2,
-      });
-      if (t < 1) handle = requestAnimationFrame(tick);
-      else {
-        introDone.current = true;
-        stop();
-        setView(usa);
-      }
-    }
-    function sync() {
-      stop();
-      if (introDone.current) return;
-      if (motion.matches) {
-        introDone.current = true;
-        setView(usa);
-      } else if (visible && !document.hidden) handle = requestAnimationFrame(tick);
-    }
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      sync();
-    });
-    io.observe(atlas.current);
-    sync();
-    document.addEventListener('visibilitychange', sync);
-    motion.addEventListener('change', sync);
-    return () => {
-      stop();
-      io.disconnect();
-      document.removeEventListener('visibilitychange', sync);
-      motion.removeEventListener('change', sync);
-    };
-  }, [ready]);
-  const change = (next: GlobeView) => {
-    introDone.current = true;
-    cancelIntro.current();
-    setView(next);
-  };
-  const previousId = useRef(selectedId);
-  useEffect(() => {
-    if (selectedId !== previousId.current && selected) {
-      cancelIntro.current();
-      introDone.current = true;
-      setView(locationView(selected.coordinates, locations));
-    }
-    previousId.current = selectedId;
-  }, [selectedId, selected, locations]);
+    if (selection && selected) change(locationView(selected.coordinates, locations), 580);
+  }, [selection, selected, locations, change]);
+  // Both the relief and the boundaries redraw on frame changes. Opening a
+  // scorecard or reporting the first globe paint needn't repaint either layer.
+  const { width, height } = size;
+  const frame = useMemo(
+    () => ({
+      width,
+      height,
+      cx: width / 2,
+      cy: height * 0.49,
+      radius: Math.min(width, height) * 0.386 * view.zoom,
+    }),
+    [width, height, view.zoom],
+  );
   if (!selected) return null;
   const streetMap = streetMode ? selected.streetMapUrl : undefined;
-  const { width, height } = size;
-  const inset = panelOpen && size.overlay ? width * 0.42 : 0;
-  const frame = {
-    width,
-    height,
-    cx: (width + inset) / 2,
-    cy: height * 0.46,
-    radius: Math.min(width - inset, height) * 0.4 * view.zoom,
-  };
-  const selectedPoint = project(selected.coordinates[0], selected.coordinates[1], view, frame);
+  const markers = placePins(pins, selected, view, frame);
+  const selectedPoint = markers.get(selected.id);
+  const labels: { x: number; y: number; half: number }[] = [];
   const rotate = (lon: number, lat: number) =>
     change({
       ...view,
       lon: ((((lon + 540) % 360) + 360) % 360) - 180,
       lat: Math.max(-85, Math.min(85, lat)),
     });
-  function focusVisit(id: string) {
-    const v = mapped.find((v) => v.id === id);
-    if (v) {
-      onSelect(id);
-      change(locationView(v.coordinates, locations));
-    }
-  }
   return (
-    <section className="bowl-map" aria-labelledby="map-title" data-street={!!streetMap}>
-      <h2 id="map-title">{streetMap ? 'Street map' : 'Bowl globe'}</h2>
+    <section
+      className="bowl-map"
+      aria-label={streetMap ? 'Street map' : 'Bowl globe'}
+      data-street={!!streetMap}
+    >
       <div
         className="atlas"
         hidden={!!streetMap}
@@ -171,10 +127,10 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
         data-measured={measured || undefined}
         data-longitude={view.lon}
         data-zoom={view.zoom}
+        aria-busy={moving}
         onPointerDown={(e) => {
           if (e.button !== 0 || (e.target as Element).closest('button')) return;
-          cancelIntro.current();
-          introDone.current = true;
+          change(view);
           e.currentTarget.setPointerCapture(e.pointerId);
           drag.current = { x: e.clientX, y: e.clientY, view };
         }}
@@ -203,58 +159,119 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
           }
         }}
       >
-        {view.zoom < 4 && <div className="globe-limb" aria-hidden="true" style={{left:frame.cx-frame.radius,top:frame.cy-frame.radius,width:frame.radius*2,height:frame.radius*2}}/>}
-        <GlobeSurface view={view} frame={frame} onReady={loaded} />
+        {view.zoom < 4 && (
+          <div
+            className="globe-limb"
+            aria-hidden="true"
+            style={{
+              left: frame.cx - frame.radius,
+              top: frame.cy - frame.radius,
+              width: frame.radius * 2,
+              height: frame.radius * 2,
+            }}
+          />
+        )}
+        {seen && <GlobeSurface view={view} frame={frame} onReady={loaded} />}
         <MapBoundaries view={view} frame={frame} />
-        {view.zoom >= 6 && regionLabels.map(label => {
-          const point = project(label.lon, label.lat, view, frame);
-          if (!point.front || point.x < inset + 42 || point.x > width - 42 || point.y < 55 || point.y > height - 18) return null;
-          const underCityLabel = Math.abs(point.x - selectedPoint.x) < 115
-            && point.y > selectedPoint.y - 68 && point.y < selectedPoint.y - 20;
-          if (underCityLabel || (point.x > width - 150 && point.y < 130)) return null;
-          return <span key={label.name} className="region-label" data-water={label.name === 'Pacific Ocean' || label.name === 'Lake Michigan'} style={{left:point.x, top:point.y}}>{label.name}</span>;
-        })}
-        {pins.map((v) => {
-          const p = project(v.coordinates[0], v.coordinates[1], view, frame);
-          return (
-            <button
-              hidden={!p.front || p.x < 0 || p.x > width || p.y < 0 || p.y > height}
-              type="button"
-              key={v.id}
-              className="atlas-pin"
-              style={{ left: p.x, top: p.y }}
-              aria-label={v.place + ', ' + v.city}
-              title={v.place}
-              aria-pressed={v.id === selected.id}
-              onClick={() => {
-                focusVisit(v.id);
-                onOpen(v.id, true);
-              }}
-            >
-              <span aria-hidden="true" className="atlas-location" />
-              <svg viewBox="0 0 32 36" aria-hidden="true">
-                <g strokeLinecap="round">
-                  <path d="M8 30 17 5M11 30 25 7" stroke="#fff0d4" strokeWidth="5" />
-                  <path d="M8 30 17 5M11 30 25 7" stroke="#923b28" strokeWidth="3" />
-                  <path d="m16 8 1-3m6 5 2-3" stroke="#42251d" strokeWidth="3.5" />
-                </g>
-              </svg>
-              {view.zoom >= 6 && selected.id === v.id && <span className="pin-name" aria-hidden="true">{v.city.split(', ').slice(-2).join(', ')}</span>}
-            </button>
-          );
-        })}
+        {view.zoom >= 6 &&
+          regionLabels.map((label) => {
+            const point = project(label.lon, label.lat, view, frame);
+            if (!point.front || point.x < 42 || point.x > width - 42 || point.y < 55 || point.y > height - 18)
+              return null;
+            const underCityLabel =
+              selectedPoint &&
+              Math.abs(point.x - selectedPoint.x) < 115 &&
+              point.y > selectedPoint.y - 68 &&
+              point.y < selectedPoint.y - 20;
+            if (underCityLabel || (point.x > width - 210 && point.y < 90)) return null;
+            const half = label.name.length * (width < 420 ? 3.2 : 4);
+            if (
+              labels.some((p) => Math.abs(p.y - point.y) < 21 && Math.abs(point.x - p.x) < p.half + half + 7)
+            )
+              return null;
+            if (
+              [...markers.values()].some(
+                (pin) => Math.abs(point.x - pin.x) < half + 9 && Math.abs(pin.y - point.y) < 15,
+              )
+            )
+              return null;
+            labels.push({ ...point, half });
+            return (
+              <span
+                key={label.name}
+                className="region-label"
+                data-water={label.name === 'Pacific Ocean' || label.name === 'Lake Michigan'}
+                style={{ left: point.x, top: point.y }}
+              >
+                {label.name}
+              </span>
+            );
+          })}
+        {measured &&
+          pins.map((v) => {
+            const p = markers.get(v.id);
+            const count = p?.count ?? 0;
+            const area = count > 1 ? count + ' shops within 100 miles of ' : '1 shop, ';
+            return (
+              <Fragment key={v.id}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  hidden={!p}
+                  className="atlas-pin"
+                  style={{ left: p?.x, top: p?.y }}
+                  aria-label={area + v.place + ', ' + v.city}
+                  aria-pressed={v.id === selected.id}
+                  onClick={(event) => onOpen(v.id, event.detail > 0)}
+                >
+                  {p && (p.dx !== 0 || p.dy !== 0) && (
+                    <span
+                      aria-hidden="true"
+                      className="pin-line"
+                      style={{
+                        width: Math.hypot(p.dx, p.dy),
+                        transform: 'rotate(' + Math.atan2(p.dy, p.dx) + 'rad)',
+                      }}
+                    />
+                  )}
+                  <span aria-hidden="true" className="atlas-location">
+                    {p && (p.count > 1 || p.dx || p.dy) ? p.count : null}
+                  </span>
+                  {view.zoom >= 6 && selected.id === v.id && (
+                    <span className="pin-name" aria-hidden="true">
+                      {v.city.split(', ').slice(-2).join(', ')}
+                    </span>
+                  )}
+                </Button>
+                <span aria-hidden="true" className="pin-tip">
+                  {count > 1 ? count + ' shops near ' + v.city.split(', ').slice(-2).join(', ') : v.place}
+                </span>
+              </Fragment>
+            );
+          })}
+        {view.zoom < 6 && (
+          <span className="pin-key" aria-hidden="true">
+            Numbers show shop counts
+          </span>
+        )}
         <div className="map-zoom" role="group" aria-label="Globe zoom">
+          <Button variant="outline" onClick={() => change(usa, 520)}>
+            US view
+          </Button>
           <Button
             variant="outline"
             size="icon"
             aria-label="Zoom in around selected bowl"
             disabled={view.zoom >= closestZoom}
             onClick={() =>
-              change({
-                lon: selected.coordinates[0],
-                lat: selected.coordinates[1],
-                zoom: Math.min(closestZoom, view.zoom * 1.5),
-              })
+              change(
+                {
+                  lon: selected.coordinates[0],
+                  lat: selected.coordinates[1],
+                  zoom: Math.min(closestZoom, view.zoom * 1.5),
+                },
+                250,
+              )
             }
           >
             <Plus />
@@ -264,7 +281,7 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
             size="icon"
             aria-label="Zoom out"
             disabled={view.zoom <= 0.5}
-            onClick={() => change({ ...view, zoom: Math.max(0.5, view.zoom / 1.5) })}
+            onClick={() => change({ ...view, zoom: Math.max(0.5, view.zoom / 1.5) }, 250)}
           >
             <Minus />
           </Button>
@@ -283,50 +300,44 @@ export function BowlMap({ visits, selectedId, onSelect, panelOpen, onOpen }: Pro
       <div className="atlas-caption">
         {mapped.length > 1 ? (
           <label>
-            Mapped bowl
-            <select value={selected.id} onChange={(e) => focusVisit(e.target.value)}>
-              {mapped.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.place} · {v.city}
-                  {v.bowl ? ' · ' + v.bowl : ''}
-                </option>
-              ))}
+            <strong>
+              {selected.place} <ChevronDown aria-hidden="true" size={16} />
+            </strong>
+            <select aria-label="Mapped bowl" value={selected.id} onChange={(e) => onSelect(e.target.value)}>
+              {options}
             </select>
           </label>
         ) : (
           <strong>{selected.place}</strong>
         )}
         <div className="place-details">
+          {selected.bowl && <span>{selected.bowl}</span>}
           <span>{selected.address ?? selected.city}</span>
           <RestaurantLinks visit={selected} />
         </div>
         <div className="map-actions">
-          <Button
-            variant="link"
-            onClick={() => {
-              if (!streetMap) focusVisit(selected.id);
-              onOpen(selected.id);
-            }}
-          >
-            View scorecard ↗
+          <Button variant="link" onClick={() => onOpen(selected.id)}>
+            View scorecard
           </Button>
           {selected.streetMapUrl && (
-            <Button variant="outline" aria-pressed={!!streetMap} onClick={() => {
-              introDone.current = true;
-              cancelIntro.current();
-              setStreetMode(!streetMode);
-            }}>
+            <Button
+              variant="outline"
+              aria-pressed={!!streetMap}
+              onClick={() => {
+                change(view);
+                setStreetMode(!streetMode);
+              }}
+            >
               {streetMap ? 'Back to globe' : 'Street map'}
             </Button>
           )}
-          {!streetMap && <Button variant="link" onClick={() => change(usa)}>US view</Button>}
         </div>
       </div>
       {!streetMap && view.zoom >= 6 && nearby.length > 0 && (
         <nav className="nearby-shops" aria-label="Nearby shops">
           <strong>Within 100 miles</strong>
-          {nearby.map(({pin, miles}) => (
-            <Button key={pin.id} variant="link" onClick={() => { focusVisit(pin.id); onOpen(pin.id, true); }}>
+          {nearby.map(({ pin, miles }) => (
+            <Button key={pin.id} variant="link" onClick={(event) => onOpen(pin.id, event.detail > 0)}>
               {pin.place} · {Math.round(miles)} mi
             </Button>
           ))}
