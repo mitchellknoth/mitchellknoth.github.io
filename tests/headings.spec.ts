@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { routes } from './support/routes';
 
-// DESIGN.md, Typography: the editorial scale and Home's display type, measured on the rendered page at the four
+// DESIGN.md, Typography: the editorial scale and the Home and Ramen display type, measured on the rendered page at the four
 // viewport projects. `.content h1/h2/h3/p` once out-ranked Tailwind utilities, so a size asked for in markup
 // (the Résumé title's `text-[40px]`) silently lost; this test reads computed styles, which is what the reader gets.
 //
@@ -12,7 +12,7 @@ import { routes } from './support/routes';
 
 const TOLERANCE = 0.6; // px: sub-pixel rounding, and a scrollbar's width in `vw`
 
-const pageTitleRoutes = new Set(['/', '/about/', '/extras/ramen/', '/resume/', '/work/', '/writing/', '/how-this-works/', '/this-route-should-not-exist/']);
+const pageTitleRoutes = new Set(['/', '/about/', '/resume/', '/work/', '/writing/', '/how-this-works/', '/this-route-should-not-exist/']);
 const isEssay = (route: string) => route.startsWith('/writing/') && route !== '/writing/';
 const isCase = (route: string) => route.startsWith('/work/') && route !== '/work/';
 
@@ -71,6 +71,14 @@ for (const route of routes) {
       expect(h1.family).toMatch(/Inter/);
       expect(h1.weight).toBe(600);
       expect(h1.lineHeight).toBeCloseTo(.93, 2);
+    } else if (route === '/extras/ramen/') {
+      const counterSize = viewport < 726
+        ? Math.min(Math.max(48, .18 * viewport), 110)
+        : Math.min(Math.max(64, .0885 * viewport), 128);
+      expect(h1.size).toBeCloseTo(counterSize, 0);
+      expect(h1.family).toMatch(/Inter/);
+      expect(h1.weight).toBe(600);
+      expect(h1.lineHeight).toBeCloseTo(.945, 2);
     } else if (isEssay(route)) {
       // Long essay titles may reach 3.45rem but stay on the scale's floor.
       expect(h1.size, `${route} essay title`).toBeGreaterThanOrEqual(40 - TOLERANCE);
@@ -82,7 +90,7 @@ for (const route of routes) {
       expect(pageTitleRoutes.has(route), `${route} is a known page-title route`).toBe(true);
       expect(h1.size, `${route} page title is clamp(2.5rem, 4vw, 3.5rem)`).toBeCloseTo(h1Scale, 0);
     }
-    if (route !== '/') {
+    if (route !== '/' && route !== '/extras/ramen/') {
       expect(h1.lineHeight, 'H1 line-height 1.08–1.1').toBeGreaterThanOrEqual(1.08 - 0.005);
       expect(h1.lineHeight, 'H1 line-height 1.08–1.1').toBeLessThanOrEqual(1.1 + 0.005);
       expect(h1.family, 'H1 is the serif').toMatch(/Instrument Serif/);
@@ -91,7 +99,7 @@ for (const route of routes) {
     // H2: the scale's clamp, in the serif.
     const h2Scale = Math.min(Math.max(1.6 * 16, 0.022 * viewport), 2 * 16);
     for (const heading of h2s) {
-      if (route === '/' && heading.chapter) {
+      if ((route === '/' && heading.chapter) || route === '/extras/ramen/') {
         expect(heading.size).toBeCloseTo(Math.min(Math.max(1.65 * 16, .031 * viewport), 2.85 * 16), 0);
         expect(heading.family).toMatch(/Inter/);
         expect(heading.weight).toBe(600);

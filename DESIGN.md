@@ -63,9 +63,10 @@ Use the theme accent for links and keyboard focus. Reserve vivid orange (#ff5a24
 
 ## Typography
 
-Set editorial titles in Instrument Serif, the home introduction and body in Inter, and short metadata, dates, status, code and the computer screen in JetBrains Mono. Use explicit fallbacks and only loaded weights. Never use uppercase mono as a semantic section heading.
+Set editorial titles in Instrument Serif, the home and ramen introductions and body in Inter, and short metadata, dates, status, code and the computer screen in JetBrains Mono. Use explicit fallbacks and only loaded weights. Never use uppercase mono as a semantic section heading.
 
 - The home name uses Inter 600 at `clamp(5.5rem, 10.25vw, 9.3rem)` with a .93 line height. Below 42rem of available space it scales at 15.45vw and can wrap between the two names. Home chapter headings use Inter 600 at `clamp(1.65rem, 3.1vw, 2.85rem)`. The Team Brain feature uses a larger serif headline, `clamp(2rem, 3.65vw, 3.3rem)`.
+- The ramen title pairs with the 3D bowl in Inter 600 at `clamp(4rem, 8.85vw, 8rem)`, line height .945. At 40rem of available space and below, stack the bowl beneath the title and use `clamp(3rem, 18vw, 6.875rem)`. Ramen and Home share the chapter heading scale.
 - Editorial H1 uses `clamp(2.5rem, 4vw, 3.5rem)`, line-height 1.08; one H1 per page. Long essay titles may reach 3.45rem but must wrap naturally at 320px without clipping or forced desktop line breaks.
 - H2: `clamp(1.6rem, 2.2vw, 2rem)`, serif, line-height 1.2. H3: 1.375rem Inter semibold, line-height 1.35. All genuine H2/H3 labels remain at least 20px, including inside figures, navigation, and asides.
 - Body: 17px / 1.7; supporting text 14px / 1.6; metadata 12px / 1.5. Do not reduce prose below 16px to make a layout fit.
@@ -91,6 +92,7 @@ Give each component an explicit width class: `reading` (68–72ch), `diagram` (m
 ### Page recipes
 
 - On Home, pair a short introduction with the interactive desktop. Keep the Work and Résumé links in the opening phone screen. The desk provides optional routes into the same site. Follow it with three project disks, the Team Brain feature, recent essays and the personal film. Each disk keeps its color and label from the index through the case study.
+- On Ramen, let the reader turn the bowl, separate the ingredients or go straight to the standings. Use the same illustrations for the ranking and scoring guide. The globe and the list share the selected order, including when two bowls came from one shop. Fold the split layout into a single column below 53rem of available space.
 - About: short human introduction, a compact 2–3-column fact grid, then current practice and chronological chapters. Keep six facts out of six full-width ruled rows. Group skills into three understandable capabilities with supporting detail; do not make credentials a wall of equally prominent boxes.
 - Work: short lede, clear recent/foundations groupings, one featured case and a restrained case index. Target first case title at or above 700px from document top at 320×844. Each item shows project, contribution, outcome/status, and a link; technologies are secondary. No invented metric for a capability or completion state.
 - Case studies: title, readable one-sentence summary, compact context/contribution/result/evidence-boundary facts, then problem → decision → implementation/checks → result. Put one public-safe diagram adjacent to a real architectural tradeoff when useful. Do not require an illustration for a short case that needs none. The facts are the `facts` front-matter of the case (restating the write-up, `data-corpus-ignore`d so the agent corpus gains no duplicate), a `Card` with a two-column `dl` from 640px; a case that states no evidence limit shows three. End every case with a previous/next pair of stretched-link `Card`s in the Work page order (no wrap-around: the first case has only a next, the last only a previous).
@@ -141,7 +143,7 @@ A figure that carries words is built as live HTML on the plate (see `LabFigure`)
 
 ### Motion and accessibility
 
-Keep short feedback between 120 and 180ms. Page changes take 250ms, the disk travels into its case in 360ms and the desktop opens in 500ms. The desktop renders on demand and pauses when off screen. The film plays only in view and keeps native controls. Preserve native scrolling.
+Keep short feedback between 120 and 180ms. Page changes take 250ms, the disk travels into its case in 360ms and the desktop opens in 500ms. The desktop renders on demand and pauses when off screen. The ramen bowl opens and closes on a reversible 700ms timeline. Its stills use the same two camera positions, so the ingredient controls work with reduced motion or without WebGL. The film plays only in view and keeps native controls. Preserve native scrolling.
 
 With reduced motion, show the finished note, skip idle movement and camera travel, scroll instantly and leave film playback to the reader. With WebGL unavailable, keep the desk poster, HTML shortcuts and memory game. With scripting disabled, keep all ordinary navigation and work links available.
 

@@ -4,20 +4,26 @@ async function openBoard(page: Page, route: string) {
   await page.goto(route);
   await expect(page.locator('astro-island:not([ssr]) .ranking')).toBeVisible();
 }
-
+async function overview(page: Page) {
+  await page.getByRole('button', { name: 'US view' }).click();
+  const atlas = page.locator('.atlas');
+  await expect(atlas).toHaveAttribute('aria-busy', 'false');
+  await expect(atlas).toHaveAttribute('data-zoom', '1.1');
+  await expect(atlas).toHaveAttribute('data-longitude', '-98');
+}
 
 test('leaderboard handles tied leaders, missing scores and wide names', async ({ page }) => {
   await openBoard(page, '/dev/ramen/worst/');
   const rows = page.locator('.rank-row');
   await expect(rows).toHaveCount(12);
-  await expect(rows.nth(0)).toHaveAccessibleName(/^Rank 1,/);
-  await expect(rows.nth(1)).toHaveAccessibleName(/^Rank 1,/);
-  await expect(rows.nth(2)).toHaveAccessibleName(/^Rank 3,/);
+  await expect(rows.nth(0)).toHaveAccessibleName(/^Rank 01,/);
+  await expect(rows.nth(1)).toHaveAccessibleName(/^Rank 01,/);
+  await expect(rows.nth(2)).toHaveAccessibleName(/^Rank 03,/);
   await rows.first().click();
   await expect(page.locator('.score-detail:visible')).toContainText('N/A');
   await expect(page.locator('.score-detail:visible')).toContainText('Pending');
   await page.getByLabel('Rank by').selectOption('Broth');
-  await expect(rows.first()).toHaveAccessibleName(/Broth 9/);
+  await expect(rows.first()).toHaveAccessibleName(/9\.0 \/ 10\. Broth scorecard$/);
   await page.addStyleTag({ content: ':root { font-size: 200% !important }' });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
@@ -31,7 +37,7 @@ test('a mapped bowl opens its scorecard across standings pages', async ({ page }
   await expect(page.locator('#score-sample-996')).toBeFocused();
   await expect(page.locator('#detail-sample-996')).toBeVisible();
   expect(await rows.count()).toBeLessThanOrEqual(12);
-  await page.getByRole('button', {name:'US view'}).click();
+  await overview(page);
   const illinois = page.locator('.atlas-pin[aria-label$="Arlington Heights, Illinois"]');
   const tokyo = page.locator('.atlas-pin[aria-label$="Tokyo, Japan"]');
   await expect(illinois).toBeVisible();
@@ -57,11 +63,11 @@ test('empty visit collection leaves a readable empty state', async ({page}) => {
 test('map pin and zoom controls work with the keyboard', async ({page}) => {
   await openBoard(page, '/extras/ramen/');
   const map = page.locator('.atlas[data-measured]');
-  await page.getByRole('button',{name:'US view'}).click();
+  await overview(page);
   const initial = await map.getAttribute('data-zoom');
   await page.getByRole('button', {name:'Zoom in around selected bowl'}).click();
   await expect(map).not.toHaveAttribute('data-zoom', initial!);
-  await page.getByRole('button', {name:'US view'}).click();
+  await overview(page);
   await expect(map).toHaveAttribute('data-zoom', initial!);
   await page.locator('.atlas-pin:visible').first().focus();
   await page.keyboard.press('Enter');
@@ -74,12 +80,12 @@ test('the standings overlay can be folded and a pin brings it back', async ({pag
   await page.getByRole('button', {name:'Hide standings'}).click();
   await expect(page.locator('.ranking')).toBeHidden();
   const plate = page.locator('.atlas');
-  await page.getByRole('button',{name:'US view'}).click();
+  await overview(page);
   const before = await plate.getAttribute('data-longitude');
   await page.locator('.atlas').focus();
   await page.keyboard.press('ArrowRight');
   await expect(plate).not.toHaveAttribute('data-longitude',before!);
-  await page.getByRole('button',{name:'US view'}).click();
+  await overview(page);
   await page.locator('.atlas-pin:visible').first().focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.ranking')).toBeVisible();
@@ -96,7 +102,7 @@ test('the bowl and pins keep working when WebGL is unavailable', async ({page}) 
   });
   await openBoard(page, '/extras/ramen/');
   await expect(page.locator('ramen-bowl')).toHaveAttribute('data-ready','frames');
-  await page.getByRole('button',{name:'US view'}).click();
+  await overview(page);
   await page.getByRole('button',{name:'Pause animation'}).click();
   await expect(page.getByRole('button',{name:'Play animation'})).toBeVisible();
   await page.locator('.atlas-pin:visible').first().focus();
@@ -139,8 +145,11 @@ test('pin focus fits neighboring shops and isolates distant visits', async ({ pa
   const atlas = page.locator('.atlas');
   await expect(page.locator('.map-boundaries')).toHaveAttribute('data-ready', 'true');
   await page.getByLabel('Mapped bowl').selectOption('kc-black');
-  await page.getByRole('button', { name: 'US view' }).click();
-  await page.getByRole('button', { name: 'KC Craft Ramen, Overland Park, Kansas', exact: true }).click();
+  await overview(page);
+  await page.getByRole('button', {
+    name: '2 shops within 100 miles of KC Craft Ramen, Overland Park, Kansas', exact: true,
+  }).click();
+  await expect(atlas).toHaveAttribute('aria-busy', 'false');
   const clusterZoom = Number(await atlas.getAttribute('data-zoom'));
   expect(clusterZoom).toBeGreaterThan(2);
   const bounds = (await atlas.boundingBox())!;
@@ -150,6 +159,7 @@ test('pin focus fits neighboring shops and isolates distant visits', async ({ pa
   expect(neighbor.x + neighbor.width).toBeLessThan(bounds.x + bounds.width);
   expect(neighbor.y + neighbor.height).toBeLessThan(bounds.y + bounds.height);
   await page.getByLabel('Mapped bowl').selectOption('hinodeya-union-square');
+  await expect(atlas).toHaveAttribute('aria-busy', 'false');
   expect(Number(await atlas.getAttribute('data-zoom'))).toBeGreaterThan(clusterZoom);
   const links = page.locator('.atlas-caption');
   await expect(links.getByRole('link', {name:'Google Maps'})).toHaveAttribute('href', /query_place_id=ChIJ84iU6DOBhYARHXonh3NuCNo/);
@@ -186,8 +196,10 @@ test('street map is opt-in and preserves the globe and standings', async ({page}
 
 test('clicking Hinodeya frames the California coast and names the region', async ({ page }) => {
   await openBoard(page, '/extras/ramen/');
-  await page.getByRole('button', { name: 'US view' }).click();
-  const pin = page.getByRole('button', { name: 'Hinodeya Ramen & Bar, Union Square, San Francisco, California', exact:true });
+  await overview(page);
+  const pin = page.getByRole('button', {
+    name: '1 shop, Hinodeya Ramen & Bar, Union Square, San Francisco, California', exact: true,
+  });
   await pin.click({ position: { x: 20, y: 3 } });
   await expect(page.locator('.atlas .pin-name')).toContainText('San Francisco, California');
   for (const name of ['California', 'Pacific Ocean']) {

@@ -1,4 +1,4 @@
-import { HemisphereLight, DirectionalLight, Mesh, MeshStandardMaterial, SphereGeometry, SRGBColorSpace, Texture } from 'three';
+import { Mesh, ShaderMaterial, SphereGeometry, Texture } from 'three';
 import { createStage } from './three-stage';
 
 import { radians, type GlobeFrame, type GlobeView } from './globe-view';
@@ -16,17 +16,38 @@ export async function mountGlobe(host: HTMLElement) {
   }
   const { renderer, camera, scene, dispose } = stage;
   const texture = new Texture(image);
-  texture.colorSpace = SRGBColorSpace;
   texture.needsUpdate = true;
   const earth = new Mesh(
     new SphereGeometry(1, 96, 64),
-    new MeshStandardMaterial({ map: texture, roughness: 1, color: 0xf7faf7 }),
+    new ShaderMaterial({
+      uniforms: { atlas: { value: texture } },
+      vertexShader: `
+        varying vec2 location;
+        varying vec3 facing;
+        void main() {
+          location = uv;
+          facing = normalMatrix * normal;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 location;
+        varying vec3 facing;
+        uniform sampler2D atlas;
+        void main() {
+          vec3 relief = texture2D(atlas, location).rgb;
+          vec3 n = normalize(facing);
+          float water = smoothstep(.04,.18,relief.b - relief.r);
+          vec3 land = vec3(.98,.93,.79) * (.69 + .41 * relief.r);
+          vec3 ocean = vec3(.036,.19,.37) + relief.g * vec3(.19,.26,.26);
+          vec3 paper = mix(land, ocean, water);
+          float light = dot(n,normalize(vec3(-.51,.68,1.)));
+          vec3 color = paper * (.76 + .33 * light) + pow(1. - n.z, 3.) * .16;
+          gl_FragColor = vec4(color,1.);
+        }
+      `,
+    }),
   );
-  // Neutral daylight keeps the ocean and land distinguishable on the printed atlas.
-  scene.traverse(node => {
-    if (node instanceof HemisphereLight) { node.color.set(0xffffff); node.groundColor.set(0xd9e2dc); }
-    if (node instanceof DirectionalLight) { node.color.set(0xffffff); node.intensity=1.25; }
-  });
   scene.add(earth);
   camera.position.z = 10;
   let lastWidth = 0,
