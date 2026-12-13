@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowDown, Layers, Pause, Play, RotateCcw } from 'lucide-react';
 import type { RamenVisit } from '../../data/ramen';
 import { Button, buttonVariants } from '../ui/button';
@@ -78,7 +78,7 @@ export function Counter({ visits, onChoose, onJump }: Props) {
   const host = useRef<HTMLElement>(null);
   const seen = useFirstView(host);
   const turn = useRef<HTMLButtonElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
+  const opener = useRef<{ button: HTMLButtonElement; keyboard: boolean }>(null);
   const firstPart = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -105,12 +105,14 @@ export function Counter({ visits, onChoose, onJump }: Props) {
     render?.(open, paused, ingredient);
   }, [render, open, paused, ingredient]);
 
+  // Focus once React removes inert, before a quick selection can take focus elsewhere.
+  useLayoutEffect(() => {
+    if (open && opener.current?.keyboard) firstPart.current?.focus();
+  }, [open]);
+
   function toggle(event: React.MouseEvent<HTMLButtonElement>) {
     setIngredient(undefined);
-    if (!open) {
-      opener.current = event.currentTarget;
-      if (!event.detail) requestAnimationFrame(() => firstPart.current?.focus());
-    }
+    if (!open) opener.current = { button: event.currentTarget, keyboard: event.detail === 0 };
     setOpen(!open);
   }
   return (
@@ -122,7 +124,7 @@ export function Counter({ visits, onChoose, onJump }: Props) {
         if (event.key !== 'Escape' || !open) return;
         setOpen(false);
         setIngredient(undefined);
-        opener.current?.focus();
+        opener.current?.button.focus();
       }}
     >
       <div className="intro">

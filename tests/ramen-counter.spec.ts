@@ -129,6 +129,19 @@ test('keyboard controls work with reduced motion and return focus to the opener'
   await expect(page.locator('#board')).toBeInViewport();
 });
 
+test('selecting an ingredient before the next frame leaves focus on the rankings', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.clock.install({ time: 0 });
+  await openCounter(page);
+  // A slow first paint must not move focus back to Noodles after Broth was chosen.
+  await page.clock.pauseAt(60_000);
+  await turn(page).press('Space');
+  await parts(page).getByRole('button', { name: 'Broth' }).press('Enter');
+  await page.clock.runFor(48);
+  await expect(page.locator('#board')).toHaveText('Best broth');
+  await expect(page.locator('#board')).toBeFocused();
+});
+
 test('the interactive ingredient poster survives a missing mesh', async ({ page }) => {
   await page.route('**/ramen/counter.bin', (route) => route.fulfill({ status: 404 }));
   await page.goto(route);
