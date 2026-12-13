@@ -11,3 +11,10 @@ test-results/
 experiments/**/__pycache__/
 .wrangler/
 worker/worker-configuration.d.ts
+
+# One Life keeps its build, generated replays and Worker credentials separate.
+apps/one-life/worker/worker-configuration.d.ts
+apps/one-life/.dev.vars
+apps/one-life/eval/harbor_tasks/
+
+apps/one-life/**/__pycache__/

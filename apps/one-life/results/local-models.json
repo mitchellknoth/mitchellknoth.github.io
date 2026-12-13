@@ -1,0 +1,46 @@
+{
+  "schema": "one-life-local-pilot-provenance/1",
+  "ranked": false,
+  "models": [
+    {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "bytes": 491400032,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "runtime": {
+        "tag": "b12898",
+        "asset": "llama-b12898-bin-ubuntu-x64.tar.gz",
+        "sha256": "sha256:515fdae0045de69d888887a8f33129d9a3ec2d00bab38283d3707b52e5a54b39"
+      }
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+      "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "bytes": 1117320736,
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "runtime": {
+        "tag": "b12898",
+        "asset": "llama-b12898-bin-ubuntu-x64.tar.gz",
+        "sha256": "sha256:515fdae0045de69d888887a8f33129d9a3ec2d00bab38283d3707b52e5a54b39"
+      }
+    }
+  ],
+  "runtimeBinarySha256": "9eb8765e9d10e55e40ecf009cd31f40ac53f9f91e302d40976509506e112f5e9",
+  "collectorSha256": "3540919f5cfb3aef3df582e6a31eeefb46e15fe9492521b295992fc45bd29917",
+  "prototypeCollectorSha256": "728479befba495daca5f11c5747dcfdbcbe77b3ce506e6480f1b6c7fc64f63c1",
+  "availableLogicalCpus": 5,
+  "preDownloadMemAvailableKiB": 17654008,
+  "preDownloadDiskFreeBytes": 15752634368,
+  "hardware": "AMD EPYC 9V74 80-Core Processor; existing cloud workspace, CPU only, 2 inference threads",
+  "concurrentValidation": true,
+  "noHostedInference": true,
+  "setupTimeboxMinutes": 10,
+  "limitations": [
+    "Two public seeds only; 12 actions / 120-second host cap, no model ranking",
+    "Legacy outcome taxonomy maps host abort and empty-legal-action transport rejection to provider_outage; these are not retry-eligible external faults",
+    "Usage for aborted/rejected requests unknown; all completed-call input/output tokens recorded",
+    "First candidate used standalone collector; second used portable equivalent pinned by collectorSha256"
+  ]
+}

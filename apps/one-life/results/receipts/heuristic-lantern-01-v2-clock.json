@@ -1,0 +1,27 @@
+{
+  "schema": "one-life-host-life/1",
+  "measurementOrigin": "trusted-host",
+  "startBoundary": "first-decision",
+  "endBoundary": "trusted-terminal-outcome",
+  "adapter": "offline-heuristic/2-unranked",
+  "canonicalSha256": "f92cc86eab77ae7c95c9ceecab44e9031b1f50c1cf8a3191f08837587019aadd",
+  "seed": "lantern-01",
+  "config": {
+    "maxActions": 900,
+    "maxTokens": 100000,
+    "timeoutMs": 10000,
+    "totalFloors": 20,
+    "difficulty": "story"
+  },
+  "modelId": null,
+  "revision": "offline-heuristic/2-unranked",
+  "outcome": "success",
+  "startedAt": "2026-12-01T13:22:30.874Z",
+  "finishedAt": "2026-12-01T13:22:30.989Z",
+  "monotonicStartMs": 674.357295,
+  "monotonicEndMs": 789.094651,
+  "elapsedMs": 114.73735599999998,
+  "providerWaitMs": null,
+  "runtime": "v24.22.3",
+  "hardware": "AMD EPYC 9V74 80-Core Processor"
+}

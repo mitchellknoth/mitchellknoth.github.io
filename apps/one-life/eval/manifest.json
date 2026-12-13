@@ -1,0 +1,87 @@
+{
+  "manifestVersion": "one-life-eval/2",
+  "engine": "one-life/0.2.0",
+  "content": "four-regions/2",
+  "observation": "party-observation/2",
+  "prompt": "one-action-no-tools/2",
+  "adapter": "offline-heuristic/2-unranked",
+  "seedSetId": "public-dev-v1",
+  "publicSeeds": [
+    "lantern-01",
+    "lantern-02",
+    "lantern-03",
+    "lantern-04",
+    "lantern-05",
+    "lantern-06"
+  ],
+  "division": "unranked",
+  "rankedEnabled": false,
+  "model": {
+    "provider": "none",
+    "modelId": "offline-policy",
+    "reasoning": "none",
+    "temperature": null
+  },
+  "budgets": {
+    "maxActions": 900,
+    "maxTokens": 100000,
+    "timeoutMs": 10000,
+    "totalFloors": 20,
+    "difficulty": "story"
+  },
+  "repeatsPerSeed": 1,
+  "retry": {
+    "modelLoss": "never",
+    "invalidAction": "never",
+    "actionOrTokenBudget": "never",
+    "providerOrEnvironmentFault": "one separately logged rerun only with host/provider fault evidence under the same frozen config; retain original; a decision timeout alone is not rerun authorization"
+  },
+  "ranking": "disabled pending calibration, held-out seed custody and real restricted-driver validation",
+  "toolPins": {
+    "node": "24.22.3",
+    "harbor": "0.27.0",
+    "pier": "0.3.1"
+  },
+  "sourceHashes": {
+    "apps/one-life/src/engine.ts": "ee3741256d766d570ecb2a016b6c2b7c82355bb9972ac639368d27cca6eef24c",
+    "apps/one-life/src/runner.ts": "5f82881e824b13c2b417703a4e7ae8688aedfc6bd32f4b5f4dbe4f81ee4d7b78",
+    "apps/one-life/eval/scripted-public.json": "4d9910b1892b4cb2a8a00fe5bdcf66250dd00227cf628dfeaddfa77498532dc6",
+    "apps/one-life/eval/compare.ts": "0f22048508157fae52f8f57a488b640131b49fccb9991a1c6435e36f1a563823",
+    "apps/one-life/eval/cli.ts": "72913193ae5a0203fc2edb863ba4141622f76941e492d823445d72c0d7706252",
+    "apps/one-life/eval/external_agent.py": "d1f0494e60959444b0af5e91bf5809fb186a6b813dbed3f504bcbf9d30a52b06",
+    "apps/one-life/eval/external_environment.py": "9341cafa208895e8c94627aed099d8ed69dd5f8717a572e548586d6912a94e9c",
+    "apps/one-life/eval/trace-grade.ts": "fa801ef5ba8a47ff67fd5942ff4269fdc27cd9abd3ba119ceb38af85b69a6a60",
+    "apps/one-life/eval/export-tasks.py": "5fe8a314baaaf392842c161117202141f314095c9855da52f35f00b7964eaa83",
+    "apps/one-life/eval/compare-runners.py": "c708095334b4afed323b49782c566b3b33b4824f40668d2d79584bc66be7a485",
+    "apps/one-life/eval/run-smoke.sh": "21b882bddb18e7f939c4b30e63de4d088290f1880b6ed3bc3601d08919898bce",
+    "apps/one-life/eval/framework_cli.py": "48d68705fdeb42edc5ea8dcc88ed5a85f0a9e5a14d03a180c8f6d44d26900694",
+    "apps/one-life/src/fake-provider.ts": "8671a8be805d32afd93687c1cb4721a5846b002394b1d58ca7856e4acea22b50",
+    "apps/one-life/src/legacy/engine.ts": "65a7435ba8d2c7521054ef7e58219568fb0e29aa3a1b58e219233fa92f4d2266",
+    "apps/one-life/src/legacy/runner.ts": "a8779b51e33548bd244bfd9fe49fe8a7b09962b76b7f58fe7a3def867812c91c",
+    "apps/one-life/eval/rank-gate.ts": "c1477014a6636910020b3f0e65dad4612a45232d0fda7fc11bd3f96342c85fe7"
+  },
+  "portfolioBoundaryHashes": {
+    "wrangler.jsonc": "e8c85e47cfde7c1d3b0e20841ce28b81562ad6c4b82b57436139945899c9bbc9",
+    "worker/index.ts": "9f8f771bd40605003189a425324ef857821675b828ade37e4f16228e9ea7c01f",
+    ".github/workflows/deploy.yml": "1a203f1b035cf6123c5866442e036600140e12af9c77ac8c34cc28f4b36a56f2"
+  },
+  "verifier": {
+    "environmentMode": "separate",
+    "input": "read-only trusted host canonical engine trace",
+    "modelWritable": false,
+    "frameworkRetries": 0
+  },
+  "smoke": {
+    "adapter": "scripted/2-unranked",
+    "scenario": "lantern-01",
+    "seedSetId": "public-dev-v1",
+    "division": "unranked",
+    "configuration": "budgets",
+    "retries": 0
+  },
+  "calibrationDifficulties": [
+    "story",
+    "standard",
+    "veteran"
+  ]
+}

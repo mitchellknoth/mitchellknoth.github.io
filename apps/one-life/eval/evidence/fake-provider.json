@@ -1,0 +1,43 @@
+{
+  "adapter": "fake-provider/legal/2-unranked",
+  "summary": {
+    "outcome": "success",
+    "depth": 20,
+    "floorsCleared": 20,
+    "level": 15,
+    "survivors": 4,
+    "turns": 441,
+    "conquest": true,
+    "reward": 1
+  },
+  "requests": 441,
+  "requestKeys": [
+    "observation,prompt,schema"
+  ],
+  "tools": [],
+  "networkCalls": 0,
+  "providerCostUsd": 0,
+  "tokens": 0,
+  "faults": [
+    {
+      "mode": "malformed",
+      "outcome": "invalid_action",
+      "acceptedActions": 0
+    },
+    {
+      "mode": "batch",
+      "outcome": "invalid_action",
+      "acceptedActions": 0
+    },
+    {
+      "mode": "outage",
+      "outcome": "provider_outage",
+      "acceptedActions": 0
+    },
+    {
+      "mode": "timeout",
+      "outcome": "provider_timeout",
+      "acceptedActions": 0
+    }
+  ]
+}
