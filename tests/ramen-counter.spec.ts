@@ -15,14 +15,12 @@ async function openCounter(page: Page) {
 // Both passes use the same orthographic camera. Read the rendered projection, so
 // swapping a button label without moving the bowl cannot satisfy the test.
 async function cameraWidth(page: Page) {
-  return dish(page)
-    .locator('canvas')
-    .evaluate((el: HTMLCanvasElement) => {
-      const gl = el.getContext('webgl2')!;
-      const program = gl.getParameter(gl.CURRENT_PROGRAM);
-      const projection = gl.getUniform(program, gl.getUniformLocation(program, 'projectionMatrix')!);
-      return 2 / projection[0];
-    });
+  return page.evaluate(() => {
+    const gl = document.querySelector<HTMLCanvasElement>('ramen-bowl canvas')!.getContext('webgl2')!;
+    const program = gl.getParameter(gl.CURRENT_PROGRAM);
+    const projection = gl.getUniform(program, gl.getUniformLocation(program, 'projectionMatrix')!);
+    return 2 / projection[0];
+  });
 }
 
 async function capture(page: Page, name: string) {
@@ -38,7 +36,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme });
     await openCounter(page);
     await expect(dish(page).locator('img').first()).toBeHidden();
-    await expect.poll(() => cameraWidth(page)).toBeCloseTo(5.05);
+    expect(await cameraWidth(page)).toBeCloseTo(5.05);
     await capture(page, theme + '-bowl');
 
     const box = (await turn(page).boundingBox())!;
@@ -145,6 +143,72 @@ test('the interactive ingredient poster survives a missing mesh', async ({ page 
   await expect(page.locator('.rank-row').first()).toContainText('Hanano Ramen');
 });
 
+async function bowlIsDrawing(page: Page) {
+  return page.evaluate(async () => {
+    const gl = document.querySelector<HTMLCanvasElement>('ramen-bowl canvas')!.getContext('webgl2')!;
+    const draw = gl.drawElements;
+    // Let the final pose land, then watch for another draw over five frames.
+    await new Promise(requestAnimationFrame);
+    let drew = false;
+    gl.drawElements = (...args) => {
+      drew = true;
+      draw.apply(gl, args);
+    };
+    try {
+      for (let i = 0; i < 5 && !drew; i++) await new Promise(requestAnimationFrame);
+      return drew;
+    } finally {
+      gl.drawElements = draw;
+    }
+  });
+}
+
+test('a direct standings link defers the 3D bowl until it comes into view', async ({ page }) => {
+  let meshes = 0;
+  page.on('request', (request) => {
+    if (request.url().endsWith('/ramen/counter.bin')) meshes++;
+  });
+  await page.goto(route + '#standings');
+  await expect(page.locator('#board')).toBeInViewport();
+  await expect(dish(page)).not.toBeInViewport();
+  await page.locator('.atlas').scrollIntoViewIfNeeded();
+  await expect(page.locator('.map-models canvas')).toBeVisible();
+  expect(meshes).toBe(0);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(dish(page)).toHaveAttribute('data-ready', 'live', { timeout: 10000 });
+  expect(meshes).toBe(1);
+  await page.getByRole('link', { name: 'Standings', exact: true }).click();
+  await expect(dish(page)).not.toBeInViewport();
+  await expect(page.locator('#board')).toBeInViewport();
+});
+
+test('the idle bowl yields to the map and resumes when scrolled back into view', async ({ page }) => {
+  await openCounter(page);
+  const map = page.locator('.atlas');
+  const surface = map.locator('.map-models canvas');
+  const startedOffscreen = await page.evaluate(() => {
+    const offscreen = document.querySelector('.atlas')!.getBoundingClientRect().top > innerHeight;
+    const mounted = !!document.querySelector('.map-models canvas');
+    const { bottom, height } = document.querySelector('ramen-bowl')!.getBoundingClientRect();
+    window.scrollBy({ top: bottom - height / 3, behavior: 'instant' });
+    return offscreen && mounted;
+  });
+  expect(startedOffscreen).toBe(false);
+  await expect(dish(page)).toBeInViewport();
+  await expect(dish(page)).not.toBeInViewport({ ratio: 0.5 });
+  await expect(page.locator('#board')).toBeInViewport();
+  await expect(page.locator('.steam path').first()).toHaveCSS('animation-play-state', 'paused');
+  expect(await bowlIsDrawing(page)).toBe(false);
+  // The map follows the list on narrow screens and sits beside it on wide ones.
+  await map.scrollIntoViewIfNeeded();
+  await expect(map).toBeInViewport();
+  await expect(surface).toBeVisible();
+  expect(await bowlIsDrawing(page)).toBe(false);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(page.locator('.steam path').first()).toHaveCSS('animation-play-state', 'running');
+  expect(await bowlIsDrawing(page)).toBe(true);
+});
+
 test('motion can reverse, pause and recover after a lost graphics context', async ({ page }) => {
   test.setTimeout(60_000);
   await openCounter(page);
@@ -154,24 +218,8 @@ test('motion can reverse, pause and recover after a lost graphics context', asyn
   await expect(parts(page)).toHaveAttribute('inert');
   await page.getByRole('button', { name: 'Pause animation' }).click();
   await expect(page.locator('.steam path').first()).toHaveCSS('animation-play-state', 'paused');
+  expect(await bowlIsDrawing(page)).toBe(false);
   const canvas = dish(page).locator('canvas');
-  const draws = await canvas.evaluate(async (el: HTMLCanvasElement) => {
-    const gl = el.getContext('webgl2')!;
-    const draw = gl.drawElements;
-    await new Promise(requestAnimationFrame);
-    let count = 0;
-    gl.drawElements = (...args) => {
-      count++;
-      draw.apply(gl, args);
-    };
-    try {
-      for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
-      return count;
-    } finally {
-      gl.drawElements = draw;
-    }
-  });
-  expect(draws).toBe(0);
   const context = await canvas.evaluateHandle(
     (el: HTMLCanvasElement) => el.getContext('webgl2')!.getExtension('WEBGL_lose_context')!,
   );

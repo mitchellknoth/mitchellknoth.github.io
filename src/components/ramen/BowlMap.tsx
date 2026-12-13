@@ -6,6 +6,7 @@ import { GlobeSurface } from './MapMarkers';
 import { MapBoundaries } from './MapBoundaries';
 import { RestaurantLinks } from './RestaurantLinks';
 import { useGlobeCamera, usa } from './useGlobeCamera';
+import { useFirstView } from './useFirstView';
 import { regionLabels } from './region-labels';
 import { closestZoom, distanceMiles, locationView, placePins, project, type GlobeView } from './globe-view';
 
@@ -65,6 +66,7 @@ export function BowlMap({ visits, selection, onSelect, onOpen }: Props) {
   const [size, setSize] = useState({ width: 800, height: 520 });
   const [measured, measure] = useState(false);
   const atlas = useRef<HTMLDivElement>(null);
+  const seen = useFirstView(atlas);
   const { view, change, moving } = useGlobeCamera(atlas, ready);
   const drag = useRef<{ x: number; y: number; view: GlobeView } | null>(null);
   useEffect(() => {
@@ -85,16 +87,21 @@ export function BowlMap({ visits, selection, onSelect, onOpen }: Props) {
   useEffect(() => {
     if (selection && selected) change(locationView(selected.coordinates, locations), 580);
   }, [selection, selected, locations, change]);
+  // Both the relief and the boundaries redraw on frame changes. Opening a
+  // scorecard or reporting the first globe paint needn't repaint either layer.
+  const { width, height } = size;
+  const frame = useMemo(
+    () => ({
+      width,
+      height,
+      cx: width / 2,
+      cy: height * 0.49,
+      radius: Math.min(width, height) * 0.386 * view.zoom,
+    }),
+    [width, height, view.zoom],
+  );
   if (!selected) return null;
   const streetMap = streetMode ? selected.streetMapUrl : undefined;
-  const { width, height } = size;
-  const frame = {
-    width,
-    height,
-    cx: width / 2,
-    cy: height * 0.49,
-    radius: Math.min(width, height) * 0.386 * view.zoom,
-  };
   const markers = placePins(pins, selected, view, frame);
   const selectedPoint = markers.get(selected.id);
   const labels: { x: number; y: number; half: number }[] = [];
@@ -164,7 +171,7 @@ export function BowlMap({ visits, selection, onSelect, onOpen }: Props) {
             }}
           />
         )}
-        <GlobeSurface view={view} frame={frame} onReady={loaded} />
+        {seen && <GlobeSurface view={view} frame={frame} onReady={loaded} />}
         <MapBoundaries view={view} frame={frame} />
         {view.zoom >= 6 &&
           regionLabels.map((label) => {

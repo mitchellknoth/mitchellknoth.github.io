@@ -4,6 +4,7 @@ import type { RamenVisit } from '../../data/ramen';
 import { Button, buttonVariants } from '../ui/button';
 import type { Ingredient } from './bowl-model';
 import type { mountBowl } from './hero-scene';
+import { useFirstView } from './useFirstView';
 import './counter.css';
 
 declare module 'react' {
@@ -75,6 +76,7 @@ function Preview({ visits, part }: { visits: RamenVisit[]; part?: Ingredient }) 
 
 export function Counter({ visits, onChoose, onJump }: Props) {
   const host = useRef<HTMLElement>(null);
+  const seen = useFirstView(host);
   const turn = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const firstPart = useRef<HTMLButtonElement>(null);
@@ -85,6 +87,7 @@ export function Counter({ visits, onChoose, onJump }: Props) {
   const shops = new Set(visits.map((v) => v.googlePlaceId ?? v.address ?? v.place + v.city)).size;
 
   useEffect(() => {
+    if (!seen) return;
     const controller = new AbortController();
     const bowl = host.current!;
     const button = turn.current!;
@@ -97,7 +100,7 @@ export function Counter({ visits, onChoose, onJump }: Props) {
         if (!controller.signal.aborted) bowl.dataset.ready = 'frames';
       });
     return () => controller.abort();
-  }, []);
+  }, [seen]);
   useEffect(() => {
     render?.(open, paused, ingredient);
   }, [render, open, paused, ingredient]);

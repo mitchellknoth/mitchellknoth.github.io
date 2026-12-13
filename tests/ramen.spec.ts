@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 
 async function openBoard(page: Page, route: string) {
-  await page.goto(route);
+  await page.goto(route + '#standings');
   await expect(page.locator('astro-island:not([ssr]) .ranking')).toBeVisible();
+  await expect(page.locator('#board')).toBeInViewport();
 }
 async function overview(page: Page) {
   await page.getByRole('button', { name: 'US view' }).click();
@@ -100,7 +101,7 @@ test('the bowl and pins keep working when WebGL is unavailable', async ({page}) 
       },
     });
   });
-  await openBoard(page, '/extras/ramen/');
+  await page.goto('/extras/ramen/');
   await expect(page.locator('ramen-bowl')).toHaveAttribute('data-ready','frames');
   await overview(page);
   await page.getByRole('button',{name:'Pause animation'}).click();

@@ -102,6 +102,7 @@ ramen-bowl[data-ready="live"] img,
 .steam path:nth-child(2) { animation-delay: -1.5s; }
 .steam path:nth-child(3) { animation-delay: -3s; }
 [data-theme="light"] .steam { color: #a58964; }
+ramen-bowl[data-resting] + .steam path,
 .counter:is([data-paused="true"], [data-open="true"]) .steam path { animation-play-state: paused; }
 @keyframes wisp {
   0% { transform: translate(0, 20%) scale(.92); opacity: 0; }

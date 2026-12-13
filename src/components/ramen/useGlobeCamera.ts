@@ -72,8 +72,8 @@ export function useGlobeCamera(atlas: RefObject<HTMLElement | null>, ready: bool
       )
         change(target.current);
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible.current = entry.isIntersecting;
+    const observer = new IntersectionObserver((entries) => {
+      visible.current = entries.at(-1)!.isIntersecting;
       sync();
     });
     observer.observe(atlas.current);

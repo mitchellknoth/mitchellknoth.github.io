@@ -52,6 +52,7 @@ export async function mountBowl(host: HTMLElement, turn: HTMLButtonElement, sign
   // The poster is interactive while the mesh loads. Start in its current pose.
   let open = turn.getAttribute('aria-expanded') === 'true';
   let visible = false,
+    prominent = false,
     paused = false,
     lost = false;
   let drag: { id: number; start: number; yaw: number } | undefined;
@@ -86,7 +87,7 @@ export async function mountBowl(host: HTMLElement, turn: HTMLButtonElement, sign
   function draw(now: number) {
     frame = 0;
     if (lost || !visible || document.hidden) return;
-    const still = motion.matches || paused;
+    const still = motion.matches || paused || !prominent;
     const moving = flight.playState === 'running' || flight.pending;
     // Render at the display rate for gestures. The slow noodle lift only needs 30 fps.
     if (
@@ -141,10 +142,20 @@ export async function mountBowl(host: HTMLElement, turn: HTMLButtonElement, sign
   }
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(host);
-  const viewport = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  });
+  // A strip of the bowl can remain above the globe. Let the map have the GPU
+  // while retaining on-demand draws for gestures on the visible part of the bowl.
+  const viewport = new IntersectionObserver(
+    (entries) => {
+      // Rapid scrolls can deliver several crossings for this one element together.
+      const entry = entries.at(-1)!;
+      visible = entry.isIntersecting;
+      prominent = entry.intersectionRatio >= 0.5;
+      if (!prominent) velocity = 0;
+      host.toggleAttribute('data-resting', !prominent);
+      sync();
+    },
+    { threshold: [0, 0.5] },
+  );
   viewport.observe(host);
   document.addEventListener('visibilitychange', sync, opts);
   motion.addEventListener('change', sync, opts);
